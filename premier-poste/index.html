@@ -491,9 +491,42 @@ function vProfil(){
   ${dit.length?`<h2>Dit et choisi</h2><div class="deux"><div><h3>Vous aviez dit</h3><ul>${dit.map(k=>`<li>${FAM[k]}</li>`).join("")}</ul></div><div><h3>Vous choisissez</h3><ul>${choisi.map(k=>`<li>${FAM[k]}${surs.includes(k)?"":" (à confirmer)"}</li>`).join("")}</ul></div></div>`:""}
   <h2>Ce qui pèse</h2>${B.map(([t,x])=>{const l=Math.abs(x)/mx*50;return `<div class="barre"><span>${esc(t)}</span><div role="img" aria-label="${x>0?"attire":"repousse"}"><i class="${x<0?"moins":""}" style="width:${l}%;left:${x<0?50-l:50}%"></i></div></div>`}).join("")}<p>Bleu : attire. Rouge : repousse.</p>
   <h2>Vos dix premiers</h2><div id="mur">${plan()}</div><ul style="margin-top:6px">${rang.slice(0,10).map(carte).join("")}</ul>
+  <h2 id="amis">Avec vos amis</h2><div id="am"></div>
   <h2>Peut-on s'y fier&nbsp;?</h2><div class="pari"><b>${pa.n?`${pa.ok}/${pa.n}`:"0"}</b><p>${pa.n?"choix devinés avant votre réponse, sur des duels tirés au hasard. Au hasard pur, ce serait un sur deux.":"L'appli commence à parier sur vos choix après huit duels."}${pa.n&&pa.n<10?" Trop peu de paris pour conclure.":""}</p></div>
   <h2>Réglages</h2><label>Ville de référence<select id="v1">${opts(ville)}</select></label>`;
+  vAmis();
   $("v1").onchange=e=>{ecrit("reglages",{...reg(),ville:e.target.value});duel=null;calcule();vProfil()};
+}
+/* Comparaison : un code texte par personne, aucun serveur. Seuls le prénom et les dix premiers postes circulent. */
+const NOM=n=>n.replace(/[|\n\r]/g," ").trim().slice(0,20),CLE=n=>"a_"+(NOM(n).normalize("NFD").replace(/[^A-Za-z0-9]/g,"").toLowerCase()||"x");
+const monCode=()=>`PP1|${NOM(reg().prenom||"")}|${rang.slice(0,10).map(p=>p.id.slice(3)).join("-")}|`;
+function lisCodes(t){
+  const moi=CLE(reg().prenom||"");let n=0,soi=0;
+  for(const m of t.matchAll(/PP1\|([^|\n]{1,20})\|(\d\d(?:-\d\d){0,9})\|/g)){
+    const l=[...new Set(m[2].split("-").map(x=>"26-"+x))].filter(i=>ID[i]);if(!l.length||!NOM(m[1]))continue;
+    if(reg().prenom&&CLE(m[1])==moi){soi++;continue}
+    ecrit(CLE(m[1]),{n:NOM(m[1]),l});n++}
+  return{n,soi}}
+function vAmis(msg=""){
+  const A=Object.keys(E).filter(k=>k.startsWith("a_")&&Array.isArray(E[k].l)).map(k=>({k,n:String(E[k].n||""),l:E[k].l.filter(i=>ID[i])})).sort((a,b)=>a.n.localeCompare(b.n,"fr"));
+  const tous=[{n:"Vous",l:rang.slice(0,10).map(p=>p.id)},...A],m={};tous.forEach(a=>a.l.forEach(i=>(m[i]??=[]).push(a.n)));
+  const C=Object.entries(m).filter(([,q])=>q.length>1).sort((a,b)=>b[1].length-a[1].length||place(ID[a[0]])-place(ID[b[0]]));
+  const top=(l,f)=>{const c={};l.forEach(i=>{const x=f(ID[i]);c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]};
+  $("am").innerHTML=`<label>Votre prénom<input id="prenom" maxlength="20" autocomplete="given-name" value="${esc(reg().prenom||"")}"></label>
+  <button class="bt" id="part" style="width:100%;margin-top:6px">Partager mon classement</button>
+  <label style="display:block;margin-top:20px">Coller les codes de vos amis<textarea id="codes" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
+  <button class="bt" id="lire" style="width:100%;margin-top:6px">Comparer</button><p id="amsg" role="status" style="margin:12px 0">${esc(msg)}</p>
+  ${A.length?`<h3 style="margin:20px 0 8px">${C.length?`${C.length} poste${C.length>1?"s visés":" visé"} à plusieurs`:"Aucun poste en commun"}</h3><ul>${C.map(([i,q])=>{const p=ID[i];return `<li class="poste haut" style="grid-template-columns:52px minmax(0,1fr)"><b>${q.length}</b><button class="ouvre" data-o="${i}"><strong>${esc(p.i)}</strong><span>${esc(p.e)}, ${esc(p.v)}</span><span style="display:block;font-weight:700;color:var(--fer)">${esc(q.join(", "))}</span></button></li>`}).join("")}</ul>
+  <h3 style="margin:26px 0 8px">Ce que chacun vise le plus</h3><ul>${tous.map(a=>{const f=top(a.l,p=>FAM[p.f]),v=top(a.l,p=>p.h);return `<li class="poste" style="grid-template-columns:minmax(0,1fr) auto"><div style="padding:12px"><strong>${esc(a.n)}</strong><br>${f?`${esc(f[0])} (${f[1]} sur ${a.l.length}), ${esc(v[0])} (${v[1]} sur ${a.l.length})`:""}</div>${a.k?`<button class="suit" style="padding:0 12px;text-decoration:underline" data-ra="${esc(a.k)}">Retirer</button>`:""}</li>`}).join("")}</ul>`:""}`;
+  $("prenom").onchange=e=>ecrit("reglages",{...reg(),prenom:NOM(e.target.value)});
+  $("part").onclick=async()=>{const n=NOM($("prenom").value);if(!n){$("amsg").textContent="Indiquez d'abord votre prénom.";$("prenom").focus();return}
+    if(n!=reg().prenom)ecrit("reglages",{...reg(),prenom:n});const t=monCode();
+    if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name=="AbortError")return}
+    try{await navigator.clipboard.writeText(t);$("amsg").textContent="Code copié. Collez-le dans votre conversation."}
+    catch{$("codes").value=t;$("codes").select();$("amsg").textContent="Copiez à la main le code sélectionné."}};
+  $("lire").onclick=()=>{const x=lisCodes($("codes").value);if(!x.n){$("amsg").textContent=x.soi?"C'est votre propre code. Collez ceux de vos amis.":"Aucun code trouvé dans ce texte. Un code commence par PP1.";return}
+    vAmis(`${x.n} classement${x.n>1?"s ajoutés":" ajouté"}.`)};
+  $("am").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>{ecrit(b.dataset.ra,null);vAmis()});
 }
 const opts=s=>Object.keys(VILLES).sort((a,b)=>a.localeCompare(b,"fr")).map(v=>`<option${v==s?" selected":""}>${esc(v)}</option>`).join("");
 function plan(){
@@ -531,7 +564,7 @@ $("copie").onclick=async()=>{const t=JSON.stringify({premierPoste:1,donnees:E});
   try{await navigator.clipboard.writeText(t);$("svmsg").textContent="Sauvegarde copiée. Collez-la dans Notes ou dans l'autre appli."}
   catch{$("colle").value=t;$("colle").focus();$("colle").select();$("svmsg").textContent="Copie refusée par l'appareil. Copiez à la main le texte sélectionné."}};
 $("reprend").onclick=()=>{let d;try{d=JSON.parse($("colle").value.trim())}catch{}
-  const o=d?.premierPoste==1&&d.donnees&&typeof d.donnees=="object"?Object.entries(d.donnees).filter(([k,v])=>/^(reglages|[dptj]_[\w-]+)$/.test(k)&&v&&typeof v=="object"&&!Array.isArray(v)):[];
+  const o=d?.premierPoste==1&&d.donnees&&typeof d.donnees=="object"?Object.entries(d.donnees).filter(([k,v])=>/^(reglages|[dptja]_[\w-]+)$/.test(k)&&v&&typeof v=="object"&&!Array.isArray(v)):[];
   if(!o.length){$("svmsg").textContent="Ce texte n'est pas une sauvegarde de Premier poste.";return}
   o.forEach(([k,v])=>ecrit(k,v));$("colle").value="";duel=null;calcule();vParcours();
   const s=suivis().length;$("svmsg").textContent=`Sauvegarde reprise : ${duels().length} duels, ${s} poste${s>1?"s":""} suivi${s>1?"s":""}.`};
