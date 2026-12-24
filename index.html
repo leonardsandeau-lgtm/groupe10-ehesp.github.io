@@ -27,8 +27,8 @@ select,input,textarea{width:100%;min-height:48px;font-size:16px;background:var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-nav{padding-bottom:var(--pied);position:fixed;inset:auto 0 0;height:var(--bas);display:grid;grid-template-columns:repeat(4,1fr);background:var(--clair);z-index:5}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--fer);text-decoration:none;font-weight:600;font-size:14px;line-height:1}
+nav{padding-bottom:var(--pied);position:fixed;inset:auto 0 0;height:var(--bas);display:grid;grid-template-columns:repeat(5,1fr);background:var(--clair);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--fer);text-decoration:none;font-weight:600;font-size:13px;line-height:1}
 nav svg{width:20px;height:20px;fill:currentColor}nav a[aria-current]{background:#262624;color:#fff}
 #duels .page{min-height:calc(100dvh - var(--bas) - var(--ht) - 16px);padding:8px;display:flex;flex-direction:column;gap:8px}
 #duels h1{font-size:28px;padding:8px 4px 4px}
@@ -88,6 +88,28 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 #mur{background:var(--mur);padding:8px}#mur svg{display:block;width:100%;max-height:70vh}
 .pari{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}.pari b{font:800 72px/1 Jost,sans-serif}
 </style>
+<style>
+#garde{--nuit:#152a63;--clairn:#24408a;background:var(--nuit);color:#fff;min-height:calc(100dvh - var(--bas) - var(--ht));margin-bottom:-16px}
+#garde .page{padding:16px 16px 42px}#garde h1{font-size:clamp(40px,12vw,72px)}#garde .bt{background:#fff;color:#152a63}#garde .bt.fort{background:#f0b91e;color:#262624;width:100%;min-height:64px;font-size:20px}
+#garde h2{margin:26px 0 10px}#garde :focus-visible{outline-color:#f0b91e}
+.gtete{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}.gtete output{font:800 clamp(52px,16vw,84px)/.9 Jost,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.jauges{display:grid;gap:4px}.jauges div{position:relative;background:#0d1c47;height:26px;overflow:hidden}.jauges i{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .5s}.jauges span{position:absolute;inset:0;padding:0 8px;font-weight:700;font-size:14px;line-height:26px;color:#fff}
+#gplan{display:block;width:100%;max-width:560px;height:auto;margin:14px auto 8px}
+#gplan .ligne{fill:none;stroke-width:9;opacity:.22;transition:opacity .3s}#gplan .ligne.la{opacity:.6}#gplan .fil{fill:none;stroke-width:9}
+#gplan text{font:700 14px Jost,sans-serif;fill:#fff;dominant-baseline:central}#gplan .n{text-anchor:middle;font-weight:800;font-size:15px}
+.appel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%;border:0;text-align:left;padding:14px 16px;min-height:72px;margin-bottom:4px;align-items:center;background:var(--c);color:var(--t);line-height:1.25}
+.appel strong{display:block;font:700 20px/1.1 Jost,sans-serif}.appel b{font:800 26px/1 Jost,sans-serif;text-align:right}.appel b small{display:block;font:600 13px/1.2 "Nunito Sans",sans-serif}
+.appel.pire{animation:pire .9s steps(2) 2}@keyframes pire{50%{filter:brightness(1.5)}}
+.scene{background:var(--c);color:var(--t);padding:20px 16px;margin:0 -16px 12px}.scene h2{margin:6px 0 10px!important;font-size:32px}.scene p{margin:0}
+.choixg button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;border:0;background:#fff;color:#152a63;text-align:left;padding:12px 14px;margin-bottom:6px;font-weight:600;line-height:1.3}.choixg button b{font:800 18px/1 Jost,sans-serif;white-space:nowrap}
+.choixg button[aria-pressed=true]{background:#f0b91e;color:#262624}
+.suite{font:700 24px/1.2 Jost,sans-serif;margin:16px 0}.repere{background:#24408a;padding:14px 16px;margin:0 0 16px}
+.note{font:800 clamp(96px,34vw,200px)/.8 Jost,sans-serif;letter-spacing:-.05em;margin:12px 0 16px}
+.nuit{display:flex;gap:4px;margin:0 0 20px}.nuit i{flex:1;height:44px;background:var(--q)}
+.bilan li{background:#24408a;padding:12px 14px;margin-bottom:4px}.bilan strong{display:block}
+</style>
+<section id="garde" hidden><div class="page" id="gp"></div></section>
+
 <section id="profil" hidden><div class="page"><h1>Ce que vos choix disent</h1><div id="pv"></div></div></section>
 
 <style>
@@ -114,107 +136,109 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 <p>Postes 2023 : <a href="https://www.cng.sante.fr/sites/default/files/media/2023-09/SPRN2323488V_JORF%20n%C2%B00203_Texte%20n%C2%B0%2073_Pub%20EDH%2002-09-23.pdf">avis du 2 septembre 2023</a>, relevé par extraction automatique, sans contrôle ligne à ligne.</p>
 <p>Carrière : <a href="https://www.fhf.fr/sites/default/files/2025-12/d%C3%A9cret%202025-1144%20statut%20corps%20DH.pdf">décret n° 2025-1144</a>, articles 5, 14 et 15 ; <a href="https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-08/SFHN2620791N.pdf">note d'information SFHN2620791N</a> pour la mobilité ; <a href="https://www.chfo.org/votre-metier/presentation-du-metier-de-directeur-dhopital/directeur-dhopital-mon-statut-mes-droits/dh-sur-emploi-fonctionnel/">fiche du CHFO</a> pour les emplois fonctionnels. Les dates sont calculées au plus tôt, sans reprise de services antérieurs. À faire confirmer par le CNG.</p>
 <p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Ce repère sert au filtre de la carte et au critère « Grande ville » du Profil. Il ne change pas le classement à lui seul.</p>
+<p>Un poste qui cite plusieurs fonctions compte pour toutes : pleinement pour la première, à moitié pour les autres.</p>
+<p>Le jeu de garde ne cite que des textes consultés en décembre 2026. Les autres conseils sont signalés comme de bons réflexes, sans référence. Ils ne remplacent pas la procédure de votre établissement.</p>
 <p>Le classement par fonction, les questions d'entretien et le calcul des préférences sont propres à l'appli. Le classement reflète vos goûts, pas vos chances d'obtenir un poste ni la qualité d'un établissement.</p></details></div></section>
 </main>
 <div id="etat" role="status" hidden></div>
-<nav aria-label="Écrans"><a href="#duels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v9H0zM0 11h20v9H0z"/></svg>Duels</a><a href="#postes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a7 7 0 0 1 7 7c0 5-7 13-7 13S3 12 3 7a7 7 0 0 1 7-7z"/></svg>Carte</a><a href="#profil"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/></svg>Profil</a><a href="#parcours"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0l20 10L0 20z"/></svg>Parcours</a></nav>
+<nav aria-label="Écrans"><a href="#duels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v9H0zM0 11h20v9H0z"/></svg>Duels</a><a href="#postes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a7 7 0 0 1 7 7c0 5-7 13-7 13S3 12 3 7a7 7 0 0 1 7-7z"/></svg>Carte</a><a href="#garde"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1a9 9 0 1 0 11 11A8 8 0 0 1 8 1z"/></svg>Garde</a><a href="#profil"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/></svg>Profil</a><a href="#parcours"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0l20 10L0 20z"/></svg>Parcours</a></nav>
 <dialog id="fiche"></dialog>
 <script>
 const POSTES=[
-{"id": "26-01", "d": "01", "n": "Ain", "r": "Auvergne-Rhône-Alpes", "v": "Bourg-en-Bresse", "e": "CH de Bourg-en-Bresse, Pont-de-Vaux et Hauteville", "t": "CH", "i": "Projets et développement de l'HAD", "f": "str", "x": 772.6, "y": 545.3, "a": 0, "g": 0, "h": "Bourg-en-Bresse", "hx": 772.6, "hy": 545.3},
-{"id": "26-02", "d": "07", "n": "Ardèche", "r": "Auvergne-Rhône-Alpes", "v": "Annonay", "e": "CH d'Ardèche Nord", "t": "CH", "i": "Affaires financières", "f": "fin", "x": 732.1, "y": 653.5, "a": 0, "g": 0, "h": "Annonay", "hx": 732.1, "hy": 653.5},
-{"id": "26-03", "d": "10", "n": "Aube", "r": "Grand Est", "v": "Troyes", "e": "Hôpitaux Champagne Sud", "t": "CH", "i": "Qualité et gestion des risques", "f": "qua", "x": 681.5, "y": 314.4, "a": 0, "g": 0, "h": "Troyes", "hx": 681.5, "hy": 314.4},
-{"id": "26-04", "d": "13", "n": "Bouches-du-Rhône", "r": "Provence-Alpes-Côte d'Azur", "v": "Marseille", "e": "AP-HM", "t": "CHU", "i": "Adjoint au directeur des ressources humaines", "f": "rh", "x": 794.3, "y": 867.9, "a": 1, "g": 2, "h": "Marseille", "hx": 794.3, "hy": 867.9},
-{"id": "26-05", "d": "15", "n": "Cantal", "r": "Auvergne-Rhône-Alpes", "v": "Aurillac", "e": "CH d'Aurillac, Mauriac et Chaudes-Aigues", "t": "CH", "i": "Affaires financières", "f": "fin", "x": 556.8, "y": 689.7, "a": 0, "g": 0, "h": "Aurillac", "hx": 556.8, "hy": 689.7},
-{"id": "26-06", "d": "16", "n": "Charente", "r": "Nouvelle-Aquitaine", "v": "La Couronne", "e": "CH Camille Claudel", "t": "PSY", "i": "Affaires générales, finances, admissions et structures médico-sociales", "f": "str", "x": 375.0, "y": 609.5, "a": 0, "g": 0, "h": "La Couronne", "hx": 375.0, "hy": 609.5},
-{"id": "26-07", "d": "18", "n": "Cher", "r": "Centre-Val de Loire", "v": "Bourges", "e": "CH Jacques Cœur Bourges-Sancerre", "t": "CH", "i": "Relations humaines", "f": "rh", "x": 555.5, "y": 450.0, "a": 0, "g": 0, "h": "Bourges", "hx": 555.5, "hy": 450.0},
-{"id": "26-08", "d": "18", "n": "Cher", "r": "Centre-Val de Loire", "v": "Vierzon", "e": "CH de Vierzon", "t": "CH", "i": "Opérations", "f": "ops", "x": 530.5, "y": 434.4, "a": 0, "g": 0, "h": "Vierzon", "hx": 530.5, "hy": 434.4},
-{"id": "26-09", "d": "19", "n": "Corrèze", "r": "Nouvelle-Aquitaine", "v": "Tulle", "e": "CH de Tulle et EHPAD du pays de Brive", "t": "CH", "i": "Adjoint à la directrice déléguée des EHPAD, chargé des EHPAD du CH de Tulle", "f": "ops", "x": 504.7, "y": 651.3, "a": 1, "g": 0, "h": "Tulle", "hx": 504.7, "hy": 651.3},
-{"id": "26-10", "d": "2B", "n": "Haute-Corse", "r": "Corse", "v": "Bastia", "e": "CH de Bastia, Corte et Calvi", "t": "CH", "i": "Ressources humaines non médicales, dialogue social et gestion budgétaire", "f": "rh", "x": 1129.6, "y": 915.3, "a": 0, "g": 0, "h": "Bastia", "hx": 1129.6, "hy": 915.3},
-{"id": "26-11", "d": "21", "n": "Côte-d'Or", "r": "Bourgogne-Franche-Comté", "v": "Dijon", "e": "CHU Dijon Bourgogne", "t": "CHU", "i": "Recherche et innovation", "f": "med", "x": 753.1, "y": 422.7, "a": 0, "g": 1, "h": "Dijon", "hx": 753.1, "hy": 422.7},
-{"id": "26-12", "d": "21", "n": "Côte-d'Or", "r": "Bourgogne-Franche-Comté", "v": "Dijon", "e": "CHU Dijon Bourgogne", "t": "CHU", "i": "Affaires économiques et logistiques", "f": "ach", "x": 753.1, "y": 422.7, "a": 1, "g": 1, "h": "Dijon", "hx": 753.1, "hy": 422.7},
-{"id": "26-13", "d": "22", "n": "Côtes-d'Armor", "r": "Bretagne", "v": "Saint-Brieuc", "e": "CH de Saint-Brieuc-Tréguier-Paimpol et Lannion-Trestel", "t": "CH", "i": "Qualité, gestion des risques et situations sanitaires exceptionnelles", "f": "qua", "x": 175.4, "y": 275.6, "a": 0, "g": 0, "h": "Saint-Brieuc", "hx": 175.4, "hy": 275.6},
-{"id": "26-14", "d": "23", "n": "Creuse", "r": "Nouvelle-Aquitaine", "v": "Guéret", "e": "CH de Guéret, Bourganeuf et Évaux-les-Bains", "t": "CH", "i": "Finances, performance, contractualisation interne et SIH", "f": "fin", "x": 514.0, "y": 550.8, "a": 0, "g": 0, "h": "Guéret", "hx": 514.0, "hy": 550.8},
-{"id": "26-15", "d": "24", "n": "Dordogne", "r": "Nouvelle-Aquitaine", "v": "Périgueux", "e": "CH de Périgueux, Lanmary, Sarlat, Domme et Nontron", "t": "CH", "i": "Ressources humaines et formation continue", "f": "rh", "x": 421.5, "y": 658.2, "a": 0, "g": 0, "h": "Périgueux", "hx": 421.5, "hy": 658.2},
-{"id": "26-16", "d": "24", "n": "Dordogne", "r": "Nouvelle-Aquitaine", "v": "Montpon-Ménestérol", "e": "CH Vauclaire et CHI Ribérac-Dronne-Double", "t": "PSY", "i": "Affaires financières et contrôle interne", "f": "fin", "x": 377.2, "y": 676.5, "a": 0, "g": 0, "h": "Montpon-Ménestérol", "hx": 377.2, "hy": 676.5},
-{"id": "26-17", "d": "25", "n": "Doubs", "r": "Bourgogne-Franche-Comté", "v": "Besançon", "e": "CHU Besançon Franche-Comté", "t": "CHU", "i": "Affaires médicales", "f": "med", "x": 829.2, "y": 427.5, "a": 0, "g": 1, "h": "Besançon", "hx": 829.2, "hy": 427.5},
-{"id": "26-18", "d": "26", "n": "Drôme", "r": "Auvergne-Rhône-Alpes", "v": "Montélimar", "e": "GH Portes de Provence", "t": "CH", "i": "Stratégie et affaires médicales", "f": "str", "x": 740.4, "y": 729.5, "a": 0, "g": 0, "h": "Montélimar", "hx": 740.4, "hy": 729.5},
-{"id": "26-19", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Dreux", "e": "CH Victor-Jousselin", "t": "CH", "i": "Nouvel hôpital", "f": "str", "x": 480.8, "y": 265.3, "a": 0, "g": 0, "h": "Dreux", "hx": 480.8, "hy": 265.3},
-{"id": "26-20", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Bonneval", "e": "CH Henry-Ey", "t": "PSY", "i": "Projets, coopérations, usagers et affaires juridiques", "f": "str", "x": 481.0, "y": 326.8, "a": 0, "g": 0, "h": "Bonneval", "hx": 481.0, "hy": 326.8},
-{"id": "26-21", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Bonneval", "e": "CH Henry-Ey", "t": "PSY", "i": "Affaires financières, logistiques et économiques", "f": "fin", "x": 481.0, "y": 326.8, "a": 0, "g": 0, "h": "Bonneval", "hx": 481.0, "hy": 326.8},
-{"id": "26-22", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Châteaudun", "e": "CH de Châteaudun, Nogent-le-Rotrou et La Loupe", "t": "CH", "i": "Filière médico-sociale", "f": "ops", "x": 477.2, "y": 339.2, "a": 0, "g": 0, "h": "Châteaudun", "hx": 477.2, "hy": 339.2},
-{"id": "26-23", "d": "29", "n": "Finistère", "r": "Bretagne", "v": "Brest", "e": "CHU de Brest", "t": "CHU", "i": "Adjoint à la directrice des affaires médicales", "f": "med", "x": 47.6, "y": 278.7, "a": 1, "g": 1, "h": "Brest", "hx": 47.6, "hy": 278.7},
-{"id": "26-24", "d": "30", "n": "Gard", "r": "Occitanie", "v": "Alès", "e": "CH d'Alès-Cévennes et de Ponteils", "t": "CH", "i": "Stratégie financière et patientèle", "f": "fin", "x": 687.5, "y": 778.2, "a": 0, "g": 0, "h": "Alès", "hx": 687.5, "hy": 778.2},
-{"id": "26-25", "d": "30", "n": "Gard", "r": "Occitanie", "v": "Bagnols-sur-Cèze", "e": "CH de Bagnols-sur-Cèze", "t": "CH", "i": "Ressources humaines", "f": "rh", "x": 730.5, "y": 773.3, "a": 0, "g": 0, "h": "Bagnols-sur-Cèze", "hx": 730.5, "hy": 773.3},
-{"id": "26-26", "d": "31", "n": "Haute-Garonne", "r": "Occitanie", "v": "Toulouse", "e": "CHU de Toulouse", "t": "CHU", "i": "Adjoint à la directrice de la recherche et de l'innovation", "f": "med", "x": 475.3, "y": 835.4, "a": 1, "g": 2, "h": "Toulouse", "hx": 475.3, "hy": 835.4},
-{"id": "26-27", "d": "34", "n": "Hérault", "r": "Occitanie", "v": "Montpellier", "e": "CHU de Montpellier", "t": "CHU", "i": "Adjoint au directeur des affaires financières, de la contractualisation interne et des admissions", "f": "fin", "x": 671.8, "y": 835.5, "a": 1, "g": 2, "h": "Montpellier", "hx": 671.8, "hy": 835.5},
-{"id": "26-28", "d": "34", "n": "Hérault", "r": "Occitanie", "v": "Montpellier", "e": "CHU de Montpellier", "t": "CHU", "i": "Adjoint au directeur des ressources humaines et de la formation, pilotage RH", "f": "rh", "x": 671.8, "y": 835.5, "a": 1, "g": 2, "h": "Montpellier", "hx": 671.8, "hy": 835.5},
-{"id": "26-29", "d": "35", "n": "Ille-et-Vilaine", "r": "Bretagne", "v": "Saint-Malo", "e": "GH Rance Émeraude", "t": "CH", "i": "GHT et coopérations territoriales", "f": "str", "x": 232.3, "y": 264.7, "a": 0, "g": 0, "h": "Saint-Malo", "hx": 232.3, "hy": 264.7},
-{"id": "26-30", "d": "36", "n": "Indre", "r": "Centre-Val de Loire", "v": "Châteauroux", "e": "CH de Châteauroux-Le Blanc et La Châtre", "t": "CH", "i": "Ressources médicales de territoire et recherche clinique", "f": "med", "x": 501.4, "y": 479.5, "a": 0, "g": 0, "h": "Châteauroux", "hx": 501.4, "hy": 479.5},
-{"id": "26-31", "d": "37", "n": "Indre-et-Loire", "r": "Centre-Val de Loire", "v": "Tours", "e": "CHU de Tours", "t": "CHU", "i": "Adjoint au directeur des achats, de la logistique, des approvisionnements et de la transition écologique", "f": "ach", "x": 427.8, "y": 413.1, "a": 1, "g": 1, "h": "Tours", "hx": 427.8, "hy": 413.1},
-{"id": "26-32", "d": "37", "n": "Indre-et-Loire", "r": "Centre-Val de Loire", "v": "Chinon", "e": "CH de Chinon (direction commune du CHU de Tours)", "t": "CH", "i": "Adjoint à la directrice déléguée du CH de Chinon", "f": "ops", "x": 392.2, "y": 437.3, "a": 1, "g": 0, "h": "Chinon", "hx": 392.2, "hy": 437.3},
-{"id": "26-33", "d": "38", "n": "Isère", "r": "Auvergne-Rhône-Alpes", "v": "Vienne", "e": "CH de Vienne, Beaurepaire, Condrieu et Pilat Rhodanien", "t": "CH", "i": "Projets et affaires générales", "f": "str", "x": 747.3, "y": 621.5, "a": 0, "g": 0, "h": "Vienne", "hx": 747.3, "hy": 621.5},
-{"id": "26-34", "d": "38", "n": "Isère", "r": "Auvergne-Rhône-Alpes", "v": "Saint-Marcellin", "e": "CHI Vercors Isère", "t": "CH", "i": "Affaires financières, BDE et systèmes d'information", "f": "fin", "x": 783.0, "y": 662.3, "a": 0, "g": 0, "h": "Saint-Marcellin", "hx": 783.0, "hy": 662.3},
-{"id": "26-35", "d": "42", "n": "Loire", "r": "Auvergne-Rhône-Alpes", "v": "Saint-Étienne", "e": "CHU de Saint-Étienne, avec mise à disposition du CH d'Ardèche Nord", "t": "CHU", "i": "Finances et contrôle de gestion", "f": "fin", "x": 709.7, "y": 632.4, "a": 0, "g": 1, "h": "Saint-Étienne", "hx": 709.7, "hy": 632.4},
-{"id": "26-36", "d": "44", "n": "Loire-Atlantique", "r": "Pays de la Loire", "v": "Bouguenais", "e": "CH Georges-Daumézon et Bel-Air", "t": "PSY", "i": "Affaires financières et économiques, système d'information", "f": "fin", "x": 251.0, "y": 429.3, "a": 0, "g": 2, "h": "Nantes", "hx": 256.6, "hy": 425.4},
-{"id": "26-37", "d": "44", "n": "Loire-Atlantique", "r": "Pays de la Loire", "v": "Ancenis", "e": "CH Erdre et Loire", "t": "CH", "i": "Achats, logistique et travaux", "f": "ach", "x": 286.7, "y": 410.4, "a": 0, "g": 0, "h": "Ancenis", "hx": 286.7, "hy": 410.4},
-{"id": "26-38", "d": "45", "n": "Loiret", "r": "Centre-Val de Loire", "v": "Orléans", "e": "CHU d'Orléans", "t": "CHU", "i": "Adjoint à la directrice des ressources humaines", "f": "rh", "x": 519.1, "y": 358.6, "a": 1, "g": 1, "h": "Orléans", "hx": 519.1, "hy": 358.6},
-{"id": "26-39", "d": "46", "n": "Lot", "r": "Occitanie", "v": "Cahors", "e": "CH de Cahors", "t": "CH", "i": "Affaires générales et coopérations territoriales", "f": "str", "x": 476.6, "y": 741.5, "a": 0, "g": 0, "h": "Cahors", "hx": 476.6, "hy": 741.5},
-{"id": "26-40", "d": "51", "n": "Marne", "r": "Grand Est", "v": "Reims", "e": "CHU de Reims et GH Sud-Ardennes", "t": "CHU", "i": "Affaires médicales et affaires générales", "f": "med", "x": 675.9, "y": 207.2, "a": 0, "g": 1, "h": "Reims", "hx": 675.9, "hy": 207.2},
-{"id": "26-41", "d": "88", "n": "Vosges", "r": "Grand Est", "v": "Mirecourt", "e": "CH Ravenel (avec le CPN de Laxou)", "t": "PSY", "i": "Ressources humaines et affaires médicales du CH Ravenel", "f": "rh", "x": 833.3, "y": 310.3, "a": 0, "g": 0, "h": "Mirecourt", "hx": 833.3, "hy": 310.3},
-{"id": "26-42", "d": "55", "n": "Meuse", "r": "Grand Est", "v": "Verdun", "e": "GHT Cœur Grand Est", "t": "CH", "i": "Affaires générales et juridiques du GHT", "f": "str", "x": 774.8, "y": 216.8, "a": 0, "g": 0, "h": "Verdun", "hx": 774.8, "hy": 216.8},
-{"id": "26-43", "d": "52", "n": "Haute-Marne", "r": "Grand Est", "v": "Saint-Dizier", "e": "CH de la Haute-Marne et de Vitry-le-François", "t": "CH", "i": "Adjoint auprès du directeur délégué", "f": "ops", "x": 744.6, "y": 275.7, "a": 1, "g": 0, "h": "Saint-Dizier", "hx": 744.6, "hy": 275.7},
-{"id": "26-44", "d": "55", "n": "Meuse", "r": "Grand Est", "v": "Verdun", "e": "CH de Verdun-Saint-Mihiel et de Bar-le-Duc Fains-Véel", "t": "CH", "i": "Finances", "f": "fin", "x": 774.8, "y": 216.8, "a": 0, "g": 0, "h": "Verdun", "hx": 774.8, "hy": 216.8},
-{"id": "26-45", "d": "57", "n": "Moselle", "r": "Grand Est", "v": "Metz", "e": "CHR Metz-Thionville", "t": "CHU", "i": "Innovation et communication", "f": "med", "x": 832.6, "y": 219.3, "a": 0, "g": 1, "h": "Metz", "hx": 832.6, "hy": 219.3},
-{"id": "26-46", "d": "57", "n": "Moselle", "r": "Grand Est", "v": "Metz", "e": "CHR Metz-Thionville", "t": "CHU", "i": "Adjoint au directeur des finances et de la performance", "f": "fin", "x": 832.6, "y": 219.3, "a": 1, "g": 1, "h": "Metz", "hx": 832.6, "hy": 219.3},
-{"id": "26-47", "d": "58", "n": "Nièvre", "r": "Bourgogne-Franche-Comté", "v": "Nevers", "e": "CH de Nevers et GHT 58", "t": "CH", "i": "Affaires médicales et recherche clinique", "f": "med", "x": 613.1, "y": 460.6, "a": 0, "g": 0, "h": "Nevers", "hx": 613.1, "hy": 460.6},
-{"id": "26-48", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Douai", "e": "CH de Douai", "t": "CH", "i": "Performance, efficience et contractualisation", "f": "fin", "x": 606.6, "y": 84.7, "a": 0, "g": 0, "h": "Douai", "hx": 606.6, "hy": 84.7},
-{"id": "26-49", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Roubaix", "e": "CH de Roubaix", "t": "CH", "i": "Services économiques et logistiques", "f": "ach", "x": 613.4, "y": 48.6, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3},
-{"id": "26-50", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Seclin", "e": "GH Seclin Carvin", "t": "CH", "i": "Services supports à la clinique et pôle AMT, transformation écologique et RSE, usagers", "f": "ops", "x": 602.9, "y": 64.8, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3},
-{"id": "26-51", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Valenciennes", "e": "CH de Valenciennes et de Fourmies", "t": "CH", "i": "Recherche et innovation, directeur de cabinet", "f": "med", "x": 638.4, "y": 85.8, "a": 0, "g": 0, "h": "Valenciennes", "hx": 638.4, "hy": 85.8},
-{"id": "26-52", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Saint-André-lez-Lille", "e": "EPSM de l'agglomération lilloise", "t": "PSY", "i": "Affaires financières, frais de séjour et coordination du contrôle de gestion du territoire", "f": "fin", "x": 604.5, "y": 51.7, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3},
-{"id": "26-53", "d": "60", "n": "Oise", "r": "Hauts-de-France", "v": "Compiègne", "e": "CHI Compiègne-Noyon", "t": "CH", "i": "Affaires médicales, stratégie et recherche", "f": "med", "x": 588.4, "y": 190.7, "a": 0, "g": 0, "h": "Compiègne", "hx": 588.4, "hy": 190.7},
-{"id": "26-54", "d": "61", "n": "Orne", "r": "Normandie", "v": "Alençon", "e": "CHI Alençon-Mamers, CPO et CH de Sées", "t": "CH", "i": "Information médicale et système d'information", "f": "num", "x": 386.0, "y": 296.1, "a": 0, "g": 0, "h": "Alençon", "hx": 386.0, "hy": 296.1},
-{"id": "26-55", "d": "62", "n": "Pas-de-Calais", "r": "Hauts-de-France", "v": "Lens", "e": "CH de Lens, Béthune-Beuvry, Hénin-Beaumont et La Bassée", "t": "CH", "i": "Achats et approvisionnements", "f": "ach", "x": 588.8, "y": 77.7, "a": 0, "g": 0, "h": "Lens", "hx": 588.8, "hy": 77.7},
-{"id": "26-56", "d": "62", "n": "Pas-de-Calais", "r": "Hauts-de-France", "v": "Beuvry", "e": "CH de Béthune-Beuvry et de La Bassée", "t": "CH", "i": "Ressources humaines, adjoint au DRH des Hôpitaux publics de l'Artois", "f": "rh", "x": 578.7, "y": 68.4, "a": 1, "g": 0, "h": "Beuvry", "hx": 578.7, "hy": 68.4},
-{"id": "26-57", "d": "66", "n": "Pyrénées-Orientales", "r": "Occitanie", "v": "Perpignan", "e": "CH de Perpignan", "t": "CH", "i": "Système d'information et transformation numérique", "f": "num", "x": 592.4, "y": 937.4, "a": 0, "g": 1, "h": "Perpignan", "hx": 592.4, "hy": 937.4},
-{"id": "26-58", "d": "66", "n": "Pyrénées-Orientales", "r": "Occitanie", "v": "Thuir", "e": "CH de Thuir", "t": "PSY", "i": "Affaires médicales, attractivité et projet social médical", "f": "med", "x": 580.9, "y": 944.7, "a": 0, "g": 1, "h": "Perpignan", "hx": 592.4, "hy": 937.4},
-{"id": "26-59", "d": "67", "n": "Bas-Rhin", "r": "Grand Est", "v": "Sélestat", "e": "GH Sélestat-Obernai et HI du Val d'Argent", "t": "CH", "i": "Ressources financières", "f": "fin", "x": 931.0, "y": 310.0, "a": 0, "g": 0, "h": "Sélestat", "hx": 931.0, "hy": 310.0},
-{"id": "26-60", "d": "67", "n": "Bas-Rhin", "r": "Grand Est", "v": "Strasbourg", "e": "Hôpitaux universitaires de Strasbourg", "t": "CHU", "i": "Adjoint au sein de la direction des affaires médicales", "f": "med", "x": 950.8, "y": 273.0, "a": 1, "g": 2, "h": "Strasbourg", "hx": 950.8, "hy": 273.0},
-{"id": "26-61", "d": "68", "n": "Haut-Rhin", "r": "Grand Est", "v": "Colmar", "e": "Hôpitaux civils de Colmar", "t": "CH", "i": "Appui au développement du GHT et de la direction commune", "f": "str", "x": 925.2, "y": 330.5, "a": 0, "g": 0, "h": "Colmar", "hx": 925.2, "hy": 330.5},
-{"id": "26-62", "d": "68", "n": "Haut-Rhin", "r": "Grand Est", "v": "Mulhouse", "e": "GHR Mulhouse et Sud-Alsace", "t": "CH", "i": "Directeur référent de pôle", "f": "ops", "x": 925.2, "y": 367.0, "a": 0, "g": 1, "h": "Mulhouse", "hx": 925.2, "hy": 367.0},
-{"id": "26-63", "d": "69", "n": "Rhône", "r": "Auvergne-Rhône-Alpes", "v": "Villefranche-sur-Saône", "e": "Hôpitaux Nord-Ouest", "t": "CH", "i": "Adjoint au DGA chargé des affaires médicales", "f": "med", "x": 734.1, "y": 570.2, "a": 1, "g": 0, "h": "Villefranche-sur-Saône", "hx": 734.1, "hy": 570.2},
-{"id": "26-64", "d": "69", "n": "Rhône", "r": "Auvergne-Rhône-Alpes", "v": "Bron", "e": "CHS du Vinatier", "t": "PSY", "i": "Directeur des ressources humaines adjoint", "f": "rh", "x": 749.7, "y": 597.7, "a": 1, "g": 2, "h": "Lyon", "hx": 744.7, "hy": 596.7},
-{"id": "26-65", "d": "70", "n": "Haute-Saône", "r": "Bourgogne-Franche-Comté", "v": "Vesoul", "e": "GH de la Haute-Saône", "t": "CH", "i": "Qualité, gestion des risques et affaires juridiques", "f": "qua", "x": 837.0, "y": 385.2, "a": 0, "g": 0, "h": "Vesoul", "hx": 837.0, "hy": 385.2},
-{"id": "26-66", "d": "71", "n": "Saône-et-Loire", "r": "Bourgogne-Franche-Comté", "v": "Mâcon", "e": "CH de Mâcon", "t": "CH", "i": "Adjoint au directeur des affaires financières et de la stratégie", "f": "fin", "x": 741.7, "y": 534.0, "a": 1, "g": 0, "h": "Mâcon", "hx": 741.7, "hy": 534.0},
-{"id": "26-67", "d": "72", "n": "Sarthe", "r": "Pays de la Loire", "v": "Le Mans", "e": "CH du Mans", "t": "CH", "i": "Adjoint au directeur des finances", "f": "fin", "x": 392.4, "y": 344.4, "a": 1, "g": 1, "h": "Le Mans", "hx": 392.4, "hy": 344.4},
-{"id": "26-68", "d": "72", "n": "Sarthe", "r": "Pays de la Loire", "v": "Allonnes", "e": "EPSM de la Sarthe", "t": "PSY", "i": "Parcours, qualité et usages numériques, directeur délégué du pôle médico-administratif", "f": "qua", "x": 389.1, "y": 348.2, "a": 0, "g": 1, "h": "Le Mans", "hx": 392.4, "hy": 344.4},
-{"id": "26-69", "d": "74", "n": "Haute-Savoie", "r": "Auvergne-Rhône-Alpes", "v": "Annecy", "e": "CH Annecy Genevois et Pays de Gex", "t": "CH", "i": "Usagers, qualité, affaires juridiques et filière santé mentale", "f": "qua", "x": 843.2, "y": 575.9, "a": 0, "g": 1, "h": "Annecy", "hx": 843.2, "hy": 575.9},
-{"id": "26-70", "d": "75", "n": "Paris", "r": "Île-de-France", "v": "Paris", "e": "AP-HP. Sorbonne Université", "t": "CHU", "i": "Adjoint aux achats, au développement durable et à la logistique", "f": "ach", "x": 553.2, "y": 253.3, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-71", "d": "75", "n": "Paris", "r": "Île-de-France", "v": "Paris", "e": "AP-HP. Centre Université Paris Cité", "t": "CHU", "i": "Adjoint au directeur des achats, services économiques et logistique", "f": "ach", "x": 553.2, "y": 253.3, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-72", "d": "92", "n": "Hauts-de-Seine", "r": "Île-de-France", "v": "Colombes", "e": "AP-HP. Nord Université Paris Cité", "t": "CHU", "i": "Adjoint au DRH, chargé des RH de Louis-Mourier et Bretonneau", "f": "rh", "x": 546.3, "y": 246.0, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-73", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "AP-HP. Hôpitaux universitaires Henri-Mondor", "t": "CHU", "i": "Adjoint au directeur usagers, risques, crise, qualité et affaires générales", "f": "qua", "x": 561.7, "y": 260.1, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-74", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Limeil-Brévannes", "e": "AP-HP. Hôpitaux universitaires Henri-Mondor", "t": "CHU", "i": "Adjoint au directeur du site Émile-Roux", "f": "ops", "x": 563.3, "y": 265.5, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-75", "d": "76", "n": "Seine-Maritime", "r": "Normandie", "v": "Rouen", "e": "CHU de Rouen", "t": "CHU", "i": "Adjoint à la directrice des finances et du contrôle de gestion", "f": "fin", "x": 463.1, "y": 186.3, "a": 1, "g": 1, "h": "Rouen", "hx": 463.1, "hy": 186.3},
-{"id": "26-76", "d": "76", "n": "Seine-Maritime", "r": "Normandie", "v": "Le Havre", "e": "GH Le Havre", "t": "CH", "i": "Pilotage de gestion et performance", "f": "fin", "x": 391.4, "y": 178.5, "a": 0, "g": 1, "h": "Le Havre", "hx": 391.4, "hy": 178.5},
-{"id": "26-77", "d": "77", "n": "Seine-et-Marne", "r": "Île-de-France", "v": "Meaux", "e": "Grand hôpital de l'Est francilien", "t": "CH", "i": "Relations avec les usagers, directeur référent de pôle", "f": "qua", "x": 592.1, "y": 241.6, "a": 0, "g": 0, "h": "Meaux", "hx": 592.1, "hy": 241.6},
-{"id": "26-78", "d": "77", "n": "Seine-et-Marne", "r": "Île-de-France", "v": "Meaux", "e": "Grand hôpital de l'Est francilien", "t": "CH", "i": "Achats, directeur référent de pôle", "f": "ach", "x": 592.1, "y": 241.6, "a": 0, "g": 0, "h": "Meaux", "hx": 592.1, "hy": 241.6},
-{"id": "26-79", "d": "78", "n": "Yvelines", "r": "Île-de-France", "v": "Poissy", "e": "CHI de Poissy-Saint-Germain et Meulan-les-Mureaux, CH de Mantes-la-Jolie", "t": "CH", "i": "Directeur référent des filières médecine et urgences", "f": "ops", "x": 531.4, "y": 244.7, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-80", "d": "80", "n": "Somme", "r": "Hauts-de-France", "v": "Abbeville", "e": "CH d'Abbeville et CHI de la Baie de Somme", "t": "CH", "i": "Qualité, gestion des risques, affaires générales et usagers", "f": "qua", "x": 517.6, "y": 113.6, "a": 0, "g": 0, "h": "Abbeville", "hx": 517.6, "hy": 113.6},
-{"id": "26-81", "d": "80", "n": "Somme", "r": "Hauts-de-France", "v": "Dury", "e": "EPSM de la Somme", "t": "PSY", "i": "Finances, contrôle de gestion, système d'information et usagers", "f": "fin", "x": 548.5, "y": 142.7, "a": 0, "g": 1, "h": "Amiens", "hx": 550.7, "hy": 136.9},
-{"id": "26-82", "d": "84", "n": "Vaucluse", "r": "Provence-Alpes-Côte d'Azur", "v": "Avignon", "e": "CH d'Avignon", "t": "CH", "i": "Adjoint au directeur des affaires médicales", "f": "med", "x": 746.2, "y": 796.7, "a": 1, "g": 0, "h": "Avignon", "hx": 746.2, "hy": 796.7},
-{"id": "26-83", "d": "84", "n": "Vaucluse", "r": "Provence-Alpes-Côte d'Azur", "v": "Apt", "e": "CH d'Apt", "t": "CH", "i": "Ressources humaines, communication et usagers", "f": "rh", "x": 793.6, "y": 803.5, "a": 0, "g": 0, "h": "Apt", "hx": 793.6, "hy": 803.5},
-{"id": "26-84", "d": "87", "n": "Haute-Vienne", "r": "Nouvelle-Aquitaine", "v": "Limoges", "e": "CHU de Limoges", "t": "CHU", "i": "Ressources logistiques et hôtelières, adjoint au directeur du pôle ressources matérielles et nouveau Dupuytren 1", "f": "ach", "x": 465.0, "y": 587.5, "a": 1, "g": 1, "h": "Limoges", "hx": 465.0, "hy": 587.5},
-{"id": "26-85", "d": "88", "n": "Vosges", "r": "Grand Est", "v": "Saint-Dié-des-Vosges", "e": "CHI Hôpitaux du Massif des Vosges", "t": "CH", "i": "Affaires juridiques et contractualisation des pôles", "f": "qua", "x": 893.8, "y": 309.5, "a": 0, "g": 0, "h": "Saint-Dié-des-Vosges", "hx": 893.8, "hy": 309.5},
-{"id": "26-86", "d": "89", "n": "Yonne", "r": "Bourgogne-Franche-Comté", "v": "Sens", "e": "CH de Sens et de Joigny", "t": "CH", "i": "Adjoint au directeur des affaires financières du GHT Nord Yonne", "f": "fin", "x": 622.0, "y": 326.4, "a": 1, "g": 0, "h": "Sens", "hx": 622.0, "hy": 326.4},
-{"id": "26-87", "d": "90", "n": "Territoire de Belfort", "r": "Bourgogne-Franche-Comté", "v": "Trévenans", "e": "Hôpital Nord Franche-Comté", "t": "CH", "i": "Relations avec les usagers et qualité", "f": "qua", "x": 891.6, "y": 389.4, "a": 0, "g": 0, "h": "Trévenans", "hx": 891.6, "hy": 389.4},
-{"id": "26-88", "d": "90", "n": "Territoire de Belfort", "r": "Bourgogne-Franche-Comté", "v": "Trévenans", "e": "Hôpital Nord Franche-Comté", "t": "CH", "i": "Adjoint au directeur des affaires financières, performance et contractualisation", "f": "fin", "x": 891.6, "y": 389.4, "a": 1, "g": 0, "h": "Trévenans", "hx": 891.6, "hy": 389.4},
-{"id": "26-89", "d": "91", "n": "Essonne", "r": "Île-de-France", "v": "Orsay", "e": "GH Nord Essonne", "t": "CH", "i": "Achats et logistique, directeur référent des pôles chirurgie et ambulatoire", "f": "ach", "x": 541.2, "y": 270.7, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-90", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Villejuif", "e": "GH Fondation Vallée - Paul Guiraud et EPS Érasme", "t": "PSY", "i": "Recherche, innovation et numérique du GHT Psy Sud Paris", "f": "med", "x": 554.0, "y": 259.9, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-91", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-92", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-93", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3},
-{"id": "26-94", "d": "95", "n": "Val-d'Oise", "r": "Île-de-France", "v": "Gonesse", "e": "CH de Gonesse, GHT Plaine de France", "t": "CH", "i": "Performance des plateaux techniques du GHT", "f": "fin", "x": 560.7, "y": 238.5, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3}
+{"id": "26-01", "d": "01", "n": "Ain", "r": "Auvergne-Rhône-Alpes", "v": "Bourg-en-Bresse", "e": "CH de Bourg-en-Bresse, Pont-de-Vaux et Hauteville", "t": "CH", "i": "Projets et développement de l'HAD", "f": "str", "x": 772.6, "y": 545.3, "a": 0, "g": 0, "h": "Bourg-en-Bresse", "hx": 772.6, "hy": 545.3, "s": ["ops"]},
+{"id": "26-02", "d": "07", "n": "Ardèche", "r": "Auvergne-Rhône-Alpes", "v": "Annonay", "e": "CH d'Ardèche Nord", "t": "CH", "i": "Affaires financières", "f": "fin", "x": 732.1, "y": 653.5, "a": 0, "g": 0, "h": "Annonay", "hx": 732.1, "hy": 653.5, "s": []},
+{"id": "26-03", "d": "10", "n": "Aube", "r": "Grand Est", "v": "Troyes", "e": "Hôpitaux Champagne Sud", "t": "CH", "i": "Qualité et gestion des risques", "f": "qua", "x": 681.5, "y": 314.4, "a": 0, "g": 0, "h": "Troyes", "hx": 681.5, "hy": 314.4, "s": []},
+{"id": "26-04", "d": "13", "n": "Bouches-du-Rhône", "r": "Provence-Alpes-Côte d'Azur", "v": "Marseille", "e": "AP-HM", "t": "CHU", "i": "Adjoint au directeur des ressources humaines", "f": "rh", "x": 794.3, "y": 867.9, "a": 1, "g": 2, "h": "Marseille", "hx": 794.3, "hy": 867.9, "s": []},
+{"id": "26-05", "d": "15", "n": "Cantal", "r": "Auvergne-Rhône-Alpes", "v": "Aurillac", "e": "CH d'Aurillac, Mauriac et Chaudes-Aigues", "t": "CH", "i": "Affaires financières", "f": "fin", "x": 556.8, "y": 689.7, "a": 0, "g": 0, "h": "Aurillac", "hx": 556.8, "hy": 689.7, "s": []},
+{"id": "26-06", "d": "16", "n": "Charente", "r": "Nouvelle-Aquitaine", "v": "La Couronne", "e": "CH Camille Claudel", "t": "PSY", "i": "Affaires générales, finances, admissions et structures médico-sociales", "f": "str", "x": 375.0, "y": 609.5, "a": 0, "g": 0, "h": "La Couronne", "hx": 375.0, "hy": 609.5, "s": ["fin", "ops"]},
+{"id": "26-07", "d": "18", "n": "Cher", "r": "Centre-Val de Loire", "v": "Bourges", "e": "CH Jacques Cœur Bourges-Sancerre", "t": "CH", "i": "Relations humaines", "f": "rh", "x": 555.5, "y": 450.0, "a": 0, "g": 0, "h": "Bourges", "hx": 555.5, "hy": 450.0, "s": []},
+{"id": "26-08", "d": "18", "n": "Cher", "r": "Centre-Val de Loire", "v": "Vierzon", "e": "CH de Vierzon", "t": "CH", "i": "Opérations", "f": "ops", "x": 530.5, "y": 434.4, "a": 0, "g": 0, "h": "Vierzon", "hx": 530.5, "hy": 434.4, "s": []},
+{"id": "26-09", "d": "19", "n": "Corrèze", "r": "Nouvelle-Aquitaine", "v": "Tulle", "e": "CH de Tulle et EHPAD du pays de Brive", "t": "CH", "i": "Adjoint à la directrice déléguée des EHPAD, chargé des EHPAD du CH de Tulle", "f": "ops", "x": 504.7, "y": 651.3, "a": 1, "g": 0, "h": "Tulle", "hx": 504.7, "hy": 651.3, "s": []},
+{"id": "26-10", "d": "2B", "n": "Haute-Corse", "r": "Corse", "v": "Bastia", "e": "CH de Bastia, Corte et Calvi", "t": "CH", "i": "Ressources humaines non médicales, dialogue social et gestion budgétaire", "f": "rh", "x": 1129.6, "y": 915.3, "a": 0, "g": 0, "h": "Bastia", "hx": 1129.6, "hy": 915.3, "s": ["fin"]},
+{"id": "26-11", "d": "21", "n": "Côte-d'Or", "r": "Bourgogne-Franche-Comté", "v": "Dijon", "e": "CHU Dijon Bourgogne", "t": "CHU", "i": "Recherche et innovation", "f": "med", "x": 753.1, "y": 422.7, "a": 0, "g": 1, "h": "Dijon", "hx": 753.1, "hy": 422.7, "s": []},
+{"id": "26-12", "d": "21", "n": "Côte-d'Or", "r": "Bourgogne-Franche-Comté", "v": "Dijon", "e": "CHU Dijon Bourgogne", "t": "CHU", "i": "Affaires économiques et logistiques", "f": "ach", "x": 753.1, "y": 422.7, "a": 1, "g": 1, "h": "Dijon", "hx": 753.1, "hy": 422.7, "s": []},
+{"id": "26-13", "d": "22", "n": "Côtes-d'Armor", "r": "Bretagne", "v": "Saint-Brieuc", "e": "CH de Saint-Brieuc-Tréguier-Paimpol et Lannion-Trestel", "t": "CH", "i": "Qualité, gestion des risques et situations sanitaires exceptionnelles", "f": "qua", "x": 175.4, "y": 275.6, "a": 0, "g": 0, "h": "Saint-Brieuc", "hx": 175.4, "hy": 275.6, "s": []},
+{"id": "26-14", "d": "23", "n": "Creuse", "r": "Nouvelle-Aquitaine", "v": "Guéret", "e": "CH de Guéret, Bourganeuf et Évaux-les-Bains", "t": "CH", "i": "Finances, performance, contractualisation interne et SIH", "f": "fin", "x": 514.0, "y": 550.8, "a": 0, "g": 0, "h": "Guéret", "hx": 514.0, "hy": 550.8, "s": ["num"]},
+{"id": "26-15", "d": "24", "n": "Dordogne", "r": "Nouvelle-Aquitaine", "v": "Périgueux", "e": "CH de Périgueux, Lanmary, Sarlat, Domme et Nontron", "t": "CH", "i": "Ressources humaines et formation continue", "f": "rh", "x": 421.5, "y": 658.2, "a": 0, "g": 0, "h": "Périgueux", "hx": 421.5, "hy": 658.2, "s": []},
+{"id": "26-16", "d": "24", "n": "Dordogne", "r": "Nouvelle-Aquitaine", "v": "Montpon-Ménestérol", "e": "CH Vauclaire et CHI Ribérac-Dronne-Double", "t": "PSY", "i": "Affaires financières et contrôle interne", "f": "fin", "x": 377.2, "y": 676.5, "a": 0, "g": 0, "h": "Montpon-Ménestérol", "hx": 377.2, "hy": 676.5, "s": []},
+{"id": "26-17", "d": "25", "n": "Doubs", "r": "Bourgogne-Franche-Comté", "v": "Besançon", "e": "CHU Besançon Franche-Comté", "t": "CHU", "i": "Affaires médicales", "f": "med", "x": 829.2, "y": 427.5, "a": 0, "g": 1, "h": "Besançon", "hx": 829.2, "hy": 427.5, "s": []},
+{"id": "26-18", "d": "26", "n": "Drôme", "r": "Auvergne-Rhône-Alpes", "v": "Montélimar", "e": "GH Portes de Provence", "t": "CH", "i": "Stratégie et affaires médicales", "f": "str", "x": 740.4, "y": 729.5, "a": 0, "g": 0, "h": "Montélimar", "hx": 740.4, "hy": 729.5, "s": ["med"]},
+{"id": "26-19", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Dreux", "e": "CH Victor-Jousselin", "t": "CH", "i": "Nouvel hôpital", "f": "str", "x": 480.8, "y": 265.3, "a": 0, "g": 0, "h": "Dreux", "hx": 480.8, "hy": 265.3, "s": []},
+{"id": "26-20", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Bonneval", "e": "CH Henry-Ey", "t": "PSY", "i": "Projets, coopérations, usagers et affaires juridiques", "f": "str", "x": 481.0, "y": 326.8, "a": 0, "g": 0, "h": "Bonneval", "hx": 481.0, "hy": 326.8, "s": ["qua", "ops"]},
+{"id": "26-21", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Bonneval", "e": "CH Henry-Ey", "t": "PSY", "i": "Affaires financières, logistiques et économiques", "f": "fin", "x": 481.0, "y": 326.8, "a": 0, "g": 0, "h": "Bonneval", "hx": 481.0, "hy": 326.8, "s": ["ach"]},
+{"id": "26-22", "d": "28", "n": "Eure-et-Loir", "r": "Centre-Val de Loire", "v": "Châteaudun", "e": "CH de Châteaudun, Nogent-le-Rotrou et La Loupe", "t": "CH", "i": "Filière médico-sociale", "f": "ops", "x": 477.2, "y": 339.2, "a": 0, "g": 0, "h": "Châteaudun", "hx": 477.2, "hy": 339.2, "s": []},
+{"id": "26-23", "d": "29", "n": "Finistère", "r": "Bretagne", "v": "Brest", "e": "CHU de Brest", "t": "CHU", "i": "Adjoint à la directrice des affaires médicales", "f": "med", "x": 47.6, "y": 278.7, "a": 1, "g": 1, "h": "Brest", "hx": 47.6, "hy": 278.7, "s": []},
+{"id": "26-24", "d": "30", "n": "Gard", "r": "Occitanie", "v": "Alès", "e": "CH d'Alès-Cévennes et de Ponteils", "t": "CH", "i": "Stratégie financière et patientèle", "f": "fin", "x": 687.5, "y": 778.2, "a": 0, "g": 0, "h": "Alès", "hx": 687.5, "hy": 778.2, "s": ["str"]},
+{"id": "26-25", "d": "30", "n": "Gard", "r": "Occitanie", "v": "Bagnols-sur-Cèze", "e": "CH de Bagnols-sur-Cèze", "t": "CH", "i": "Ressources humaines", "f": "rh", "x": 730.5, "y": 773.3, "a": 0, "g": 0, "h": "Bagnols-sur-Cèze", "hx": 730.5, "hy": 773.3, "s": []},
+{"id": "26-26", "d": "31", "n": "Haute-Garonne", "r": "Occitanie", "v": "Toulouse", "e": "CHU de Toulouse", "t": "CHU", "i": "Adjoint à la directrice de la recherche et de l'innovation", "f": "med", "x": 475.3, "y": 835.4, "a": 1, "g": 2, "h": "Toulouse", "hx": 475.3, "hy": 835.4, "s": []},
+{"id": "26-27", "d": "34", "n": "Hérault", "r": "Occitanie", "v": "Montpellier", "e": "CHU de Montpellier", "t": "CHU", "i": "Adjoint au directeur des affaires financières, de la contractualisation interne et des admissions", "f": "fin", "x": 671.8, "y": 835.5, "a": 1, "g": 2, "h": "Montpellier", "hx": 671.8, "hy": 835.5, "s": []},
+{"id": "26-28", "d": "34", "n": "Hérault", "r": "Occitanie", "v": "Montpellier", "e": "CHU de Montpellier", "t": "CHU", "i": "Adjoint au directeur des ressources humaines et de la formation, pilotage RH", "f": "rh", "x": 671.8, "y": 835.5, "a": 1, "g": 2, "h": "Montpellier", "hx": 671.8, "hy": 835.5, "s": []},
+{"id": "26-29", "d": "35", "n": "Ille-et-Vilaine", "r": "Bretagne", "v": "Saint-Malo", "e": "GH Rance Émeraude", "t": "CH", "i": "GHT et coopérations territoriales", "f": "str", "x": 232.3, "y": 264.7, "a": 0, "g": 0, "h": "Saint-Malo", "hx": 232.3, "hy": 264.7, "s": ["ops"]},
+{"id": "26-30", "d": "36", "n": "Indre", "r": "Centre-Val de Loire", "v": "Châteauroux", "e": "CH de Châteauroux-Le Blanc et La Châtre", "t": "CH", "i": "Ressources médicales de territoire et recherche clinique", "f": "med", "x": 501.4, "y": 479.5, "a": 0, "g": 0, "h": "Châteauroux", "hx": 501.4, "hy": 479.5, "s": []},
+{"id": "26-31", "d": "37", "n": "Indre-et-Loire", "r": "Centre-Val de Loire", "v": "Tours", "e": "CHU de Tours", "t": "CHU", "i": "Adjoint au directeur des achats, de la logistique, des approvisionnements et de la transition écologique", "f": "ach", "x": 427.8, "y": 413.1, "a": 1, "g": 1, "h": "Tours", "hx": 427.8, "hy": 413.1, "s": []},
+{"id": "26-32", "d": "37", "n": "Indre-et-Loire", "r": "Centre-Val de Loire", "v": "Chinon", "e": "CH de Chinon (direction commune du CHU de Tours)", "t": "CH", "i": "Adjoint à la directrice déléguée du CH de Chinon", "f": "ops", "x": 392.2, "y": 437.3, "a": 1, "g": 0, "h": "Chinon", "hx": 392.2, "hy": 437.3, "s": []},
+{"id": "26-33", "d": "38", "n": "Isère", "r": "Auvergne-Rhône-Alpes", "v": "Vienne", "e": "CH de Vienne, Beaurepaire, Condrieu et Pilat Rhodanien", "t": "CH", "i": "Projets et affaires générales", "f": "str", "x": 747.3, "y": 621.5, "a": 0, "g": 0, "h": "Vienne", "hx": 747.3, "hy": 621.5, "s": []},
+{"id": "26-34", "d": "38", "n": "Isère", "r": "Auvergne-Rhône-Alpes", "v": "Saint-Marcellin", "e": "CHI Vercors Isère", "t": "CH", "i": "Affaires financières, BDE et systèmes d'information", "f": "fin", "x": 783.0, "y": 662.3, "a": 0, "g": 0, "h": "Saint-Marcellin", "hx": 783.0, "hy": 662.3, "s": ["num"]},
+{"id": "26-35", "d": "42", "n": "Loire", "r": "Auvergne-Rhône-Alpes", "v": "Saint-Étienne", "e": "CHU de Saint-Étienne, avec mise à disposition du CH d'Ardèche Nord", "t": "CHU", "i": "Finances et contrôle de gestion", "f": "fin", "x": 709.7, "y": 632.4, "a": 0, "g": 1, "h": "Saint-Étienne", "hx": 709.7, "hy": 632.4, "s": []},
+{"id": "26-36", "d": "44", "n": "Loire-Atlantique", "r": "Pays de la Loire", "v": "Bouguenais", "e": "CH Georges-Daumézon et Bel-Air", "t": "PSY", "i": "Affaires financières et économiques, système d'information", "f": "fin", "x": 251.0, "y": 429.3, "a": 0, "g": 2, "h": "Nantes", "hx": 256.6, "hy": 425.4, "s": ["ach", "num"]},
+{"id": "26-37", "d": "44", "n": "Loire-Atlantique", "r": "Pays de la Loire", "v": "Ancenis", "e": "CH Erdre et Loire", "t": "CH", "i": "Achats, logistique et travaux", "f": "ach", "x": 286.7, "y": 410.4, "a": 0, "g": 0, "h": "Ancenis", "hx": 286.7, "hy": 410.4, "s": []},
+{"id": "26-38", "d": "45", "n": "Loiret", "r": "Centre-Val de Loire", "v": "Orléans", "e": "CHU d'Orléans", "t": "CHU", "i": "Adjoint à la directrice des ressources humaines", "f": "rh", "x": 519.1, "y": 358.6, "a": 1, "g": 1, "h": "Orléans", "hx": 519.1, "hy": 358.6, "s": []},
+{"id": "26-39", "d": "46", "n": "Lot", "r": "Occitanie", "v": "Cahors", "e": "CH de Cahors", "t": "CH", "i": "Affaires générales et coopérations territoriales", "f": "str", "x": 476.6, "y": 741.5, "a": 0, "g": 0, "h": "Cahors", "hx": 476.6, "hy": 741.5, "s": ["ops"]},
+{"id": "26-40", "d": "51", "n": "Marne", "r": "Grand Est", "v": "Reims", "e": "CHU de Reims et GH Sud-Ardennes", "t": "CHU", "i": "Affaires médicales et affaires générales", "f": "med", "x": 675.9, "y": 207.2, "a": 0, "g": 1, "h": "Reims", "hx": 675.9, "hy": 207.2, "s": ["str"]},
+{"id": "26-41", "d": "88", "n": "Vosges", "r": "Grand Est", "v": "Mirecourt", "e": "CH Ravenel (avec le CPN de Laxou)", "t": "PSY", "i": "Ressources humaines et affaires médicales du CH Ravenel", "f": "rh", "x": 833.3, "y": 310.3, "a": 0, "g": 0, "h": "Mirecourt", "hx": 833.3, "hy": 310.3, "s": ["med"]},
+{"id": "26-42", "d": "55", "n": "Meuse", "r": "Grand Est", "v": "Verdun", "e": "GHT Cœur Grand Est", "t": "CH", "i": "Affaires générales et juridiques du GHT", "f": "str", "x": 774.8, "y": 216.8, "a": 0, "g": 0, "h": "Verdun", "hx": 774.8, "hy": 216.8, "s": ["qua"]},
+{"id": "26-43", "d": "52", "n": "Haute-Marne", "r": "Grand Est", "v": "Saint-Dizier", "e": "CH de la Haute-Marne et de Vitry-le-François", "t": "CH", "i": "Adjoint auprès du directeur délégué", "f": "ops", "x": 744.6, "y": 275.7, "a": 1, "g": 0, "h": "Saint-Dizier", "hx": 744.6, "hy": 275.7, "s": []},
+{"id": "26-44", "d": "55", "n": "Meuse", "r": "Grand Est", "v": "Verdun", "e": "CH de Verdun-Saint-Mihiel et de Bar-le-Duc Fains-Véel", "t": "CH", "i": "Finances", "f": "fin", "x": 774.8, "y": 216.8, "a": 0, "g": 0, "h": "Verdun", "hx": 774.8, "hy": 216.8, "s": []},
+{"id": "26-45", "d": "57", "n": "Moselle", "r": "Grand Est", "v": "Metz", "e": "CHR Metz-Thionville", "t": "CHU", "i": "Innovation et communication", "f": "med", "x": 832.6, "y": 219.3, "a": 0, "g": 1, "h": "Metz", "hx": 832.6, "hy": 219.3, "s": ["str"]},
+{"id": "26-46", "d": "57", "n": "Moselle", "r": "Grand Est", "v": "Metz", "e": "CHR Metz-Thionville", "t": "CHU", "i": "Adjoint au directeur des finances et de la performance", "f": "fin", "x": 832.6, "y": 219.3, "a": 1, "g": 1, "h": "Metz", "hx": 832.6, "hy": 219.3, "s": []},
+{"id": "26-47", "d": "58", "n": "Nièvre", "r": "Bourgogne-Franche-Comté", "v": "Nevers", "e": "CH de Nevers et GHT 58", "t": "CH", "i": "Affaires médicales et recherche clinique", "f": "med", "x": 613.1, "y": 460.6, "a": 0, "g": 0, "h": "Nevers", "hx": 613.1, "hy": 460.6, "s": []},
+{"id": "26-48", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Douai", "e": "CH de Douai", "t": "CH", "i": "Performance, efficience et contractualisation", "f": "fin", "x": 606.6, "y": 84.7, "a": 0, "g": 0, "h": "Douai", "hx": 606.6, "hy": 84.7, "s": []},
+{"id": "26-49", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Roubaix", "e": "CH de Roubaix", "t": "CH", "i": "Services économiques et logistiques", "f": "ach", "x": 613.4, "y": 48.6, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3, "s": []},
+{"id": "26-50", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Seclin", "e": "GH Seclin Carvin", "t": "CH", "i": "Services supports à la clinique et pôle AMT, transformation écologique et RSE, usagers", "f": "ops", "x": 602.9, "y": 64.8, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3, "s": ["qua"]},
+{"id": "26-51", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Valenciennes", "e": "CH de Valenciennes et de Fourmies", "t": "CH", "i": "Recherche et innovation, directeur de cabinet", "f": "med", "x": 638.4, "y": 85.8, "a": 0, "g": 0, "h": "Valenciennes", "hx": 638.4, "hy": 85.8, "s": ["str"]},
+{"id": "26-52", "d": "59", "n": "Nord", "r": "Hauts-de-France", "v": "Saint-André-lez-Lille", "e": "EPSM de l'agglomération lilloise", "t": "PSY", "i": "Affaires financières, frais de séjour et coordination du contrôle de gestion du territoire", "f": "fin", "x": 604.5, "y": 51.7, "a": 0, "g": 2, "h": "Lille", "hx": 604.9, "hy": 55.3, "s": []},
+{"id": "26-53", "d": "60", "n": "Oise", "r": "Hauts-de-France", "v": "Compiègne", "e": "CHI Compiègne-Noyon", "t": "CH", "i": "Affaires médicales, stratégie et recherche", "f": "med", "x": 588.4, "y": 190.7, "a": 0, "g": 0, "h": "Compiègne", "hx": 588.4, "hy": 190.7, "s": ["str"]},
+{"id": "26-54", "d": "61", "n": "Orne", "r": "Normandie", "v": "Alençon", "e": "CHI Alençon-Mamers, CPO et CH de Sées", "t": "CH", "i": "Information médicale et système d'information", "f": "num", "x": 386.0, "y": 296.1, "a": 0, "g": 0, "h": "Alençon", "hx": 386.0, "hy": 296.1, "s": []},
+{"id": "26-55", "d": "62", "n": "Pas-de-Calais", "r": "Hauts-de-France", "v": "Lens", "e": "CH de Lens, Béthune-Beuvry, Hénin-Beaumont et La Bassée", "t": "CH", "i": "Achats et approvisionnements", "f": "ach", "x": 588.8, "y": 77.7, "a": 0, "g": 0, "h": "Lens", "hx": 588.8, "hy": 77.7, "s": []},
+{"id": "26-56", "d": "62", "n": "Pas-de-Calais", "r": "Hauts-de-France", "v": "Beuvry", "e": "CH de Béthune-Beuvry et de La Bassée", "t": "CH", "i": "Ressources humaines, adjoint au DRH des Hôpitaux publics de l'Artois", "f": "rh", "x": 578.7, "y": 68.4, "a": 1, "g": 0, "h": "Beuvry", "hx": 578.7, "hy": 68.4, "s": []},
+{"id": "26-57", "d": "66", "n": "Pyrénées-Orientales", "r": "Occitanie", "v": "Perpignan", "e": "CH de Perpignan", "t": "CH", "i": "Système d'information et transformation numérique", "f": "num", "x": 592.4, "y": 937.4, "a": 0, "g": 1, "h": "Perpignan", "hx": 592.4, "hy": 937.4, "s": []},
+{"id": "26-58", "d": "66", "n": "Pyrénées-Orientales", "r": "Occitanie", "v": "Thuir", "e": "CH de Thuir", "t": "PSY", "i": "Affaires médicales, attractivité et projet social médical", "f": "med", "x": 580.9, "y": 944.7, "a": 0, "g": 1, "h": "Perpignan", "hx": 592.4, "hy": 937.4, "s": []},
+{"id": "26-59", "d": "67", "n": "Bas-Rhin", "r": "Grand Est", "v": "Sélestat", "e": "GH Sélestat-Obernai et HI du Val d'Argent", "t": "CH", "i": "Ressources financières", "f": "fin", "x": 931.0, "y": 310.0, "a": 0, "g": 0, "h": "Sélestat", "hx": 931.0, "hy": 310.0, "s": []},
+{"id": "26-60", "d": "67", "n": "Bas-Rhin", "r": "Grand Est", "v": "Strasbourg", "e": "Hôpitaux universitaires de Strasbourg", "t": "CHU", "i": "Adjoint au sein de la direction des affaires médicales", "f": "med", "x": 950.8, "y": 273.0, "a": 1, "g": 2, "h": "Strasbourg", "hx": 950.8, "hy": 273.0, "s": []},
+{"id": "26-61", "d": "68", "n": "Haut-Rhin", "r": "Grand Est", "v": "Colmar", "e": "Hôpitaux civils de Colmar", "t": "CH", "i": "Appui au développement du GHT et de la direction commune", "f": "str", "x": 925.2, "y": 330.5, "a": 0, "g": 0, "h": "Colmar", "hx": 925.2, "hy": 330.5, "s": []},
+{"id": "26-62", "d": "68", "n": "Haut-Rhin", "r": "Grand Est", "v": "Mulhouse", "e": "GHR Mulhouse et Sud-Alsace", "t": "CH", "i": "Directeur référent de pôle", "f": "ops", "x": 925.2, "y": 367.0, "a": 0, "g": 1, "h": "Mulhouse", "hx": 925.2, "hy": 367.0, "s": []},
+{"id": "26-63", "d": "69", "n": "Rhône", "r": "Auvergne-Rhône-Alpes", "v": "Villefranche-sur-Saône", "e": "Hôpitaux Nord-Ouest", "t": "CH", "i": "Adjoint au DGA chargé des affaires médicales", "f": "med", "x": 734.1, "y": 570.2, "a": 1, "g": 0, "h": "Villefranche-sur-Saône", "hx": 734.1, "hy": 570.2, "s": []},
+{"id": "26-64", "d": "69", "n": "Rhône", "r": "Auvergne-Rhône-Alpes", "v": "Bron", "e": "CHS du Vinatier", "t": "PSY", "i": "Directeur des ressources humaines adjoint", "f": "rh", "x": 749.7, "y": 597.7, "a": 1, "g": 2, "h": "Lyon", "hx": 744.7, "hy": 596.7, "s": []},
+{"id": "26-65", "d": "70", "n": "Haute-Saône", "r": "Bourgogne-Franche-Comté", "v": "Vesoul", "e": "GH de la Haute-Saône", "t": "CH", "i": "Qualité, gestion des risques et affaires juridiques", "f": "qua", "x": 837.0, "y": 385.2, "a": 0, "g": 0, "h": "Vesoul", "hx": 837.0, "hy": 385.2, "s": []},
+{"id": "26-66", "d": "71", "n": "Saône-et-Loire", "r": "Bourgogne-Franche-Comté", "v": "Mâcon", "e": "CH de Mâcon", "t": "CH", "i": "Adjoint au directeur des affaires financières et de la stratégie", "f": "fin", "x": 741.7, "y": 534.0, "a": 1, "g": 0, "h": "Mâcon", "hx": 741.7, "hy": 534.0, "s": ["str"]},
+{"id": "26-67", "d": "72", "n": "Sarthe", "r": "Pays de la Loire", "v": "Le Mans", "e": "CH du Mans", "t": "CH", "i": "Adjoint au directeur des finances", "f": "fin", "x": 392.4, "y": 344.4, "a": 1, "g": 1, "h": "Le Mans", "hx": 392.4, "hy": 344.4, "s": []},
+{"id": "26-68", "d": "72", "n": "Sarthe", "r": "Pays de la Loire", "v": "Allonnes", "e": "EPSM de la Sarthe", "t": "PSY", "i": "Parcours, qualité et usages numériques, directeur délégué du pôle médico-administratif", "f": "qua", "x": 389.1, "y": 348.2, "a": 0, "g": 1, "h": "Le Mans", "hx": 392.4, "hy": 344.4, "s": ["ops", "num"]},
+{"id": "26-69", "d": "74", "n": "Haute-Savoie", "r": "Auvergne-Rhône-Alpes", "v": "Annecy", "e": "CH Annecy Genevois et Pays de Gex", "t": "CH", "i": "Usagers, qualité, affaires juridiques et filière santé mentale", "f": "qua", "x": 843.2, "y": 575.9, "a": 0, "g": 1, "h": "Annecy", "hx": 843.2, "hy": 575.9, "s": ["ops"]},
+{"id": "26-70", "d": "75", "n": "Paris", "r": "Île-de-France", "v": "Paris", "e": "AP-HP. Sorbonne Université", "t": "CHU", "i": "Adjoint aux achats, au développement durable et à la logistique", "f": "ach", "x": 553.2, "y": 253.3, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-71", "d": "75", "n": "Paris", "r": "Île-de-France", "v": "Paris", "e": "AP-HP. Centre Université Paris Cité", "t": "CHU", "i": "Adjoint au directeur des achats, services économiques et logistique", "f": "ach", "x": 553.2, "y": 253.3, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-72", "d": "92", "n": "Hauts-de-Seine", "r": "Île-de-France", "v": "Colombes", "e": "AP-HP. Nord Université Paris Cité", "t": "CHU", "i": "Adjoint au DRH, chargé des RH de Louis-Mourier et Bretonneau", "f": "rh", "x": 546.3, "y": 246.0, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-73", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "AP-HP. Hôpitaux universitaires Henri-Mondor", "t": "CHU", "i": "Adjoint au directeur usagers, risques, crise, qualité et affaires générales", "f": "qua", "x": 561.7, "y": 260.1, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": ["str"]},
+{"id": "26-74", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Limeil-Brévannes", "e": "AP-HP. Hôpitaux universitaires Henri-Mondor", "t": "CHU", "i": "Adjoint au directeur du site Émile-Roux", "f": "ops", "x": 563.3, "y": 265.5, "a": 1, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-75", "d": "76", "n": "Seine-Maritime", "r": "Normandie", "v": "Rouen", "e": "CHU de Rouen", "t": "CHU", "i": "Adjoint à la directrice des finances et du contrôle de gestion", "f": "fin", "x": 463.1, "y": 186.3, "a": 1, "g": 1, "h": "Rouen", "hx": 463.1, "hy": 186.3, "s": []},
+{"id": "26-76", "d": "76", "n": "Seine-Maritime", "r": "Normandie", "v": "Le Havre", "e": "GH Le Havre", "t": "CH", "i": "Pilotage de gestion et performance", "f": "fin", "x": 391.4, "y": 178.5, "a": 0, "g": 1, "h": "Le Havre", "hx": 391.4, "hy": 178.5, "s": []},
+{"id": "26-77", "d": "77", "n": "Seine-et-Marne", "r": "Île-de-France", "v": "Meaux", "e": "Grand hôpital de l'Est francilien", "t": "CH", "i": "Relations avec les usagers, directeur référent de pôle", "f": "qua", "x": 592.1, "y": 241.6, "a": 0, "g": 0, "h": "Meaux", "hx": 592.1, "hy": 241.6, "s": ["ops"]},
+{"id": "26-78", "d": "77", "n": "Seine-et-Marne", "r": "Île-de-France", "v": "Meaux", "e": "Grand hôpital de l'Est francilien", "t": "CH", "i": "Achats, directeur référent de pôle", "f": "ach", "x": 592.1, "y": 241.6, "a": 0, "g": 0, "h": "Meaux", "hx": 592.1, "hy": 241.6, "s": ["ops"]},
+{"id": "26-79", "d": "78", "n": "Yvelines", "r": "Île-de-France", "v": "Poissy", "e": "CHI de Poissy-Saint-Germain et Meulan-les-Mureaux, CH de Mantes-la-Jolie", "t": "CH", "i": "Directeur référent des filières médecine et urgences", "f": "ops", "x": 531.4, "y": 244.7, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-80", "d": "80", "n": "Somme", "r": "Hauts-de-France", "v": "Abbeville", "e": "CH d'Abbeville et CHI de la Baie de Somme", "t": "CH", "i": "Qualité, gestion des risques, affaires générales et usagers", "f": "qua", "x": 517.6, "y": 113.6, "a": 0, "g": 0, "h": "Abbeville", "hx": 517.6, "hy": 113.6, "s": ["str"]},
+{"id": "26-81", "d": "80", "n": "Somme", "r": "Hauts-de-France", "v": "Dury", "e": "EPSM de la Somme", "t": "PSY", "i": "Finances, contrôle de gestion, système d'information et usagers", "f": "fin", "x": 548.5, "y": 142.7, "a": 0, "g": 1, "h": "Amiens", "hx": 550.7, "hy": 136.9, "s": ["qua", "num"]},
+{"id": "26-82", "d": "84", "n": "Vaucluse", "r": "Provence-Alpes-Côte d'Azur", "v": "Avignon", "e": "CH d'Avignon", "t": "CH", "i": "Adjoint au directeur des affaires médicales", "f": "med", "x": 746.2, "y": 796.7, "a": 1, "g": 0, "h": "Avignon", "hx": 746.2, "hy": 796.7, "s": []},
+{"id": "26-83", "d": "84", "n": "Vaucluse", "r": "Provence-Alpes-Côte d'Azur", "v": "Apt", "e": "CH d'Apt", "t": "CH", "i": "Ressources humaines, communication et usagers", "f": "rh", "x": 793.6, "y": 803.5, "a": 0, "g": 0, "h": "Apt", "hx": 793.6, "hy": 803.5, "s": ["str", "qua"]},
+{"id": "26-84", "d": "87", "n": "Haute-Vienne", "r": "Nouvelle-Aquitaine", "v": "Limoges", "e": "CHU de Limoges", "t": "CHU", "i": "Ressources logistiques et hôtelières, adjoint au directeur du pôle ressources matérielles et nouveau Dupuytren 1", "f": "ach", "x": 465.0, "y": 587.5, "a": 1, "g": 1, "h": "Limoges", "hx": 465.0, "hy": 587.5, "s": ["ops"]},
+{"id": "26-85", "d": "88", "n": "Vosges", "r": "Grand Est", "v": "Saint-Dié-des-Vosges", "e": "CHI Hôpitaux du Massif des Vosges", "t": "CH", "i": "Affaires juridiques et contractualisation des pôles", "f": "qua", "x": 893.8, "y": 309.5, "a": 0, "g": 0, "h": "Saint-Dié-des-Vosges", "hx": 893.8, "hy": 309.5, "s": ["fin", "ops"]},
+{"id": "26-86", "d": "89", "n": "Yonne", "r": "Bourgogne-Franche-Comté", "v": "Sens", "e": "CH de Sens et de Joigny", "t": "CH", "i": "Adjoint au directeur des affaires financières du GHT Nord Yonne", "f": "fin", "x": 622.0, "y": 326.4, "a": 1, "g": 0, "h": "Sens", "hx": 622.0, "hy": 326.4, "s": []},
+{"id": "26-87", "d": "90", "n": "Territoire de Belfort", "r": "Bourgogne-Franche-Comté", "v": "Trévenans", "e": "Hôpital Nord Franche-Comté", "t": "CH", "i": "Relations avec les usagers et qualité", "f": "qua", "x": 891.6, "y": 389.4, "a": 0, "g": 0, "h": "Trévenans", "hx": 891.6, "hy": 389.4, "s": []},
+{"id": "26-88", "d": "90", "n": "Territoire de Belfort", "r": "Bourgogne-Franche-Comté", "v": "Trévenans", "e": "Hôpital Nord Franche-Comté", "t": "CH", "i": "Adjoint au directeur des affaires financières, performance et contractualisation", "f": "fin", "x": 891.6, "y": 389.4, "a": 1, "g": 0, "h": "Trévenans", "hx": 891.6, "hy": 389.4, "s": []},
+{"id": "26-89", "d": "91", "n": "Essonne", "r": "Île-de-France", "v": "Orsay", "e": "GH Nord Essonne", "t": "CH", "i": "Achats et logistique, directeur référent des pôles chirurgie et ambulatoire", "f": "ach", "x": 541.2, "y": 270.7, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": ["ops"]},
+{"id": "26-90", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Villejuif", "e": "GH Fondation Vallée - Paul Guiraud et EPS Érasme", "t": "PSY", "i": "Recherche, innovation et numérique du GHT Psy Sud Paris", "f": "med", "x": 554.0, "y": 259.9, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": ["num"]},
+{"id": "26-91", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-92", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-93", "d": "94", "n": "Val-de-Marne", "r": "Île-de-France", "v": "Créteil", "e": "CHI de Créteil et de Villeneuve-Saint-Georges", "t": "CH", "i": "Intitulé absent du PDF", "f": "nsp", "x": 561.7, "y": 260.1, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []},
+{"id": "26-94", "d": "95", "n": "Val-d'Oise", "r": "Île-de-France", "v": "Gonesse", "e": "CH de Gonesse, GHT Plaine de France", "t": "CH", "i": "Performance des plateaux techniques du GHT", "f": "fin", "x": 560.7, "y": 238.5, "a": 0, "g": 2, "h": "Paris", "hx": 553.2, "hy": 253.3, "s": []}
 ];
 const AVANT=[
 {"d": "02", "r": "Hauts-de-France", "v": "Hirson", "e": "CH d'Hirson", "i": "Affaires institutionnelles et générales", "f": "str"},
@@ -341,7 +365,7 @@ const Modele=(()=>{
   const noms=()=>[...F.map(k=>"f:"+k),...T.map(k=>"t:"+k),"dist","adj","gv",...R.map(k=>"r:"+k)];
   const prior=()=>[...F.map(()=>1),...T.map(()=>.6),1,.6,1,...R.map(()=>.25)];
   const km=p=>Math.hypot(p.x-ref[0],p.y-ref[1]);
-  const vec=p=>[...F.map(k=>+(p.f==k)),...T.map(k=>+(p.t==k)),km(p)/250,p.a,+(p.g==2),...R.map(k=>+(p.r==k))];
+  const vec=p=>[...F.map(k=>p.f==k?1:p.s?.includes(k)?.5:0),...T.map(k=>+(p.t==k)),km(p)/250,p.a,+(p.g==2),...R.map(k=>+(p.r==k))];
   const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
   const sig=z=>1/(1+Math.exp(-z));
   function inv(A){const n=A.length,M=A.map((r,i)=>[...r,...r.map((_,j)=>+(i==j))]);
@@ -375,6 +399,134 @@ const Modele=(()=>{
   return{F,T,chances,reserve,noms,vec,km,ajuste,paire,regle:(r,p)=>{R=r;ref=p}}
 })();
 
+// Appels de la garde. [clé, lieu, gravité 1-3, minutes avant aggravation, qui appelle, titre, situation, aggravation, choix, repère]
+// Choix : [texte, minutes, valeur 0-3, style (v va voir, a associe, d délègue, t tranche), [patients, équipes, hôpital], suite]
+const APPELS=[
+["lits","urg",3,40,"cadre de nuit","Quatorze brancards, zéro lit","Quatorze patients attendent un lit dans le couloir. Le médecin des urgences veut savoir ce que vous faites.","Deux patients sont repartis sans avoir été vus.",[
+ ["Compter les lits avec le médecin et le cadre, lancer le plan de mobilisation interne",20,3,"a",[2,2,1],"Six lits se libèrent et deux patients partent dans un hôpital voisin."],
+ ["Descendre voir la situation",30,2,"v",[1,2,0],"Votre présence fait du bien. Les lits attendent encore un coup de fil."],
+ ["Rassurer l'équipe et lui demander de tenir jusqu'à la réunion des lits de demain matin",5,0,"t",[-2,-3,-1],"L'équipe a tenu. Elle s'en souviendra."]],"Le plan de gestion des tensions a deux niveaux : la mobilisation interne, puis le plan blanc (code de la santé publique, article L. 3131-7)."],
+["car","urg",3,15,"médecin du SAMU","Un car sur le bas-côté","Vingt-deux blessés sont annoncés. Les premiers arrivent dans une demi-heure.","Les premiers blessés arrivent et personne n'est prêt.",[
+ ["Déclencher le plan blanc et ouvrir la cellule de crise",15,3,"t",[3,1,2],"Les renforts arrivent avant le premier camion."],
+ ["Demander l'avis du chef d'établissement, puis décider",10,2,"a",[1,0,1],"Il répond à la cinquième sonnerie : « Évidemment ! »"],
+ ["Prévenir les urgences et attendre un bilan plus précis pour ne pas mobiliser tout l'hôpital",5,1,"d",[-1,-1,0],"Le bilan précis arrive en même temps que les blessés."]],"Le directeur déclenche le plan blanc, et l'ADG selon sa délégation. Mieux vaut le lever trop tôt que le lancer trop tard."],
+["cyber","tec",3,20,"technicien informatique","Tous les écrans affichent le même message","Une demande de rançon s'affiche dans quatre services. Les dossiers ne s'ouvrent plus.","Le laboratoire et la pharmacie sont touchés à leur tour.",[
+ ["Couper le réseau, laisser les machines allumées, passer au papier",20,3,"a",[2,1,3],"L'attaque s'arrête à quatre services. Les stylos circulent."],
+ ["Attendre l'informaticien d'astreinte avant de toucher à quoi que ce soit",5,1,"d",[-1,0,-2],"Il arrive en quarante minutes. Le virus aussi."],
+ ["Faire éteindre et redémarrer tous les postes, en commençant par les urgences et le bloc",10,0,"t",[-1,-1,-3],"Les postes redémarrent. Les traces de l'attaque ont disparu."]],"On déconnecte sans éteindre, on ne paie pas et on déclare : c'est une obligation (code de la santé publique, article L. 1111-8-2). CERT Santé, jour et nuit : 09 72 43 91 25."],
+["dossier","dir",2,60,"agent du standard","La police veut un dossier médical","Un policier demande le dossier d'un patient. Il n'a aucun document avec lui.","Le policier est monté dans le service et l'interne ne sait pas quoi répondre.",[
+ ["Demander une réquisition écrite et joindre le médecin concerné",10,3,"a",[1,1,2],"Il revient avec la réquisition. Tout se passe bien."],
+ ["Refuser et raccrocher",2,1,"t",[0,0,-1],"Vous avez raison sur le fond. La forme fera l'objet d'un courrier."],
+ ["Relever son matricule, puis lui remettre une copie du dossier pour ne pas gêner l'enquête",5,0,"t",[-2,-1,-2],"Le secret médical vient de sortir par la grande porte."]],"Un dossier sort sur réquisition, avec l'accord du médecin (code de procédure pénale, articles 60-1 et 77-1-1), ou lors d'une perquisition en présence d'un représentant de l'Ordre (article 56-3)."],
+["tiers","psy",2,45,"infirmière de psychiatrie","Une admission à signer","Une mère demande des soins psychiatriques pour son fils. Le dossier contient sa lettre et un seul certificat, qui parle d'urgence.","Le fils veut partir et personne ne sait dans quel cadre il est là.",[
+ ["Vérifier les identités, la lettre et le certificat, puis signer la procédure d'urgence",15,3,"t",[2,1,2],"Le dossier est complet. Le juge n'aura rien à redire."],
+ ["Signer tout de suite, on vérifiera demain",2,1,"t",[0,0,-2],"La lettre n'était pas signée. La mesure tombera."],
+ ["Refuser l'admission et demander à la mère de revenir avec un second certificat",5,0,"t",[-3,-1,0],"C'est vrai en temps normal. Pas en urgence."]],"En urgence, un seul certificat suffit (article L. 3212-3). Le directeur vérifie la demande et l'identité du demandeur avant de décider (article L. 3212-1)."],
+["ide","srv",3,35,"cadre de nuit","Il manque une infirmière","Une seule infirmière pour vingt-huit patients. Son collègue du soir vient de finir ses douze heures.","Les traitements de minuit ont une heure de retard.",[
+ ["Chercher avec le cadre un renfort au pool et dans les autres services",15,3,"a",[2,2,1],"La chirurgie prête une infirmière. Vous lui devez un croissant."],
+ ["Appeler vous-même les agents en repos, un par un",40,1,"v",[-1,0,0],"Le onzième appel est le bon."],
+ ["Demander au collègue du soir de rester jusqu'au matin, contre une journée de récupération",5,0,"t",[-1,-3,-1],"Il reste. Il sera en arrêt vendredi."]],"L'amplitude d'une journée de travail ne dépasse pas douze heures, et le repos entre deux journées dure au moins douze heures (décret n° 2002-9)."],
+["noir","tec",3,15,"agent de sécurité","Le bâtiment C est dans le noir","Le courant est coupé. Le groupe de secours a démarré partout, sauf au bâtiment C où trois patients ont un respirateur.","Les batteries des respirateurs passent sous les 30 %.",[
+ ["Faire vérifier ces trois patients et envoyer le technicien",10,3,"a",[3,1,1],"Les trois respirateurs tiennent sur batterie. La lumière revient."],
+ ["Appeler le fournisseur d'électricité",15,1,"d",[-1,0,0],"Votre temps d'attente est estimé à onze minutes."],
+ ["Descendre au local électrique avec un agent pour comprendre d'où vient la panne",25,0,"v",[-2,0,0],"Vous confirmez que c'est bien un local électrique."]],"Bon réflexe : d'abord les patients qui dépendent d'une machine, ensuite la cause de la panne."],
+["feu","srv",3,10,"agent de sécurité","Alarme incendie en gériatrie","De la fumée sort d'une chambre au deuxième étage. Vingt-quatre patients, deux soignants.","La fumée gagne le couloir.",[
+ ["Laisser agir la sécurité, confirmer les pompiers, préparer la zone voisine",10,3,"d",[3,2,1],"Une bouilloire oubliée. Tout le monde va bien, sauf la bouilloire."],
+ ["Aller vérifier s'il y a vraiment le feu",15,1,"v",[-1,0,0],"Il y a vraiment de la fumée. Vous l'aviez su par téléphone."],
+ ["Évacuer tout de suite les cent vingt patients du bâtiment vers le parking",30,0,"t",[-3,-2,-1],"Cent vingt patients en pyjama sur le parking, pour une bouilloire."]],"Bon réflexe : à l'hôpital, on déplace d'abord les patients vers une zone protégée au même étage. L'évacuation dehors vient en dernier recours."],
+["disparu","srv",3,15,"infirmier de gériatrie","Un patient a disparu","Il a quatre-vingt-deux ans, il est désorienté et en pyjama. Dehors, il gèle.","Cela fait une heure que personne ne l'a vu.",[
+ ["Lancer la fouille des locaux et prévenir tout de suite la police et la famille",15,3,"a",[3,1,2],"Une patrouille le retrouve à l'abribus. Il attendait le 14."],
+ ["Organiser une fouille complète de l'hôpital, étage par étage, puis appeler la police si besoin",45,1,"v",[-1,0,-1],"Vous connaissez maintenant très bien les sous-sols."],
+ ["Attendre un peu, il revient souvent",2,0,"d",[-3,-1,-2],"Cette fois, il n'est pas revenu seul. On l'a retrouvé transi."]],"Bon réflexe : les recherches et l'alerte partent en même temps. On note l'heure de chaque appel."],
+["transfu","urg",3,15,"pédiatre","Des parents refusent une transfusion","Leur fille a six ans. Le médecin dit que sa vie est en jeu.","L'état de l'enfant se dégrade.",[
+ ["Soutenir le médecin, qui peut soigner malgré ce refus, et prévenir le procureur",10,3,"a",[3,2,2],"L'enfant est soignée. Vous restez un moment avec les parents."],
+ ["Monter expliquer vous-même la situation aux parents et chercher leur accord",30,1,"v",[-1,0,0],"Ils vous écoutent, mais le temps passe."],
+ ["Respecter le refus des parents",5,0,"t",[-3,-3,-2],"Le médecin a dû passer outre, sans vous."]],"Si le refus des parents risque d'avoir des conséquences graves pour l'enfant, le médecin délivre les soins indispensables (code de la santé publique, article L. 1111-4). La décision est médicale."],
+["presse","dir",1,90,"agent du standard","Un journaliste au bout du fil","Il affirme qu'une chanteuse vient d'être admise chez vous. Il veut une confirmation.","Il a rappelé trois services.",[
+ ["Ne rien confirmer et le renvoyer vers la communication",3,3,"t",[1,1,2],"« Ni oui ni non » fera un très mauvais titre. C'est réussi."],
+ ["Répondre qu'elle n'est pas là",3,1,"t",[0,0,-1],"Il a une photo. Vous passez pour un menteur."],
+ ["Confirmer sa présence, sans donner de détails sur son état de santé",3,0,"t",[-2,0,-2],"Les détails, il les trouvera tout seul."]],"Bon réflexe : dire qu'une personne est hospitalisée, c'est déjà livrer un secret. On ne confirme rien et on ne dément rien."],
+["cris","urg",3,15,"infirmière d'accueil","Ça crie aux urgences","Un homme a frappé un aide-soignant et menace l'équipe. La salle d'attente est pleine.","Il a cassé la vitre de l'accueil.",[
+ ["Appeler la sécurité et la police, mettre l'équipe à l'abri",20,3,"a",[2,3,1],"La police l'emmène. Vous accompagnez l'aide-soignant pour sa plainte."],
+ ["Descendre lui parler calmement, seul, pour éviter d'envenimer la situation",20,1,"v",[0,1,-1],"Il se calme, puis plus du tout. La police arrive."],
+ ["Demander à l'équipe de le calmer",3,0,"d",[-1,-3,-1],"L'équipe vous remercie de votre confiance."]],"Bon réflexe : la sécurité de l'équipe d'abord, puis la déclaration, la plainte et des nouvelles le lendemain."],
+["defunt","dir",1,120,"agent du standard","Une famille endeuillée","Un patient est décédé dans la soirée. Sa famille voudrait le ramener à la maison cette nuit.","La famille attend dans le hall, sans nouvelles.",[
+ ["Rappeler la famille, expliquer les étapes et joindre la chambre mortuaire",15,3,"a",[1,1,2],"Ils partiront demain matin, avec les bons papiers et moins d'inquiétude."],
+ ["Autoriser le départ tout de suite, au vu de la douleur de la famille",3,1,"t",[0,-1,-1],"Le transporteur refuse : il manque des documents."],
+ ["Répondre que rien n'est possible la nuit",3,0,"t",[-1,0,-2],"C'était peut-être vrai. Ce n'était pas la bonne réponse."]],"Bon réflexe : donner un interlocuteur et une heure. Le départ d'un corps suppose des documents et un professionnel du funéraire."],
+["secret","mat",2,30,"sage-femme","Elle ne veut pas donner son nom","Une femme arrive pour accoucher et demande que personne ne sache qui elle est.","L'accueil lui réclame sa carte d'identité pour la troisième fois.",[
+ ["Ne demander aucun papier et faire prévenir le conseil départemental",10,3,"a",[3,1,2],"Elle est accueillie, informée de ses droits et tranquille."],
+ ["Laisser la sage-femme s'en occuper",2,1,"d",[0,0,0],"Elle fait très bien son travail. Le département, lui, n'est pas prévenu."],
+ ["Demander une pièce d'identité et la garder sous enveloppe, pour la sécurité des soins",5,0,"t",[-3,0,-2],"Elle repart. Il faut la rattraper dans le hall."]],"Toute femme peut accoucher dans le secret. Aucune pièce d'identité n'est exigée et aucune enquête n'est faite (code de l'action sociale et des familles, article L. 222-6)."],
+["bracelet","mat",3,8,"agent de sécurité","L'alarme de la maternité sonne","Le bracelet d'un nouveau-né vient de passer la porte du service.","Personne ne sait où est le bébé depuis dix minutes.",[
+ ["Faire fermer les issues et compter les bébés avec l'équipe",8,3,"a",[3,1,1],"Le père cherchait la machine à café, son fils dans les bras."],
+ ["Monter à la maternité pour voir avec l'équipe ce qui se passe",12,1,"v",[0,1,0],"Vous croisez un père et son bébé dans l'ascenseur. Beau hasard."],
+ ["Faire couper l'alarme, elle sonne souvent",2,0,"t",[-3,-1,-2],"Le silence dure trois minutes. Elles sont longues."]],"Bon réflexe : une alarme de ce type se traite comme vraie jusqu'à preuve du contraire."],
+["fuite","tec",2,30,"manipulateur radio","Il pleut dans le scanner","L'eau coule du plafond, juste au-dessus de la machine.","L'eau atteint l'armoire électrique.",[
+ ["Faire couper l'eau et le courant, prévenir le SAMU",15,3,"a",[2,1,2],"Les ambulances vont ailleurs. Le scanner sèche."],
+ ["Faire venir en urgence le réparateur du scanner et attendre son diagnostic",20,1,"d",[-1,0,0],"Il confirme que l'eau n'est pas bonne pour les scanners."],
+ ["Envoyer des seaux",3,0,"d",[-1,-1,-3],"Très bons seaux. Le scanner coûtait plus cher."]],"Bon réflexe : dès qu'un équipement vital s'arrête, le SAMU doit le savoir pour orienter les patients."],
+["anesth","urg",3,25,"cadre du bloc","Plus d'anesthésiste","Le médecin de garde est malade et vient de quitter le bloc. Aucune opération en cours.","Une césarienne urgente s'annonce.",[
+ ["Appeler le chef de service et l'astreinte, et prévenir le SAMU",15,3,"a",[3,1,1],"La remplaçante arrive en trente-cinq minutes. Il était temps."],
+ ["Fermer le bloc jusqu'au matin et prévenir l'équipe de nuit",5,1,"t",[-1,0,-1],"C'est prudent. Encore fallait-il le dire au SAMU."],
+ ["Attendre : rien n'est prévu cette nuit",2,0,"d",[-3,-1,-1],"Les urgences, par principe, ne sont pas prévues."]],"Bon réflexe : une ligne de garde vide se couvre ou se signale, tout de suite."],
+["ascenseur","tec",2,40,"agent du standard","Coincés entre deux étages","Un brancardier et une patiente sont bloqués dans l'ascenseur. Elle va bien. Lui commence à chanter.","La patiente demande à sortir. Elle connaît la chanson.",[
+ ["Envoyer le technicien, garder le contact par l'interphone, prévenir un soignant",8,3,"a",[2,1,1],"Ils sortent au bout de vingt minutes, sous les applaudissements."],
+ ["Appeler les pompiers",5,2,"d",[1,0,0],"Ils arrivent vite. Le technicien aussi. Il y a du monde."],
+ ["Demander à la sécurité de forcer les portes pour les sortir au plus vite",10,0,"t",[-2,-1,-1],"L'ascenseur est ouvert. Il est aussi cassé pour trois semaines."]],"Bon réflexe : parler aux personnes bloquées toutes les cinq minutes, et noter leur état."],
+["noel","tec",2,40,"infirmière de pédiatrie","Le Père Noël est coincé","Le bénévole de la pédiatrie est bloqué dans l'ascenseur, avec sa hotte et quarante-deux peluches.","Les enfants ont entendu une voix dans la cage d'ascenseur.",[
+ ["Envoyer le technicien, garder le contact par l'interphone, occuper les enfants",8,3,"a",[2,2,1],"Il sort à temps. Un enfant note que les rennes auraient suffi."],
+ ["Appeler les pompiers",5,2,"d",[1,1,0],"Le Père Noël arrive en camion rouge. Triomphe."],
+ ["Expliquer aux enfants qu'il ne viendra pas",3,0,"t",[-3,-2,-1],"On entend pleurer jusqu'à la cardiologie."]],"Bon réflexe : parler à la personne bloquée toutes les cinq minutes. Même au pôle Nord."],
+["froid","srv",2,45,"aide-soignante de l'EHPAD","Treize degrés à l'EHPAD","Le chauffage est tombé en panne. Soixante résidents dorment.","Trois résidents grelottent.",[
+ ["Regrouper les résidents au chaud et appeler le chauffagiste d'astreinte",15,3,"a",[3,1,1],"Tisane générale dans la salle commune. On demande à recommencer."],
+ ["Appeler le chauffagiste et attendre",5,1,"d",[-1,-1,0],"Il répare en deux heures. Elles ont été fraîches."],
+ ["Faire acheter des radiateurs d'appoint et en installer un par chambre",30,0,"t",[-1,0,-2],"Douze radiateurs, une seule prise. Le bâtiment est dans le noir."]],"Bon réflexe : protéger les personnes tout de suite, réparer en parallèle. Un radiateur d'appoint ajoute un risque d'incendie."],
+["oxygene","tec",3,10,"technicien de garde","La pression d'oxygène baisse","L'alarme de la centrale sonne. La réanimation est à l'autre bout du réseau.","La réanimation passe sur bouteilles.",[
+ ["Basculer sur la réserve avec le technicien et faire vérifier les patients sous oxygène",8,3,"a",[3,1,1],"La pression remonte. Personne n'a rien senti."],
+ ["Appeler le fournisseur et commander une livraison urgente avant la fin de la nuit",10,1,"d",[-2,0,0],"Le camion est en route, depuis Orléans."],
+ ["Noter l'alarme et regarder dans une heure",2,0,"d",[-3,-2,-2],"Vous n'avez pas eu à attendre une heure."]],"Bon réflexe : un fluide médical qui baisse passe avant tout le reste, avec le technicien, le pharmacien et les services concernés."],
+["elu","dir",1,100,"agent du standard","Un élu vous appelle","Son beau-frère attend aux urgences depuis cinq heures. Il compte sur vous.","Il a trouvé votre numéro personnel.",[
+ ["L'écouter, expliquer que l'ordre dépend de la gravité, et en rester là",5,3,"t",[1,2,1],"Il râle, puis il comprend. L'équipe apprend que vous avez tenu."],
+ ["Ne pas le rappeler",1,1,"t",[0,0,-1],"Il en parlera au conseil de surveillance."],
+ ["Demander aux urgences de le voir maintenant, pour éviter une histoire demain",5,0,"t",[-2,-3,-1],"Il avait une entorse. Tout le service est au courant."]],"Bon réflexe : aux urgences, seule la gravité décide de l'ordre. Votre fermeté protège l'équipe."],
+["bague","srv",1,120,"infirmière de chirurgie","Une bague a disparu","Une patiente ne retrouve plus son alliance. Elle pense à un vol.","La patiente accuse sa voisine de chambre.",[
+ ["Faire chercher, noter les faits par écrit et l'informer de ses recours",10,3,"d",[1,1,1],"L'alliance était dans le sachet du petit-déjeuner."],
+ ["Voir ça demain",1,1,"t",[-1,0,-1],"Demain, le sachet sera parti."],
+ ["Vous excuser et lui promettre par écrit que l'hôpital remboursera la bague",3,0,"t",[0,0,-3],"Vous venez d'engager l'hôpital pour un bijou retrouvé à midi."]],"Pour un objet confié en dépôt, l'hôpital répond de la perte dans la limite d'un plafond. Le dépôt est facultatif (mémento de l'administrateur de garde, AP-HP, 2017)."],
+["cafe","dir",1,240,"interne de garde","La machine à café est en panne","L'interne vous appelle en personne. Le ton est grave.","L'interne a trouvé du café soluble. Il vous en veut.",[
+ ["Compatir et le noter pour demain",1,3,"t",[0,1,0],"Il voulait surtout parler à quelqu'un."],
+ ["Apporter votre propre cafetière",20,2,"v",[0,3,0],"Vous êtes une légende. Vous êtes aussi en retard sur le reste."],
+ ["Réveiller le technicien d'astreinte",10,0,"d",[0,-2,-1],"Il est venu. Il ne vous parle plus."]],"Bon réflexe : tout appel mérite une réponse, tous ne méritent pas une astreinte."],
+["partir","srv",2,50,"infirmier de cardiologie","Un patient veut partir","Il est opéré depuis deux jours, il est lucide et il a mis ses chaussures.","Il est dans l'ascenseur, sa perfusion à la main.",[
+ ["Vérifier que le médecin l'a informé des risques, puis lui proposer de signer une attestation",8,3,"a",[2,1,2],"Il écoute le médecin, hésite et reste jusqu'au matin."],
+ ["Le laisser partir sans formalité",1,1,"t",[-1,0,-2],"Il est libre. Vous n'avez aucune trace de l'information donnée."],
+ ["Faire fermer la porte du service, le temps que le chirurgien passe à huit heures",2,0,"t",[-2,-1,-3],"Vous venez de retenir quelqu'un contre son gré."]],"Bon réflexe : un adulte lucide peut refuser les soins et quitter l'hôpital. Le médecin l'informe des risques et on garde une trace écrite."],
+["retrait","srv",2,60,"représentante du personnel","L'équipe veut s'arrêter","Une porte de secours reste bloquée depuis hier. L'équipe estime qu'elle est en danger.","L'équipe est réunie dans le couloir, manteaux sur le dos.",[
+ ["Aller écouter l'équipe, constater le problème et le faire régler",25,3,"v",[1,3,2],"La porte est débloquée en dix minutes. Elle attendait depuis hier."],
+ ["Proposer d'en parler demain en réunion",3,1,"d",[0,-2,0],"Demain, il y aura beaucoup de monde à cette réunion."],
+ ["Rappeler que la continuité des soins interdit de s'arrêter la nuit",3,0,"t",[-1,-3,-2],"C'est faux, et ils ont le texte sous les yeux."]],"Bon réflexe : devant un danger signalé, on va voir, on fait cesser le danger et on assure la continuité des soins."],
+["sanglier","dir",1,180,"agent de sécurité","Un sanglier sur le parking","Il a l'air calme. Les ambulances, un peu moins.","Il s'est couché devant l'entrée des urgences.",[
+ ["Bloquer l'accès à pied, dévier les ambulances, appeler la police",8,3,"a",[1,1,1],"Il repart vers le rond-point. Il connaissait le chemin."],
+ ["Envoyer un agent avec une lampe",5,1,"d",[0,-1,0],"L'agent court plus vite que prévu."],
+ ["Sortir le faire fuir",15,0,"v",[0,1,-2],"Vous courez plus vite que prévu."]],"Bon réflexe : on éloigne les gens, pas l'animal."],
+["helico","dir",1,150,"agent du standard","Le voisin et l'hélicoptère","Un riverain se plaint de l'atterrissage de tout à l'heure. C'est la troisième fois.","Il est à l'accueil, en robe de chambre.",[
+ ["S'excuser pour le bruit, dire qu'il y avait un patient à bord, noter l'appel",4,3,"t",[0,1,2],"Il demande des nouvelles du patient."],
+ ["Laisser sonner",1,1,"t",[0,0,-1],"Il a appelé le maire. Le maire a votre numéro."],
+ ["Demander de décaler le prochain atterrissage",5,0,"t",[-3,-1,-1],"Le SAMU a cru à une blague."]],"Bon réflexe : une plainte écoutée à trois heures évite souvent un courrier à neuf heures."],
+["poitrine","psy",3,12,"infirmier de psychiatrie","Une douleur dans la poitrine","Un patient de psychiatrie a mal depuis dix minutes. Il n'y a pas de médecin sur place.","La douleur gagne le bras.",[
+ ["Faire appeler le 15 tout de suite et prévenir le médecin de garde",5,3,"a",[3,1,1],"Le SAMU est là en neuf minutes. Il est pris en charge à temps."],
+ ["Trouver d'abord un soignant pour l'accompagner, puis demander une ambulance",20,1,"d",[-2,0,0],"L'accompagnant est prêt. Le patient l'était depuis longtemps."],
+ ["Commander une ambulance pour demain matin",5,0,"t",[-3,-2,-2],"L'infirmier a appelé le 15 sans attendre. Heureusement."]],"Bon réflexe : une urgence vitale se traite comme partout ailleurs. L'escorte et les papiers suivent."],
+["droits","psy",2,40,"infirmière de psychiatrie","« Je veux sortir maintenant »","Un patient admis sans son accord demande à partir et à parler à quelqu'un.","Il refuse maintenant de parler à l'équipe.",[
+ ["Vérifier le cadre avec le médecin et lui faire expliquer ses recours",10,3,"a",[2,1,2],"Il ne sort pas ce soir, mais il sait à qui écrire."],
+ ["Répondre que la question se posera lundi",2,1,"t",[-1,-1,-1],"Lundi est loin quand on n'a pas choisi d'être là."],
+ ["Le laisser partir",2,0,"t",[-3,-2,-1],"Cette décision ne vous appartenait pas."]],"Un patient admis sans son accord garde des droits, dont celui de saisir le juge. Le juge contrôle aussi la mesure sous douze jours."],
+["naissances","mat",3,15,"sage-femme","Quatre bébés, deux sages-femmes","Quatre accouchements avancent en même temps.","Une naissance a commencé dans le couloir.",[
+ ["Appeler la sage-femme d'astreinte et préparer un transfert avec une maternité voisine",12,3,"a",[3,2,1],"Quatre naissances, zéro couloir. On vous propose un prénom."],
+ ["Envoyer deux infirmières de chirurgie en renfort pour la nuit",8,1,"d",[0,-1,0],"Elles aident comme elles peuvent. Ce n'est pas leur métier."],
+ ["Monter encourager l'équipe",15,0,"v",[-1,-1,0],"On vous a gentiment demandé de vous pousser."]],"Bon réflexe : un renfort du bon métier vaut mieux que trois paires de bras."]
+];
 </script>
 <script>
 {
@@ -439,7 +591,7 @@ $("undo").onclick=()=>{const d=duels().pop();if(!d)return;ecrit(d.k,null);calcul
 
 /* Postes */
 const carte=p=>{const s=!!poste(p.id).suivi,n=assez()?place(p):"";return `<li class="poste${n&&n<=10?" haut":""}"><b>${n}</b><button class="ouvre" data-o="${p.id}"><strong>${esc(p.i)}</strong><span>${esc(p.e)}, ${esc(p.v)} (${p.d})</span></button><button class="suit" data-s="${p.id}" aria-pressed="${s}" aria-label="Suivre ce poste">${ETOILE}</button></li>`};
-const dedans=sauf=>(assez()?rang:L).filter(p=>(!filtre.g||p.g==2)&&(!filtre.f||(filtre.f=="suivis"?poste(p.id).suivi:p.f==filtre.f))&&(!filtre.r||p.r==filtre.r)&&(sauf||!filtre.h||p.h==filtre.h||"v:"+p.v==filtre.h));
+const dedans=sauf=>(assez()?rang:L).filter(p=>(!filtre.g||p.g==2)&&(!filtre.f||(filtre.f=="suivis"?poste(p.id).suivi:p.f==filtre.f||p.s?.includes(filtre.f)))&&(!filtre.r||p.r==filtre.r)&&(sauf||!filtre.h||p.h==filtre.h||"v:"+p.v==filtre.h));
 /* Carte : vue = coin haut gauche et facteur de zoom. Au-delà de 2,2, les agglomérations s'ouvrent ville par ville. */
 const W0=1170,H0=1110,KM=14,vue={x:0,y:-20,k:1},lieu=k=>k.replace(/^v:/,"");let anim=0,trame=0;
 const borne=v=>{v.k=Math.min(KM,Math.max(1,v.k));v.x=Math.min(W0-W0/v.k,Math.max(0,v.x));v.y=Math.min(H0-20-H0/v.k,Math.max(-20,v.y));return v};
@@ -542,7 +694,7 @@ function vProfil(){
   const n=duels().length,v=$("pv");
   if(!assez()){v.innerHTML=`<div class="verdict"><p>Encore ${10-n} duel${10-n>1?"s":""} avant un premier résultat</p></div><p style="margin-top:20px"><a class="bt" style="display:inline-block;text-decoration:none" href="#duels">Reprendre les duels</a></p>`;return}
   const N=Modele.noms(),w=Object.fromEntries(N.map((k,i)=>[k,M.w[i]])),mf=Modele.F.reduce((s,k)=>s+w["f:"+k],0)/8;
-  const vues={};duels().forEach(d=>new Set([ID[d.a].f,ID[d.b].f]).forEach(f=>vues[f]=(vues[f]||0)+1));
+  const vues={};duels().forEach(d=>new Set([d.a,d.b].flatMap(i=>[ID[i].f,...ID[i].s||[]])).forEach(f=>vues[f]=(vues[f]||0)+1));
   const H0=Modele.chances(M),H1=H0.filter(h=>vues[h.f]>2),H=H1.length>2?H1:H0,T3=[...H].sort((a,b)=>b.trois-a.trois).slice(0,3),dit=reg().dit||[];
   const mt=(w["t:CHU"]+w["t:CH"]+w["t:PSY"])/3,ville=reg().ville||"Paris";
   const B=[...Modele.F.map(k=>[FAM[k],w["f:"+k]-mf]),...Modele.T.map(k=>[TYP[k],w["t:"+k]-mt]),[`Loin de ${ville} (250 km de plus)`,w.dist],["Poste d'adjoint à un directeur",w.adj],["Grande ville",w.gv]].sort((a,b)=>b[1]-a[1]);
@@ -580,7 +732,7 @@ function vAmis(msg=""){
   <label style="display:block;margin-top:20px">Coller les codes de vos amis<textarea id="codes" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
   <button class="bt" id="lire" style="width:100%;margin-top:6px">Comparer</button><p id="amsg" role="status" style="margin:12px 0">${esc(msg)}</p>
   ${A.length?`<h3 style="margin:20px 0 8px">${C.length?`${C.length} poste${C.length>1?"s visés":" visé"} à plusieurs`:"Aucun poste en commun"}</h3><ul>${C.map(([i,q])=>{const p=ID[i];return `<li class="poste haut" style="grid-template-columns:52px minmax(0,1fr)"><b>${q.length}</b><button class="ouvre" data-o="${i}"><strong>${esc(p.i)}</strong><span>${esc(p.e)}, ${esc(p.v)}</span><span style="display:block;font-weight:700;color:var(--fer)">${esc(q.join(", "))}</span></button></li>`}).join("")}</ul>
-  <h3 style="margin:26px 0 8px">Ce que chacun vise le plus</h3><ul>${tous.map(a=>{const f=top(a.l,p=>FAM[p.f]),v=top(a.l,p=>p.h);return `<li class="poste" style="grid-template-columns:minmax(0,1fr) auto"><div style="padding:12px"><strong>${esc(a.n)}</strong><br>${f?`${esc(f[0])} (${f[1]} sur ${a.l.length}), ${esc(v[0])} (${v[1]} sur ${a.l.length})`:""}</div>${a.k?`<button class="suit" style="padding:0 12px;text-decoration:underline" data-ra="${esc(a.k)}">Retirer</button>`:""}</li>`}).join("")}</ul>`:""}`;
+  <h3 style="margin:26px 0 8px">Ce que chacun vise le plus</h3><ul>${tous.map(a=>{const f=top(a.l,p=>FAM[p.f]),v=top(a.l,p=>p.h);return `<li class="poste" style="grid-template-columns:minmax(0,1fr) auto"><div style="padding:12px"><strong>${esc(a.n)}</strong><br>${f?`${esc(f[0])} (${f[1]} sur ${a.l.length}), ${esc(v[0])} (${v[1]} sur ${a.l.length})`:""}</div>${a.k?`<button class="suit" style="padding:0 12px;text-decoration:underline" data-ra="${esc(a.k)}">Retirer</button>${a.l.length>2?`<button class="bt" style="grid-column:1/-1" data-dv="${esc(a.k)}">Deviner ses choix</button>`:""}`:""}</li>`}).join("")}</ul>`:""}`;
   $("prenom").onchange=e=>ecrit("reglages",{...reg(),prenom:NOM(e.target.value)});
   $("part").onclick=async()=>{const n=NOM($("prenom").value);if(!n){$("amsg").textContent="Indiquez d'abord votre prénom.";$("prenom").focus();return}
     if(n!=reg().prenom)ecrit("reglages",{...reg(),prenom:n});const t=monCode();
@@ -589,6 +741,7 @@ function vAmis(msg=""){
     catch{$("codes").value=t;$("codes").select();$("amsg").textContent="Copiez à la main le code sélectionné."}};
   $("lire").onclick=()=>{const x=lisCodes($("codes").value);if(!x.n){$("amsg").textContent=x.soi?"C'est votre propre code. Collez ceux de vos amis.":"Aucun code trouvé dans ce texte. Un code commence par PP1.";return}
     vAmis(`${x.n} classement${x.n>1?"s ajoutés":" ajouté"}.`)};
+  $("am").querySelectorAll("[data-dv]").forEach(b=>b.onclick=()=>devine(b.dataset.dv));
   $("am").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>{ecrit(b.dataset.ra,null);vAmis()});
 }
 const opts=s=>Object.keys(VILLES).sort((a,b)=>a.localeCompare(b,"fr")).map(v=>`<option${v==s?" selected":""}>${esc(v)}</option>`).join("");
@@ -627,7 +780,7 @@ $("copie").onclick=async()=>{const t=JSON.stringify({premierPoste:1,donnees:E});
   try{await navigator.clipboard.writeText(t);$("svmsg").textContent="Sauvegarde copiée. Collez-la dans Notes ou dans l'autre appli."}
   catch{$("colle").value=t;$("colle").focus();$("colle").select();$("svmsg").textContent="Copie refusée par l'appareil. Copiez à la main le texte sélectionné."}};
 $("reprend").onclick=()=>{let d;try{d=JSON.parse($("colle").value.trim())}catch{}
-  const o=d?.premierPoste==1&&d.donnees&&typeof d.donnees=="object"?Object.entries(d.donnees).filter(([k,v])=>/^(reglages|[dptja]_[\w-]+)$/.test(k)&&v&&typeof v=="object"&&!Array.isArray(v)):[];
+  const o=d?.premierPoste==1&&d.donnees&&typeof d.donnees=="object"?Object.entries(d.donnees).filter(([k,v])=>/^(reglages|[dptjag]_[\w-]+)$/.test(k)&&v&&typeof v=="object"&&!Array.isArray(v)):[];
   if(!o.length){$("svmsg").textContent="Ce texte n'est pas une sauvegarde de Premier poste.";return}
   o.forEach(([k,v])=>ecrit(k,v));$("colle").value="";duel=null;calcule();vParcours();
   const s=suivis().length;$("svmsg").textContent=`Sauvegarde reprise : ${duels().length} duels, ${s} poste${s>1?"s":""} suivi${s>1?"s":""}.`};
@@ -641,7 +794,119 @@ function vDebut(){
 $("dit").onclick=e=>{const k=e.target.closest("button")?.dataset.d;if(!k)return;dit=dit.includes(k)?dit.filter(x=>x!=k):[...dit,k].slice(-3);vDebut()};
 $("go").onclick=()=>{ecrit("reglages",{...reg(),dit,ville:$("v0").value});calcule();location.hash="#duels";rendu();scrollTo(0,0)};
 
-const VUES={duels:vDuels,postes:vPostes,profil:vProfil,parcours:vParcours};
+/* La garde : une nuit, douze appels, une horloge qui n'avance que quand on agit */
+const LIEU={urg:["Urgences","#d1342b","#fff"],mat:["Maternité","#f2a7c0","#262624"],psy:["Psychiatrie","#7fb2d9","#262624"],srv:["Services","#4fae88","#1b2a22"],tec:["Technique","#f0b91e","#262624"],dir:["Standard","#e9e8e4","#262624"]},LK=Object.keys(LIEU);
+const AP=Object.fromEntries(APPELS.map(a=>[a[0],{id:a[0],l:a[1],g:a[2],d:a[3],r:a[4],t:a[5],x:a[6],w:a[7],o:a[8],rep:a[9]}]));
+const jourLocal=(d=new Date())=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+const alea=g=>{let s=g>>>0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const melange=(a,r)=>{a=[...a];for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hh=m=>{m=(20*60+m)%1440;return`${String(m/60|0).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`},duree=m=>m<60?`${m} min`:`${m/60|0} h${m%60?" "+String(m%60).padStart(2,"0"):""}`;
+const FIN=720;let G=null;
+function nuit(graine,jour){ // minutes depuis 20 h ; la vague de 3 h fait tomber cinq appels
+  const r=alea(graine),j=jour||jourLocal(),fete=/^\d{4}12(2[0-6])$/.test(j);
+  let L=melange(Object.values(AP).filter(a=>a.id!="noel"&&!(fete&&a.id=="ascenseur")),r);
+  const prend=f=>{const i=L.findIndex(f);return i<0?null:L.splice(i,1)[0]},vus=new Set(),neuf=f=>{const a=prend(a=>f(a)&&!vus.has(a.l))||prend(f)||prend(()=>1);vus.add(a.l);return a};
+  const soir=[neuf(a=>a.g==2),neuf(a=>a.g==1),neuf(a=>a.g==3),neuf(a=>a.g==2)];vus.clear();
+  if(fete)soir[0]=AP.noel;
+  const vague=[neuf(a=>a.g==3),neuf(a=>a.g==3),neuf(a=>a.g==2),neuf(a=>a.g==2),neuf(a=>a.g==1)],matin=[neuf(a=>a.g==3),neuf(a=>a.g==1),neuf(a=>a.g>1)];
+  const A=[];soir.forEach((a,i)=>A.push([a,15+i*62+(r()*35|0)]));melange(vague,r).forEach((a,i)=>A.push([a,420]));matin.forEach((a,i)=>A.push([a,560+i*22+(r()*12|0)]));
+  const amis=melange(Object.keys(E).filter(k=>k.startsWith("a_")).map(k=>String(E[k].n||"")).filter(Boolean),Math.random);
+  return A.map(([a,t],i)=>({a,t,qui:i%2==0&&amis.length?amis[(i/2)%amis.length]:"",ord:melange([0,1,2],r),etat:"futur",pire:false}));
+}
+function commence(jour){
+  const j=jourLocal();G={jour:jour?j:"",m:0,j:[6,6,6],L:nuit(jour?+j:Math.random()*4e9|0,j),dodo:0,st:{v:0,a:0,d:0,t:0},grave:[],vue:"tableau",rel:[]};
+  avance();dessine(true);
+}
+function avance(){for(const q of G.L){if(q.etat=="futur"&&q.t<=G.m)q.etat="la";
+  if(q.etat=="la"&&!q.pire&&G.m>q.t+q.a.d){q.pire=true;q.neuf=true;G.j=G.j.map((x,i)=>borneJ(x-(q.a.g>1&&i==0?q.a.g-1:i==2?1:0)))}}}
+const borneJ=x=>Math.max(0,Math.min(10,x)),att=()=>G.L.filter(q=>q.etat=="la").sort((x,y)=>y.pire-x.pire||x.t-y.t);
+
+/* Plan : un faisceau de lignes part du bureau de garde, comme au sol d'un couloir */
+const YL=i=>18+i*36,chemin=i=>{const y0=108+(i-2.5)*10,y1=YL(i),x=150-Math.abs(i-2.5)*16;return`M34 ${y0}H${x}V${y1}H232`};
+function planG(actif){
+  const n={};att().forEach(q=>n[q.a.l]=(n[q.a.l]||0)+1);
+  return`<svg id="gplan" viewBox="0 0 360 216" role="img" aria-label="Plan de l'hôpital"><rect x="0" y="74" width="34" height="68" fill="#fff"/><text x="17" y="108" fill="#152a63" style="fill:#152a63;text-anchor:middle;font-weight:800">ADG</text>
+  ${LK.map((k,i)=>`<path class="ligne${n[k]||actif==k?" la":""}" d="${chemin(i)}" stroke="${LIEU[k][1]}"/>`).join("")}${actif?`<path class="fil" id="gfil" d="${chemin(LK.indexOf(actif))}" stroke="${LIEU[actif][1]}"/>`:""}
+  ${LK.map((k,i)=>`<circle cx="244" cy="${YL(i)}" r="13" fill="${n[k]||actif==k?LIEU[k][1]:"#24408a"}"/>${n[k]?`<text class="n" x="244" y="${YL(i)+.5}" style="fill:${LIEU[k][2]}">${n[k]}</text>`:""}<text x="265" y="${YL(i)}" opacity="${n[k]||actif==k?1:.55}">${LIEU[k][0]}</text>`).join("")}${actif?'<circle id="gpt" r="8" fill="#fff"/>':""}</svg>`;
+}
+function deroule(){ // le fil se déroule du bureau jusqu'au service
+  const f=$("gfil"),p=$("gpt");if(!f)return;const L=f.getTotalLength(),pose=q=>{f.style.strokeDasharray=L;f.style.strokeDashoffset=L*(1-q);const c=f.getPointAtLength(L*q);p.setAttribute("cx",c.x);p.setAttribute("cy",c.y)};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){pose(1);return}
+  const t0=performance.now(),pas=t=>{if(!f.isConnected)return;const e=Math.min(1,Math.max(0,(t-t0)/750));pose(e<.5?2*e*e:1-(2-2*e)**2/2);if(e<1)requestAnimationFrame(pas)};pose(0);requestAnimationFrame(pas);
+}
+const jauges=()=>`<div class="jauges">${["Patients","Équipes","Hôpital"].map((n,i)=>`<div role="img" aria-label="${n} : ${G.j[i]} sur 10"><i style="--c:${G.j[i]<4?"#d1342b":["#1d8460","#4f7fc4","#8a6d10"][i]};width:${G.j[i]*10}%"></i><span>${n}</span></div>`).join("")}</div>`;
+const tete=()=>`<div class="gtete"><output aria-label="Heure">${hh(G.m)}</output>${jauges()}</div>`;
+const peint=l=>`--c:${LIEU[l][1]};--t:${LIEU[l][2]}`,qui=q=>q.qui?`${esc(q.qui)}, ${q.a.r}`:q.a.r[0].toUpperCase()+q.a.r.slice(1);
+
+function vGarde(){if(G)return dessine();
+  const j=jourLocal(),d=E["g_"+j],H=Object.keys(E).filter(k=>/^g_\d{8}$/.test(k)).sort(),mx=H.length?Math.max(...H.map(k=>E[k].s)):0;
+  $("gp").innerHTML=`<h1>La garde</h1>${PLANVIDE()}<p style="font-size:18px">Il est 20 h, l'hôpital est à vous jusqu'à 8 h. Chaque décision prend du temps, et certains appels s'aggravent plus vite que d'autres. À vous de deviner lesquels.</p>
+  ${d?`<div class="repere"><strong>Garde du jour : ${d.s} sur 100</strong></div><button class="bt fort" data-g="libre">Refaire une garde au hasard</button><button class="bt" style="width:100%;margin-top:6px" data-g="part">Partager ma garde du jour</button>`:`<button class="bt fort" data-g="jour">Prendre la garde du jour</button><p style="margin-top:12px">Tout le monde reçoit les mêmes appels aujourd'hui. Seule votre première partie compte.</p><button class="bt" style="width:100%" data-g="libre">S'entraîner au hasard</button>`}
+  ${H.length>1?`<h2>${H.length} gardes du jour, record ${mx}</h2>`:""}<p style="margin-top:26px">C'est un jeu : à l'hôpital, suivez la procédure de votre établissement. Les articles cités ont été vérifiés en décembre 2026.</p><p id="gmsg" role="status"></p>`;
+}
+const PLANVIDE=()=>{const g=G;G={L:[]};const s=planG();G=g;return s};
+function dessine(haut){
+  const p=$("gp"),A=att();
+  if(G.vue=="tableau"){
+    if(!A.length){const s=G.L.filter(q=>q.etat=="futur").sort((a,b)=>a.t-b.t)[0];
+      if(!s){G.vue="releve";return dessine(true)}
+      p.innerHTML=`${tete()}${planG()}<h2>Tout est calme</h2><button class="bt fort" data-g="dormir">Dormir un peu</button>`;
+    }else p.innerHTML=`${tete()}${planG()}<h2>${A.length>1?`${A.length} appels. Lequel d'abord ?`:"Un appel"}</h2>${A.map(q=>{const r=G.m-q.t,n=q.neuf;q.neuf=false;return`<button class="appel${n?" pire":""}" style="${peint(q.a.l)}" data-q="${q.a.id}"><span><strong>${q.a.t}</strong>${q.pire?q.a.w:LIEU[q.a.l][0]+", "+(q.qui?esc(q.qui):q.a.r)}</span><b>${q.pire?"!":r||""}<small>${q.pire?"aggravé":r?"min d'attente":"à l'instant"}</small></b></button>`}).join("")}`;
+  }else if(G.vue=="appel"){const q=G.q;
+    p.innerHTML=`${tete()}${planG(q.a.l)}<div class="scene" style="${peint(q.a.l)}"><p>${qui(q)}</p><h2>${q.a.t}</h2><p>${q.a.x}${q.pire?" "+q.a.w:""}</p></div><div class="choixg">${q.ord.map(i=>`<button data-o2="${i}"><span>${q.a.o[i][0]}</span><b>${duree(q.a.o[i][1])}</b></button>`).join("")}</div><button class="bt" style="width:100%;background:#24408a;color:#fff" data-g="retour">Voir les autres appels</button>`;deroule();
+  }else if(G.vue=="suite"){const q=G.q,o=q.a.o[q.c],m=q.a.o[0];
+    p.innerHTML=`${tete()}<div class="scene" style="${peint(q.a.l)};margin-top:16px"><p>${q.a.t}</p><p class="suite" style="margin:8px 0 0">${o[5]}</p></div>${q.c?`<p class="repere"><strong>Mieux :</strong> ${m[0][0].toLowerCase()+m[0].slice(1)}.</p>`:""}<p class="repere">${q.a.rep}</p><button class="bt fort" data-g="suite">Reprendre la garde</button>`;
+  }else if(G.vue=="releve"){
+    p.innerHTML=`<h1>8 h, la relève</h1><p style="font-size:18px;margin-top:16px">Le chef d'établissement a deux minutes. De quels appels lui parlez-vous ? Choisissez-en trois.</p><div class="choixg">${G.L.map(q=>`<button data-r="${q.a.id}" aria-pressed="${G.rel.includes(q.a.id)}"><span>${q.a.t}</span></button>`).join("")}</div><button class="bt fort" data-g="fin"${G.rel.length<3?" disabled":""}>Terminer la garde</button>`;
+  }else bilan();
+  if(haut)scrollTo(0,0);
+}
+const STY={v:["Vous allez voir","Vous quittez le bureau pour comprendre. Les équipes apprécient, l'horloge moins."],a:["Vous appelez les bonnes personnes","Médecin, cadre, technicien : vous réunissez avant de décider."],d:["Vous faites confiance","Vous confiez le problème à celui qui sait le régler, et vous passez au suivant."],t:["Vous tranchez","Vous décidez vite et vous l'assumez."]};
+function note(){
+  const Q=[0,3,6,9],n=G.L.reduce((s,q)=>s+(q.c==null?0:Q[q.a.o[q.c][2]]-(q.pire?3:0)),0)/(G.L.length*9)*85;
+  const poids=q=>q.a.g+(q.pire?1:0)+(q.c!=null&&q.a.o[q.c][2]==0?1:0),mx=[...G.L].map(poids).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b),r=G.L.filter(q=>G.rel.includes(q.a.id)).reduce((s,q)=>s+poids(q),0);
+  return Math.max(0,Math.round(n+15*r/mx));
+}
+const COUL=["#d1342b","#e8893c","#f0b91e","#4fae88"],vaut=q=>q.c==null?0:Math.max(0,q.a.o[q.c][2]-(q.pire?1:0));
+function bilan(){
+  const s=G.s,st=Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0],pire=G.L.filter(q=>q.pire).length,gr=G.L.filter(q=>q.a.g==3),ok=gr.filter(q=>!q.pire).length;
+  $("gp").innerHTML=`<h1>${s>=85?"Belle garde":s>=65?"Garde tenue":s>=45?"Nuit agitée":"Quelle nuit"}</h1><div class="note">${s}</div><div class="nuit" role="img" aria-label="Vos décisions, du rouge au vert">${G.L.map(q=>`<i style="--q:${COUL[vaut(q)]}"></i>`).join("")}</div>
+  <div class="scene" style="--c:#f0b91e;--t:#262624"><h2>${STY[st][0]}</h2><p>${STY[st][1]}</p></div>
+  <p style="font-size:18px">Appels graves traités à temps : ${ok} sur ${gr.length}. ${pire?`${pire} appel${pire>1?"s se sont aggravés":" s'est aggravé"}.`:"Rien ne s'est aggravé."} Vous avez dormi ${duree(G.dodo)}.</p>
+  <button class="bt fort" data-g="part">Partager</button><button class="bt" style="width:100%;margin-top:6px" data-g="libre">Refaire une garde au hasard</button><p id="gmsg" role="status" style="margin-top:12px"></p>
+  <h2>À retenir</h2><ul class="bilan">${G.L.filter(q=>vaut(q)<3).map(q=>`<li><strong>${q.a.t}</strong>${q.a.rep}</li>`).join("")||"<li>Vous avez pris la meilleure décision partout.</li>"}</ul><button class="bt" style="width:100%;margin-top:12px" data-g="accueil">Fermer</button>`;
+}
+async function partageG(){
+  const o=G?.s!=null?{s:G.s,v:G.L.map(vaut).join(""),j:G.jour,st:Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0]}:{...E["g_"+jourLocal()],j:jourLocal()};
+  const t=`${o.j?"Garde du jour":"Garde d'entraînement"} : ${o.s}/100\n${String(o.v).replace(/\d/g,c=>["🟥","🟧","🟨","🟩"][c]||"")}\n${STY[o.st]?.[0]||""}${location.protocol=="https:"&&!/claude/.test(location.host)?"\n"+location.origin+location.pathname+"#garde":""}`;
+  if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name=="AbortError")return}
+  try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Copié. Collez-le dans votre conversation."}catch{$("gmsg").textContent=t}
+}
+$("gp").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.q){G.q=G.L.find(q=>q.a.id==d.q);G.vue="appel";return dessine(true)}
+  if(d.o2){const q=G.q,o=q.a.o[q.c=+d.o2];q.pire0=q.pire;q.etat="fait";G.st[o[3]]++;G.m+=o[1];G.j=G.j.map((x,i)=>borneJ(x+Math.round(o[4][i]*(q.pire&&o[4][i]>0?.5:1))));avance();G.vue="suite";return dessine(true)}
+  if(d.r){G.rel=G.rel.includes(d.r)?G.rel.filter(x=>x!=d.r):[...G.rel,d.r].slice(-3);return dessine()}
+  switch(d.g){
+    case"jour":return commence(1);case"libre":return commence(0);case"retour":G.vue="tableau";return dessine(true);case"part":return partageG();
+    case"suite":G.vue=G.L.every(q=>q.etat=="fait")?"releve":"tableau";return dessine(true);
+    case"dormir":{const s=Math.min(...G.L.filter(q=>q.etat=="futur").map(q=>q.t));G.dodo+=Math.max(0,s-G.m);G.m=Math.max(G.m,s);avance();return dessine(true)}
+    case"fin":G.s=note();G.vue="bilan";if(G.jour&&!E["g_"+G.jour])ecrit("g_"+G.jour,{s:G.s,v:G.L.map(vaut).join(""),st:Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0]});return dessine(true);
+    case"accueil":G=null;vGarde();scrollTo(0,0)}
+};
+
+/* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
+function devine(k){
+  const a=E[k],n=esc(a.n),oui=melange(a.l.filter(i=>ID[i]),Math.random).slice(0,5),non=melange(L.filter(p=>!a.l.includes(p.id)),Math.random);let i=0,s=0;const D=$("fiche");
+  const pose=()=>{if(i==oui.length){D.innerHTML=`<div class="dt" style="min-height:100%"><button class="bt" data-x>Fermer</button><h2 style="font-size:64px">${s} sur ${oui.length}</h2><p style="font-size:20px">${s==oui.length?`Vous lisez dans les pensées de ${n}.`:s>=oui.length*.6?`Vous connaissez bien ${n}.`:`${n} vous réserve des surprises.`}</p></div>`;D.querySelector("[data-x]").onclick=()=>D.close();return}
+    const v=ID[oui[i]],f=non[i],g=Math.random()<.5,X=g?[v,f]:[f,v];
+    D.innerHTML=`<div class="page" style="padding:calc(8px + var(--ht)) 8px 8px;min-height:100%;display:flex;flex-direction:column;gap:8px"><div class="rang" style="grid-template-columns:auto 1fr"><button class="bt gris" data-x>Fermer</button><output>${i+1} sur ${oui.length}</output></div><h1 style="font-size:28px">${n} prendrait lequel&nbsp;?</h1>${X.map((p,j)=>`<button class="tuile ${"ab"[j]}" data-v="${p==v?1:0}"><i aria-hidden="true"></i><strong>${esc(p.i)}</strong><span>${esc(p.e)}</span><span>${esc(p.v)}, ${esc(p.n)}</span></button>`).join("")}<p role="status" id="dmsg" style="min-height:26px;font-weight:700;margin:0"></p></div>`;
+    D.querySelector("[data-x]").onclick=()=>D.close();let fait=false;
+    D.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(fait){return}fait=true;const ok=b.dataset.v=="1";s+=ok;D.querySelectorAll("[data-v='0']").forEach(x=>x.style.opacity=.3);$("dmsg").textContent=ok?"Bien vu.":"Raté : c'était l'autre.";setTimeout(()=>{if(D.open){i++;pose()}},1300)})};
+  D.onclose=null;pose();if(!D.open)D.showModal();D.scrollTop=0;
+}
+
+const VUES={duels:vDuels,postes:vPostes,garde:vGarde,profil:vProfil,parcours:vParcours};
 function rendu(){
   const neuf=!E.reglages?.dit,h=location.hash.slice(1),v=VUES[h]?h:"duels";
   $("debut").hidden=!(neuf&&v=="duels");
