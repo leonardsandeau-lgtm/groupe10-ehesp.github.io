@@ -2021,8 +2021,8 @@ function vGarde(){if(!G)G=reprendG();if(G)return dessine();
   G={v:3,m:200,H:[],ici:false,x:{},k:2};const dec=decor();G=null;
   $("gp").innerHTML=duo(`<h1>La garde</h1>${dec}<p style="font-size:18px;margin-top:14px">Une histoire dont vous êtes le héros. Chaque décision ouvre une suite et en ferme une autre.</p>${F?`<div class="repere"><strong>${F} fin${F>1?"s":""} découverte${F>1?"s":""} sur ${NBF}</strong></div>`:""}`,`${d?`<div class="repere"><strong>Garde du jour : ${d.s} sur 100</strong>${H.length>1?` Record : ${mx}.`:""}</div><button class="bt" style="width:100%;margin-bottom:16px" data-g="part">Partager ma garde du jour</button>`:`<button class="bt fort" data-g="jour">Prendre la garde du jour</button><p style="margin:10px 0 16px">Une garde de semaine, la même pour tout le monde aujourd'hui. Seule votre première partie compte.</p>`}
   <div class="niveaux">${[1,2,3].map(k=>`<button data-niv="${k}" style="background:${NIV[k][2]};color:${NIV[k][3]}"><strong>${NIV[k][0]}</strong>${NIV[k][1]}</button>`).join("")}<button data-g="libre" style="background:#e9e8e4;color:#262624"><strong>Afflux</strong>Douze appels, des équipes à partager. Il faut trier vite.</button></div>
-  <button class="bt" style="width:100%;margin-top:6px" data-g="mus" aria-pressed="${musOK()}">Musique 8 bits : ${musOK()?"oui":"non"}</button><button class="bt" style="width:100%;margin-top:4px" data-g="son" aria-pressed="${reg().son!==false}">Bruitages : ${reg().son!==false?"oui":"non"}</button>
-  <p style="margin-top:22px">C'est un jeu : à l'hôpital, suivez la procédure de votre établissement. Les histoires et leurs suites sont inventées.</p><p id="gmsg" role="status"></p>`);
+  <button class="bt" style="width:100%;margin-top:6px" data-g="mus" aria-pressed="${musOK()}">Musique 8 bits : ${musOK()?"oui":"non"}</button><button class="bt" style="width:100%;margin-top:4px" data-g="son" aria-pressed="${reg().son!==false}">Bruitages : ${reg().son!==false?"oui":"non"}</button><button class="bt" style="width:100%;margin-top:4px" data-g="testson">Tester le son</button><p id="gmsg" role="status" style="margin:8px 0 0"></p>
+  <p style="margin-top:22px">C'est un jeu : à l'hôpital, suivez la procédure de votre établissement. Les histoires et leurs suites sont inventées.</p>`);
 }
 const PLANVIDE=()=>{const g=G;G={L:[]};const s=planG();G=g;return s};
 function dessine(haut){
@@ -2090,7 +2090,7 @@ async function partageG(){
 }
 $("gp").onclick=e=>{
   if(saute&&e.target.closest("[data-saute]"))return saute();
-  const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.niv)return commenceN(+d.niv,0);if(d.g=="son"){ecrit("reglages",{...reg(),son:reg().son===false});bruit("bien");return vGarde()}if(d.g=="mus"){ecrit("reglages",{...reg(),mus:!musOK()});musOK()?musique("calme"):musStop();return vGarde()}if(d.g=="accueil"||d.g=="libre")musStop();if(d.g=="jour")return commenceN(2,1);if(G?.v==3&&!d.g)return clicN(b);
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.niv)return commenceN(+d.niv,0);if(d.g=="son"){ecrit("reglages",{...reg(),son:reg().son===false});bruit("bien");return vGarde()}if(d.g=="testson")return testeSon();if(d.g=="mus"){ecrit("reglages",{...reg(),mus:!musOK()});musOK()?musique("calme"):musStop();return vGarde()}if(d.g=="accueil"||d.g=="libre")musStop();if(d.g=="jour")return commenceN(2,1);if(G?.v==3&&!d.g)return clicN(b);
   if(d.q){G.iq=+d.q;G.vue="appel";return dessine(true)}
   if(d.o2)return decide(+d.o2);
   if(d.r){const i=+d.r;G.rel=G.rel.includes(i)?G.rel.filter(x=>x!=i):[...G.rel,i].slice(-4);return dessine()}
@@ -2122,7 +2122,12 @@ eau:[92,"F#m D A7 E F#m D E F#m","C#5 - - F#5 - - A5 - F#5 - - D5 - - A4 - E5 - 
 serveur:[126,"Cm G# Fm G Cm D# G Cm","C5 C5 - D#5 - C5 G4 - G#4 - C5 - D#5 - - - F5 F5 - G#5 - F5 C5 - B4 - D5 - G5 - - -","D#5 - C5 - G5 - D#5 - D#5 - G5 - A#5 - - - D5 - B4 - G4 - D5 - C5 - - - C5 - - -","x.oxx.o.","00120012"]};
 const MUS={ctx:null,nom:"",pas:0,quand:0,minut:0,stress:0,gain:null,bruit:null};
 const musOK=()=>reg().mus!==false;
-function musCtx(){try{if(!MUS.ctx){const C=MUS.ctx=new(window.AudioContext||window.webkitAudioContext)();MUS.gain=C.createGain();MUS.gain.gain.value=.0001;MUS.gain.connect(C.destination);const n=C.createBuffer(1,C.sampleRate*.2,C.sampleRate),d=n.getChannelData(0);let s=0x7fff;for(let i=0;i<d.length;i++){if(i%6==0){s=s>>1|((s^s>>1)&1)<<14}d[i]=s&1?.8:-.8}MUS.bruit=n}if(MUS.ctx.state=="suspended")MUS.ctx.resume();return MUS.ctx}catch{return null}}
+// iPhone : demander une vraie lecture audio, sinon le mode silencieux coupe tout ; relancer l'audio qu'iOS a mis en pause
+function session(){try{if(navigator.audioSession)navigator.audioSession.type=musOK()||reg().son!==false?"playback":"auto"}catch{}}
+function reveille(){const C=MUS.ctx;if(!C)return;if(C.state!="running"&&C.state!="closed")C.resume().catch(()=>{});
+  if(C.state=="running"&&MUS.vu!=null&&C.currentTime==MUS.vu&&performance.now()-MUS.vuA>1500){try{C.close()}catch{}const n=MUS.nom,t=MUS.stress;MUS.ctx=null;MUS.nom="";MUS.vu=null;clearInterval(MUS.minut);MUS.minut=0;if(n)musique(n,t);return}
+  if(C.currentTime!=MUS.vu){MUS.vu=C.currentTime;MUS.vuA=performance.now()}}
+function musCtx(){try{session();if(!MUS.ctx){const C=MUS.ctx=new(window.AudioContext||window.webkitAudioContext)();MUS.gain=C.createGain();MUS.gain.gain.value=.0001;const cp=C.createDynamicsCompressor(),vo=C.createGain();cp.threshold.value=-20;cp.ratio.value=5;vo.gain.value=2.6;MUS.gain.connect(cp).connect(vo).connect(C.destination);MUS.sortie=vo;const n=C.createBuffer(1,C.sampleRate*.2,C.sampleRate),d=n.getChannelData(0);let s=0x7fff;for(let i=0;i<d.length;i++){if(i%6==0){s=s>>1|((s^s>>1)&1)<<14}d[i]=s&1?.8:-.8}MUS.bruit=n}reveille();return MUS.ctx}catch{return null}}
 function voix(C,out,type,m,t,d,v){const o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v*.8,t+d*.5);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
 function tape(C,out,t,fort,buf){const s=C.createBufferSource(),g=C.createGain(),f=C.createBiquadFilter();s.buffer=buf;f.type=fort?"lowpass":"highpass";f.frequency.value=fort?420:5200;g.gain.setValueAtTime(fort?.34:.09,t);g.gain.exponentialRampToValueAtTime(.001,t+(fort?.13:.05));s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.16)}
 // joue la croche n du thème à l'instant t
@@ -2142,6 +2147,13 @@ function musique(nom,stress=0){ // change de thème, ou accélère si la situati
 function musStop(){if(!MUS.ctx)return;clearInterval(MUS.minut);MUS.minut=0;MUS.nom="";MUS.gain.gain.setTargetAtTime(.0001,MUS.ctx.currentTime,.08)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)musStop();else if(G?.v==3&&!$("garde").hidden)ambiance()});
 addEventListener("hashchange",()=>{location.hash=="#garde"&&G?.v==3?ambiance():musStop()});
+for(const e of["touchend","click"])document.addEventListener(e,()=>{if(MUS.ctx&&!$("garde").hidden)reveille()},{capture:true,passive:true});
+async function testeSon(){ // joue une gamme et dit ce que l'appareil répond
+  const C=musCtx(),m=$("gmsg");if(!C){m.textContent="Cet appareil ne permet pas de jouer le son.";return}
+  try{await Promise.race([C.resume(),new Promise(f=>setTimeout(f,800))])}catch{}
+  const t=C.currentTime+.05;[60,64,67,72,76,79,84].forEach((n,i)=>voix(C,MUS.sortie,"square",n,t+i*.13,.12,.12));
+  m.textContent=C.state=="running"?"Vous devriez entendre sept notes. Sinon, montez le volume et vérifiez qu'aucun casque Bluetooth n'est connecté.":"Le son est bloqué par l'appareil ("+C.state+"). Fermez l'appli, rouvrez-la et touchez de nouveau ce bouton.";m.scrollIntoView({block:"center"});
+}
 
 /* La garde dont vous êtes le héros : peu de situations, beaucoup d'embranchements */
 const NIV={1:["Première garde","Une seule affaire, mais elle peut mal tourner.","#1b7350","#fff"],2:["Garde de semaine","Deux affaires qui se croisent.","#7fb2d9","#262624"],3:["Nuit blanche","Trois affaires, du verglas, et vous étiez déjà de garde hier.","#d1342b","#fff"]},PASN={1:7,2:4.6,3:3.4},FAT={1:16,2:28,3:42},LENT={1:1.6,2:1.35,3:1};
@@ -2280,7 +2292,7 @@ function filN(grand){
 /* Sons, seulement si le joueur les active */
 let ctxA=null;
 function bruit(q){if(reg().son===false||!q)return;try{ctxA=musCtx();const t=ctxA.currentTime,N={tel:[[660,0],[830,.09],[660,.18],[830,.27],[660,.75],[830,.84],[660,.93],[830,1.02]],bien:[[523,0],[784,.11]],page:[[880,0],[1175,.05]],mal:[[196,0],[147,.16]],fin:[[392,0],[523,.14],[659,.28]]}[q];
-  for(const[f,d]of N){const o=ctxA.createOscillator(),g=ctxA.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.07,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+(q=="tel"?.08:.25));o.connect(g).connect(ctxA.destination);o.start(t+d);o.stop(t+d+.3)}}catch{}}
+  for(const[f,d]of N){const o=ctxA.createOscillator(),g=ctxA.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.16,t+d+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+(q=="tel"?.08:.25));o.connect(g).connect(ctxA.destination);o.start(t+d);o.stop(t+d+.3)}}catch{}}
 
 const etatN=()=>`<div class="etatn"><div>${G.ici?"À l'hôpital":"Chez vous"}</div><div class="fatigue" role="img" aria-label="Fatigue : ${Math.round(G.ft)} sur 100"><i style="width:${G.ft}%;background:${G.ft>=74?"#d1342b":G.ft>=60?"#8a4b12":"#3a5bb5"}"></i><span>Fatigue</span></div></div>`;
 const teteN=()=>`<div class="gtete"><output aria-label="Heure">${hh(Math.min(G.m,FIN))}</output>${jauges()}</div>${etatN()}`;
@@ -2372,7 +2384,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="eec2108e";$("version").textContent="Version "+VERSION+".";
+const VERSION="b0b52a57";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();

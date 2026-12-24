@@ -1,5 +1,5 @@
 // Affiche la dernière version dès qu'il y a du réseau, et garde l'appli sur l'appareil pour l'ouvrir sans connexion
-const P="premier-poste:"+new URL("./",location).pathname+":r:",C=P+"eec2108e",F=["./","manifest.webmanifest","icone-180.png","icone-512.png"];
+const P="premier-poste:"+new URL("./",location).pathname+":r:",C=P+"b0b52a57",F=["./","manifest.webmanifest","icone-180.png","icone-512.png"];
 const ancien=x=>x.startsWith(P.slice(0,-2))&&!x.startsWith(P)||/^premier-poste-[0-9a-f]{8}$/.test(x);
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
