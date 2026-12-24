@@ -112,6 +112,17 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .scene{background:var(--c);color:var(--t);padding:20px 16px;margin:0 -16px 12px}.scene h2{margin:6px 0 10px!important;font-size:32px}.scene p{margin:0}
 .choixg button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;border:0;background:#fff;color:#152a63;text-align:left;padding:12px 14px;margin-bottom:6px;font-weight:600;line-height:1.3}.choixg button b{font:800 18px/1 Jost,sans-serif;white-space:nowrap}
 .choixg button[aria-pressed=true]{background:#f0b91e;color:#262624}
+/* garde 3 */
+.jauges div{height:21px}.jauges span{line-height:21px;font-size:13px}.jauges i{animation:jauge .7s}@keyframes jauge{from{width:var(--o)}}
+.moyens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}.moyens div{background:#24408a;padding:7px 4px;text-align:center;font-size:13px;line-height:1.25}.moyens b{display:block;font-size:12.5px}.moyens .pris{background:#0d1c47;color:#f7cf5a}
+@media(max-width:999px){#gplan.petit{max-height:128px;margin:8px auto 4px}}
+.effets{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.effets span{padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3}.effets .plus{background:#1b7350;color:#fff}.effets .moins{background:#c22d25;color:#fff}
+.nouv{display:grid;grid-template-columns:74px minmax(0,1fr);margin-bottom:4px;background:#24408a;line-height:1.35}.nouv>b{background:var(--c);color:var(--t);display:grid;place-items:center;font:800 20px/1 Jost,sans-serif}.nouv>div{padding:12px 14px}.nouv p{margin:2px 0 0}.nouv .effets{margin:8px 0 0}
+.choixg small{display:block;font-weight:400;font-size:14px;margin-top:4px}.choixg .non{opacity:.45;text-decoration:line-through}
+.outils{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px}#garde .outils .bt{background:#24408a;color:#fff}#garde .outils .bt[aria-pressed=true]{background:#f0b91e;color:#262624}
+.regles li{background:#24408a;padding:12px 14px;margin-bottom:4px;line-height:1.4}.regles b{display:block}.regles{margin-bottom:16px}
+.total{display:grid;gap:4px;margin-bottom:16px}.total div{position:relative;background:#0d1c47;height:36px;overflow:hidden}.total i{position:absolute;inset:0 auto 0 0;background:var(--c)}.total span,.total b{position:absolute;inset:0;padding:0 12px;line-height:36px;font-weight:700}.total b{text-align:right}.total small{font-weight:400;font-size:13px}
+.filq{margin-bottom:4px;background:#24408a}.filq summary{display:grid;grid-template-columns:62px minmax(0,1fr) 24px;gap:10px;align-items:center;min-height:56px;padding:8px 14px;background:var(--c);color:var(--t);cursor:pointer;list-style:none;line-height:1.2}.filq summary::-webkit-details-marker{display:none}.filq summary b{font:800 19px/1 Jost,sans-serif}.filq summary i{width:24px;height:24px;box-shadow:0 0 0 3px #fff}.filq>div{padding:14px}.filq p{margin:0 0 8px}
 .suite{font:700 24px/1.2 Jost,sans-serif;margin:16px 0}.repere{background:#24408a;padding:14px 16px;margin:0 0 16px}
 .note{font:800 clamp(96px,34vw,200px)/.8 Jost,sans-serif;letter-spacing:-.05em;margin:12px 0 16px}
 .nuit{display:flex;gap:4px;margin:0 0 20px}.nuit i{flex:1;height:44px;background:var(--q)}
@@ -1264,38 +1275,293 @@ function vDebut(){
 $("dit").onclick=e=>{const k=e.target.closest("button")?.dataset.d;if(!k)return;dit=dit.includes(k)?dit.filter(x=>x!=k):[...dit,k].slice(-3);vDebut()};
 $("go").onclick=()=>{ecrit("reglages",{...reg(),dit,ville:$("v0").value});calcule();location.hash="#duels";rendu();scrollTo(0,0)};
 
-/* La garde : une nuit, douze appels, une horloge qui n'avance que quand on agit */
+// Suites de chaque décision. appel: [aspect touché par la 3e valeur (D droit, I image, B budget), puis pour chaque choix :
+// [équipes mobilisées (T technique, S sécurité, C cadre, M médecin), délai en minutes, ce qui arrive dans la nuit, effets, ce qui arrive le lendemain, effets, {f: fait durable, q: nouvel appel}]]
+const SUITES={
+lits:["I",
+ ["CM",70,"Quatre lits de plus se libèrent. Le couloir est vide.","P1","Le chef des urgences vous cite en exemple à la réunion des lits.","E1",{f:"lits"}],
+ ["C",60,"Le cadre a passé le coup de fil à votre place. Deux lits trouvés.","E-1","Six patients ont passé la nuit sur un brancard.","P-1 I-1"],
+ ["",55,"Une patiente est tombée de son brancard.","P-1","Les urgences déposent un signalement collectif.","E-1 I-1",{q:"s_chute",f:"couloir"}]],
+car:["I",
+ ["CMS",80,"Dix-neuf blessés sont installés. Les familles arrivent.","P1","Le préfet remercie l'hôpital. Les heures supplémentaires sont comptées.","I2 B-1",{q:"s_familles",f:"plan"}],
+ ["CMS",80,"Les renforts sont là, avec dix minutes de retard sur le premier camion.","P-1","Le directeur vous redit que cette décision était dans votre délégation.","I1 B-1",{q:"s_familles",f:"plan"}],
+ ["M",45,"Onze blessés sont dans le hall avec trois infirmières.","P-2 E-2","Le SAMU demande un retour d'expérience sur l'heure de l'alerte.","I-2 D-1",{q:"s_familles"}]],
+cyber:["D",
+ ["T",150,"Les pirates ont trouvé une adresse pour vous écrire.","","Les sauvegardes sont saines. Retour des dossiers prévu dans deux jours.","B1 I1",{f:"papier",q:"s_rancon"}],
+ ["T",60,"Neuf services sont touchés. Le bloc est passé au papier.","P-1 E-1","La reconstruction prendra trois semaines.","B-2 I-1",{f:"papier",q:"s_rancon"}],
+ ["T",60,"Le virus a profité du redémarrage. Tout l'hôpital est au papier.","P-1 E-2","Les enquêteurs n'ont plus de traces à analyser. L'assureur non plus.","D-2 B-2",{f:"papier",q:"s_rancon"}]],
+dossier:["D",
+ ["M",90,"Le policier laisse sa ligne directe au standard.","","La copie remise est notée dans le dossier, réquisition jointe.","D1",{f:"police"}],
+ ["",70,"Le policier revient avec son supérieur et une réquisition.","E-1","Le commissariat demande un rendez-vous au directeur.","I-1"],
+ ["",150,"Le patient apprend par la police ce que contient son dossier.","I-1","Il saisit la commission des usagers et un avocat.","D-2 I-1"]],
+tiers:["D",
+ ["M",120,"La mère rentre chez elle. Elle a votre numéro de poste.","","Le bureau des admissions n'a rien à reprendre.","D1"],
+ ["",100,"Le bureau des admissions relit le dossier.","","Le juge constate l'irrégularité et lève la mesure.","D-2 P-1",{q:"s_avocat"}],
+ ["",90,"Les pompiers ramènent le fils, blessé à la main.","P-2","La mère écrit au directeur. Elle joint le premier certificat.","D-1 I-2"]],
+ide:["B",
+ ["C",150,"Les traitements ont repris leur rythme.","P1","La chirurgie demande qu'on lui rende la pareille ce week-end.","E1"],
+ ["",90,"L'infirmière trouvée arrive à une heure du matin.","P-1","Onze agents se plaignent d'avoir été réveillés sur leur repos.","E-2"],
+ ["",170,"Votre infirmier entame sa dix-huitième heure.","P-1","Il est en arrêt. Le planning de la semaine tombe avec lui.","E-1 D-1 B-1",{q:"s_dose"}]],
+noir:["B",
+ ["TM",60,"Le relais défectueux est remplacé.","P1","Le contrôle du groupe de secours est avancé à cette semaine.","D1"],
+ ["T",40,"Le fournisseur confirme : la panne est chez vous.","P-1","Le réseau électrique vous facture le déplacement.","B-1"],
+ ["ST",40,"Un des trois patients a été ventilé à la main pendant votre visite.","P-2 E-1","L'équipe déclare un événement indésirable grave.","P-1 D-1"]],
+feu:["I",
+ ["S",60,"Les patients ont regagné leur chambre.","P1","Les bouilloires personnelles sont retirées des chambres.","I1"],
+ ["",40,"Deux soignants ont toussé toute la nuit.","E-2","Les pompiers notent le retard de l'appel dans leur rapport.","D-1 I-1"],
+ ["SC",70,"Deux patients sortis en pyjama ont de la fièvre.","P-1 E-1","Une vidéo du parking tourne sur les réseaux.","I-2"]],
+disparu:["I",
+ ["S",80,"Il dort. Sa fille vous remercie au téléphone.","P1","Le service demande un bracelet de détection. Le devis est signé.","I1"],
+ ["S",70,"La police demande pourquoi on l'appelle si tard.","I-1","Il est hospitalisé deux jours de plus pour une hypothermie.","P-1 B-1",{q:"s_fille"}],
+ ["",70,"Il est en réanimation, à vingt-neuf degrés.","P-2","La famille porte plainte pour défaut de surveillance.","D-2 I-1",{q:"s_fille"}]],
+transfu:["D",
+ ["M",120,"L'enfant est stable. Les parents demandent à la voir.","P1","Le parquet a bien reçu votre signalement.","D1"],
+ ["",45,"Le pédiatre a transfusé pendant que vous parliez.","E-1","Le pédiatre demande au directeur qui devait l'appuyer.","E-1"],
+ ["",60,"Le pédiatre a transfusé seul. L'enfant est en réanimation.","P-2 E-1","Le conseil de l'Ordre prend la défense du médecin, contre vous.","D-1 I-1"]],
+presse:["I",
+ ["",120,"Il publie : « L'hôpital ne confirme pas. »","","La chanteuse envoie des fleurs au service.","I1"],
+ ["",80,"Il publie votre démenti, avec la photo.","I-1","La chargée de communication passe sa matinée au téléphone.","I-1",{q:"s_photo"}],
+ ["",60,"Trois photographes sont devant l'entrée.","I-1 E-1","Son avocat écrit au directeur pour violation du secret.","D-2 I-1",{q:"s_photo"}]],
+cris:["I",
+ ["S",90,"L'aide-soignant finit sa nuit au standard, à sa demande.","E1","Sa demande de protection fonctionnelle est partie ce matin.","E1 D1"],
+ ["S",60,"Vous avez un bleu à l'épaule et l'équipe un peu peur pour vous.","E-1","Le directeur vous rappelle qu'on ne descend pas seul.","I-1",{q:"s_agent"}],
+ ["",40,"L'aide-soignant a posé sa blouse.","E-2","Deux arrêts de travail et une plainte sans l'hôpital.","E-1 D-1",{q:"s_agent"}]],
+defunt:["I",
+ ["C",150,"La famille est partie se reposer.","","Le départ a lieu à dix heures, dans le calme.","I1"],
+ ["",80,"Le chauffeur du transporteur attend dans le hall avec la famille.","I-1 E-1","Le certificat arrive à midi. La famille a vu trois bureaux.","I-1"],
+ ["",80,"La famille est restée dans le hall jusqu'à la fermeture du distributeur.","I-1","Le fils raconte sa nuit sur un site d'avis.","I-2"]],
+secret:["D",
+ ["C",170,"L'enfant est né. La mère a pu poser toutes ses questions.","P1","Le conseil départemental la rencontre à dix heures.","D1"],
+ ["",150,"Elle demande qui recueillera sa lettre pour l'enfant. Personne ne sait.","P-1","Le département apprend la naissance deux jours trop tard.","D-1"],
+ ["",40,"Elle est revenue par une autre porte, sans vous en parler.","P-1","L'enveloppe est dans un tiroir. Il va falloir l'expliquer.","D-2"]],
+bracelet:["I",
+ ["SC",70,"Le compte est bon : dix-neuf bébés, dix-neuf berceaux.","P1","Un plan de l'étage est affiché, machine à café comprise.","I1"],
+ ["",50,"La maternité recompte les bébés toutes les heures, par précaution.","E-1","L'équipe demande qui ferme les portes la nuit.","E-1"],
+ ["",50,"Trois mères refusent que leur enfant quitte la chambre.","P-1 I-1","Le fabricant confirme : une vraie sortie a sonné sans réponse.","D-2 I-1"]],
+fuite:["B",
+ ["T",160,"Le plafond est ouvert, la machine est bâchée.","","Le scanner redémarre à neuf heures.","B1",{f:"scan"}],
+ ["T",60,"Le SAMU continue d'envoyer des patients à scanner.","P-1","Une carte électronique est à remplacer.","B-1",{q:"s_avc",f:"scan"}],
+ ["",50,"L'armoire électrique a disjoncté.","P-1 B-1","Trois semaines d'arrêt et une machine à louer.","B-2",{q:"s_avc",f:"scan"}]],
+anesth:["D",
+ ["M",130,"La césarienne s'est bien passée.","P1","La ligne de garde du week-end est déjà couverte.","E1"],
+ ["",90,"Le SAMU apprend la fermeture en arrivant devant le bloc.","P-1 I-1","Le SAMU demande par écrit la procédure de fermeture.","D-1",{q:"s_cesar"}],
+ ["",60,"Le bloc appelle le chef de service sans passer par vous.","E-1","Le tableau de garde affichait un médecin qui n'était pas là.","D-2",{q:"s_cesar"}]],
+ascenseur:["B",
+ ["TM",70,"Le brancardier a donné un rappel dans le hall.","E1","La pièce usée est changée dans la journée.","B1"],
+ ["",60,"Les pompiers laissent leur bon d'intervention.","","L'ascensoriste rappelle qu'il avait un contrat de nuit.","B-1"],
+ ["S",70,"Les brancards font un détour par le bâtiment B.","E-1 P-1","Le devis des portes arrive : onze mille euros.","B-2"]],
+noel:["B",
+ ["TC",80,"Quarante-deux peluches distribuées. Un doudou d'avance.","E1","Le bénévole a déjà réservé sa place pour l'an prochain.","I1"],
+ ["",60,"Les pompiers ont distribué les peluches eux-mêmes.","E1","L'association affiche la photo. L'ascensoriste envoie sa facture.","I1 B-1"],
+ ["",40,"Le Père Noël est sorti. Plus personne n'y croit.","E-1","Trois dessins très tristes attendent le directeur.","I-2"]],
+froid:["B",
+ ["TC",120,"Vingt degrés dans la salle commune. Belote en cours.","P1","Le chauffagiste a trouvé une vanne grippée.","B1"],
+ ["T",90,"Deux résidents ont été réchauffés en urgence.","P-1","Les familles demandent pourquoi personne ne les a prévenues.","I-1"],
+ ["T",60,"Le tableau électrique de l'EHPAD a lâché.","P-1 B-1","Douze radiateurs neufs, un tableau à refaire.","B-2",{q:"s_plomb"}]],
+oxygene:["D",
+ ["TM",100,"La réserve tient. Le raccord fautif est isolé.","P1","Le pharmacien félicite le technicien, et vous au passage.","D1"],
+ ["T",30,"La pression est tombée sous le seuil en réanimation.","P-1","La livraison urgente est facturée au triple.","B-1",{q:"s_bout"}],
+ ["",25,"La réanimation cherche des bouteilles dans tout l'hôpital.","P-2 E-1","L'alarme est tracée à la minute. Votre réponse aussi.","D-2",{q:"s_bout"}]],
+elu:["I",
+ ["",130,"Le beau-frère est sorti avec une attelle.","E1","L'élu cite l'hôpital dans son discours de vœux. En bien.","I1"],
+ ["",90,"L'élu a eu le directeur à vingt-trois heures.","I-1","Il demande un point au conseil de surveillance.","I-1"],
+ ["",40,"Un patient de la salle d'attente a filmé le passage.","I-1 E-1","Le médecin d'accueil refuse de reprendre une garde avec vous.","E-1 D-1",{q:"s_file"}]],
+bague:["D",
+ ["C",60,"La patiente s'est rendormie, sa bague au doigt.","","La fiche est classée en deux minutes.","D1"],
+ ["",120,"Les poubelles du service sont parties.","P-1","La patiente porte plainte. Il n'y a aucune fiche.","D-1 I-1"],
+ ["",120,"La patiente retrouve sa bague et votre promesse.","","Elle demande quand même le remboursement.","B-1 D-1"]],
+cafe:["B",
+ ["",180,"L'interne a dormi vingt minutes. Il vous salue dans le couloir.","E1","La machine est réparée à dix heures.","E1"],
+ ["",90,"La cafetière a fait quatre services.","E1","On vous la rend lavée, avec un gâteau.","E1"],
+ ["T",60,"Le technicien compte cette sortie dans ses heures.","E-1","Une astreinte facturée pour un filtre bouché.","B-1"]],
+partir:["D",
+ ["M",140,"Il a dormi. Sa perfusion aussi.","P1","Il sort à onze heures, avec son ordonnance.","P1"],
+ ["",130,"Le SAMU le ramène avec de la fièvre.","P-2","Rien au dossier sur l'information donnée. L'assureur s'inquiète.","D-2"],
+ ["S",45,"Il a appelé la police depuis sa chambre.","I-1","Il dépose plainte. Il a gardé l'heure exacte.","D-2 I-1",{q:"s_enferme"}]],
+retrait:["D",
+ ["T",120,"L'équipe a repris. On vous a gardé une part de tarte.","E1","La représentante du personnel note que le danger a cessé.","D1"],
+ ["",60,"L'équipe s'est installée dans le hall.","E-1","Une réunion extraordinaire est demandée pour demain.","E-1 D-1",{q:"s_hall"}],
+ ["",40,"Le mot circule dans les autres services.","E-2","Un tract vous cite. Entre guillemets.","E-1 I-1",{q:"s_hall"}]],
+sanglier:["B",
+ ["S",90,"Les ambulances ont repris l'entrée principale.","","La mairie fait réparer la clôture.","I1"],
+ ["S",50,"Il est revenu avec deux marcassins.","E-1","L'agent demande des chaussures de sport.","E-1"],
+ ["",40,"L'infirmière d'accueil a pansé votre main.","E-1","La vidéo de votre course est très regardée.","I-2"]],
+helico:["I",
+ ["",200,"Il a laissé un message : il espère que le patient va mieux.","","Il propose d'entrer à la commission des usagers.","I1"],
+ ["",100,"Le maire a laissé trois messages.","I-1","Une pétition circule dans la rue des Lilas.","I-1"],
+ ["",70,"L'hélicoptère a tourné six minutes au-dessus de l'hôpital.","P-1","Le SAMU demande qui a donné cette consigne.","D-1 I-1"]],
+poitrine:["D",
+ ["M",80,"Il est en cardiologie. L'artère est débouchée.","P1","L'infirmier écrit la procédure pour les collègues.","E1"],
+ ["C",50,"L'infarctus est confirmé. Il a perdu une heure.","P-2","La cardiologie demande une analyse commune du délai.","D-1"],
+ ["",45,"Il est en réanimation.","P-2","L'infirmier déclare l'événement. Il cite votre réponse.","D-2 E-1"]],
+droits:["D",
+ ["M",120,"Il a écrit au juge. Le courrier est enregistré.","P1","Le greffe accuse réception.","D1"],
+ ["",80,"Il a cessé de manger.","P-1","Son avocat relève que personne ne l'a informé.","D-2"],
+ ["",60,"Sa sœur vous appelle : il est chez elle, très mal.","P-2","Le préfet demande des explications.","D-2 I-1"]],
+naissances:["I",
+ ["C",120,"Une des quatre mères est partie à la maternité voisine, à temps.","P1","Quatre faire-part. Un prénom ressemble au vôtre.","I1"],
+ ["C",70,"La chirurgie manque de bras à son tour.","P-1 E-1","Les deux infirmières refusent de recommencer.","E-1",{q:"s_cesar"}],
+ ["",50,"Une sage-femme a géré deux naissances en même temps.","P-1 E-1","La cheffe de service demande où était l'astreinte.","E-1 D-1",{q:"s_cesar"}]]
+};
+// Appels qui n'existent que si une décision les a provoqués. Même format que APPELS, effets écrits en lettres,
+// et pour chaque choix : [texte, minutes, valeur, style, effets, suite immédiate, équipes, lendemain, effets du lendemain]
+const NES=[
+["s_chute","urg",3,15,"médecin des urgences","Tombée du brancard","La patiente a quatre-vingt-un ans. Elle attendait un lit depuis neuf heures et se plaint de la hanche.","Sa fille arrive et la trouve encore dans le couloir.",[
+ ["La faire examiner en priorité, prévenir sa fille et ouvrir une déclaration",10,3,"a","P2 D2","La hanche est cassée. Sa fille a tout su de votre bouche.","M","La famille ne porte pas plainte. Elle demande des lits.","I1"],
+ ["La faire examiner en priorité et attendre la radio avant d'appeler sa fille, pour ne pas l'inquiéter sans raison",5,1,"d","P1 I-1","Sa fille l'a appris par un voisin de brancard.","M","La famille demande le dossier.","D-1 I-1"],
+ ["Faire remonter les barrières de tous les brancards et noter l'incident pour demain",5,0,"t","P-2 D-2","Les barrières sont remontées. Elle a toujours mal.","C","La fracture est découverte à dix heures.","P-1 D-2"]],"Un événement indésirable grave associé aux soins se déclare à l'agence régionale de santé (code de la santé publique, article L. 1413-14)."],
+["s_familles","dir",2,30,"agent du standard","Quarante proches dans le hall","Les familles des blessés du car sont là. Elles demandent des noms. La liste change toutes les dix minutes.","Un père a franchi la porte du déchocage.",[
+ ["Leur ouvrir une salle, nommer un seul interlocuteur et annoncer une heure pour le prochain point",15,3,"a","P1 E1 I2","Le premier point a lieu à l'heure dite. Le hall se calme.","C","Les familles remercient l'interlocuteur par son prénom.","I1"],
+ ["Descendre lire vous-même la liste provisoire des blessés, pour que chacun sache tout de suite où en est son proche",20,1,"v","I-1 E1","Deux noms étaient faux. Vous devez revenir le dire.","","Une famille a passé vingt minutes à croire au pire.","I-1"],
+ ["Les renvoyer chez elles jusqu'à la liste définitive de la préfecture",5,0,"t","I-3 E-1","Personne ne part. Le ton monte.","S","Le journal local titre sur le hall.","I-2"]],"Bon réflexe : un lieu, un interlocuteur, une heure. Même quand il n'y a rien de neuf, on vient le dire."],
+["s_rancon","tec",3,40,"technicien informatique","Les pirates vous écrivent","Ils ont copié des dossiers et menacent de les publier. Ils demandent une réponse avant l'aube.","Ils publient dix comptes rendus pour montrer leur sérieux.",[
+ ["Ne pas répondre, conserver le message, déposer plainte et préparer la déclaration à la CNIL",15,3,"a","D3 I1","Le dossier est prêt pour les enquêteurs.","T","La déclaration part dans les délais. Les patients seront informés.","D1"],
+ ["Répondre pour gagner du temps, en promettant une décision dans la matinée",10,1,"t","D-1","Ils ont compris qu'ils parlaient à quelqu'un qui décide.","T","Le prix a doublé.","I-1"],
+ ["Taire le message, le temps de vérifier avec le service informatique ce qui a été copié",3,0,"d","D-3 I-1","Le technicien l'a déjà raconté à deux collègues.","T","La presse connaît le message avant le directeur.","I-2 D-1"]],"Une violation de données qui présente un risque se notifie à la CNIL si possible dans les 72 heures (RGPD, article 33)."],
+["s_avocat","psy",2,60,"infirmière de psychiatrie","Un avocat au téléphone","Le fils admis tout à l'heure a appelé un avocat. Il a remarqué que la lettre de sa mère n'est pas signée.","L'avocat a envoyé un courriel au directeur.",[
+ ["Reprendre le dossier avec le médecin et informer l'avocat des voies de recours",15,3,"a","D2 P1","La lettre est refaite dans les règles, à sa vraie date.","M","Le juge retient que l'hôpital a corrigé sans rien cacher.","D2"],
+ ["Répondre que le dossier est complet et que l'avocat pourra le consulter lundi au bureau des admissions",3,1,"t","D-2","Il ne l'est pas. L'avocat prend note.","","Votre phrase est citée à l'audience.","D-1 I-1"],
+ ["Faire signer la lettre à la mère avec la date de cet après-midi",10,0,"t","D-3","La mère signe. Elle se demande pourquoi vous insistez sur la date.","","L'avocat a la copie d'origine. Le parquet est saisi.","D-3 I-2"]],"Bon réflexe : une irrégularité se signale et se corrige à sa vraie date. On ne modifie jamais un document après coup."],
+["s_dose","srv",3,15,"infirmier de médecine","Dix fois la dose","L'infirmier resté après son service vient de se tromper de dose d'insuline. Il pleure dans la salle de soins.","La patiente ne répond plus.",[
+ ["Faire venir le médecin, relever l'infirmier et prévenir la patiente ou sa famille",10,3,"a","P3 E2 D1","Le sucre remonte. L'infirmier est remplacé et accompagné.","MC","L'analyse conclut à la fatigue. Elle nomme aussi votre décision.","D-1"],
+ ["Faire venir le médecin et laisser l'infirmier finir la nuit avec un collègue à ses côtés, faute de remplaçant",5,1,"t","P1 E-2","La patiente va mieux. Lui, beaucoup moins.","M","Il démissionne.","E-2"],
+ ["Demander à l'infirmier de surveiller la patiente de près et de tout écrire",3,0,"d","P-3 E-2 D-1","Il écrit. La patiente perd connaissance.","","La patiente est en réanimation.","P-1 D-2"]],"Bon réflexe : le patient d'abord, le soignant ensuite, l'écrit enfin. Celui qui a fait l'erreur a besoin d'aide."],
+["s_fille","dir",2,45,"agent du standard","La fille du patient égaré","Elle a fait deux heures de route. Elle veut savoir pourquoi on l'a prévenue en dernier.","Elle est montée dans le service, sans personne pour l'accueillir.",[
+ ["La recevoir avec le médecin, donner les heures exactes et reconnaître le retard",20,3,"v","I2 D1 E1","Elle pleure, puis elle pose des questions. Vous répondez à toutes.","M","Elle accepte de participer à l'analyse de l'incident.","I1"],
+ ["Lui présenter vos excuses au téléphone et lui proposer un rendez-vous dans la semaine",5,1,"d","I-1","Elle est dans le hall. Elle vous entend depuis l'escalier.","","Elle vient au rendez-vous avec un avocat.","D-1"],
+ ["Lui expliquer que son père a déjà fugué et que le service ne peut pas tout surveiller",5,0,"t","I-3 D-1","Elle enregistre la conversation.","","L'enregistrement est joint à la plainte.","D-2 I-1"]],"Bon réflexe : après un incident, on reçoit la famille vite, avec un médecin, et on dit ce qu'on sait."],
+["s_photo","dir",2,40,"agent du standard","La photo circule","Une photo de la chanteuse dans un couloir est en ligne. On distingue le badge d'un agent.","Deux chaînes en direct parlent depuis le trottoir.",[
+ ["Prévenir la patiente et la communication, protéger sa chambre, conserver les traces d'accès au dossier",15,3,"a","P2 D2 I1","La photo est retirée en une heure. L'enquête peut commencer.","S","L'auteur est identifié. La patiente ne vous met pas en cause.","I1"],
+ ["Convoquer tout de suite l'agent dont on voit le badge, avec le cadre, et lui demander de remettre son téléphone",15,1,"t","E-2","Il était sur la photo. Il ne tenait pas le téléphone.","C","Son syndicat demande des excuses.","E-1"],
+ ["Publier un démenti sur les réseaux de l'hôpital",10,0,"t","I-3 D-1","Le démenti est partagé dix fois plus que la photo.","","Le démenti est démenti par la chanteuse.","I-2"]],"Bon réflexe : protéger la patiente, garder les preuves, laisser la communication parler. L'enquête interne vient ensuite."],
+["s_agent","urg",2,30,"cadre des urgences","L'aide-soignant veut rentrer","Il tremble encore. L'équipe refuse de rouvrir l'accueil tant qu'il n'y a pas d'agent de sécurité.","L'accueil est fermé. La file atteint le trottoir.",[
+ ["Descendre, placer un agent de sécurité à l'accueil et organiser l'examen et la plainte de l'aide-soignant",20,3,"v","E3 D1","L'accueil rouvre. Il part avec un certificat et un numéro à appeler.","S","L'hôpital lui accorde sa protection et se joint à la plainte.","E1 D1"],
+ ["Le laisser rentrer se reposer, demander à l'équipe de rouvrir et promettre un point avec la direction demain",5,1,"d","E-1 P1","L'accueil rouvre, à moitié.","","Personne ne l'a rappelé. Il l'a remarqué.","E-2"],
+ ["Rappeler à l'équipe qu'un accueil d'urgences ne se ferme pas",3,0,"t","E-3 P-1","C'est exact. Ils le savaient avant vous.","","Le service dépose un droit d'alerte.","E-1 D-1"]],"L'hôpital doit protéger un agent victime de violences dans ses fonctions (code général de la fonction publique, article L. 134-5)."],
+["s_avc","urg",3,12,"médecin des urgences","Un AVC et pas de scanner","Le SAMU arrive avec un patient paralysé d'un côté. Votre scanner est à l'arrêt.","Le camion est dans la cour, moteur allumé.",[
+ ["Dérouter le camion vers l'hôpital voisin et prévenir enfin le SAMU de la panne",5,3,"a","P2","Il est au scanner voisin dix-huit minutes plus tard.","M","Il récupère. Le SAMU demande à être averti plus tôt.","I-1"],
+ ["L'accueillir, le faire examiner par le médecin, puis organiser son transfert vers l'hôpital voisin",25,1,"d","P-2","Il a fait deux fois la route.","M","Il garde une main faible.","P-1 D-1"],
+ ["Demander au technicien de relancer le scanner pour un seul examen",15,0,"t","P-3 B-2","Une étincelle, puis plus rien.","T","La machine est hors d'usage.","B-2 D-1"]],"Bon réflexe : pour un AVC, chaque minute compte. On oriente vers un plateau qui fonctionne."],
+["s_cesar","mat",3,12,"sage-femme","Une césarienne, maintenant","Le cœur du bébé ralentit. L'équipe n'est pas au complet.","Le rythme du bébé chute.",[
+ ["Faire venir l'astreinte et préparer en même temps un départ avec le SAMU",8,3,"a","P3 E1","L'astreinte arrive la première. Une fille, trois kilos deux.","MC","La mère et l'enfant vont bien.","P1"],
+ ["Transférer la patiente sans attendre vers la maternité voisine, où l'équipe est au complet",15,1,"d","P-1","L'enfant naît dans l'ambulance. Le SAMU connaît son métier.","M","L'enfant est surveillé trois jours.","P-1 I-1"],
+ ["Chercher un médecin dans les services pour aider la sage-femme",20,0,"v","P-3 E-2","Vous trouvez un dermatologue. Il est désolé.","","L'enfant est en réanimation néonatale.","P-2 D-2"]],"Bon réflexe : quand la vie est en jeu, on lance deux solutions à la fois et on garde la plus rapide."],
+["s_plomb","srv",3,20,"aide-soignante de l'EHPAD","L'EHPAD est dans le noir","Les radiateurs ont fait sauter le tableau. Une résidente a un concentrateur d'oxygène.","Sa bouteille de secours est presque vide.",[
+ ["Lui apporter des bouteilles, débrancher les radiateurs, puis remettre le courant",12,3,"a","P2 E1","Elle respire. La lumière revient, sans les radiateurs.","T","La résidente vous a fait une écharpe.","I1"],
+ ["Attendre l'électricien en distribuant des lampes et des couvertures",10,1,"d","P-2","On y voit. Elle respire mal.","T","Elle est hospitalisée.","P-1"],
+ ["Réenclencher le disjoncteur général pour rendre tout de suite la lumière et l'oxygène",5,0,"t","P-1 B-2","Il saute une seconde fois, avec de la fumée.","","Le tableau est à changer.","B-2 D-1"]],"Bon réflexe : d'abord les personnes qui dépendent d'un appareil, ensuite la cause, et le courant en dernier."],
+["s_bout","tec",3,10,"médecin de réanimation","Deux bouteilles, cinq patients","La réanimation tient encore dix minutes. Il faut trouver de l'oxygène.","Une alarme de respirateur sonne sans s'arrêter.",[
+ ["Rassembler les bouteilles de tous les services et basculer sur la réserve de secours",8,3,"a","P2 E1","Dix-sept bouteilles en six minutes. La réserve prend le relais.","TC","Personne n'est mort. Tout le monde sait que c'était juste.","E1"],
+ ["Demander au SAMU de transférer les deux patients les plus stables pour soulager le réseau",12,1,"d","P-1","Le premier part. Le second a eu froid dans le dos.","M","L'hôpital voisin demande une réunion.","I-1"],
+ ["Attendre le camion du fournisseur, il est annoncé dans le quart d'heure",2,0,"d","P-3 E-2","Le quart d'heure a duré quarante minutes.","","L'agence régionale ouvre une inspection.","D-2 I-1"]],"Bon réflexe : une rupture d'oxygène se traite avec tout l'hôpital, tout de suite."],
+["s_file","urg",2,45,"infirmière d'accueil","La salle d'attente a tout vu","Le beau-frère de l'élu est passé devant trente personnes. Une vidéo circule et le ton monte.","Une mère, avec son enfant fiévreux, veut passer elle aussi.",[
+ ["Venir reconnaître l'erreur devant la salle et remettre l'ordre au médecin d'accueil",10,3,"v","E2 I1","Silence, puis quelques hochements de tête. On reprend dans l'ordre.","","La vidéo suivante montre vos excuses.","I1"],
+ ["Envoyer la sécurité calmer la salle et rappeler qu'il est interdit de filmer les patients",5,1,"d","I-1 E-1","La salle se tait. Elle filme.","S","Deux vidéos au lieu d'une.","I-1"],
+ ["Dire que ce patient était une urgence",3,0,"t","I-3 D-1","Il traverse la salle en marchant.","","L'infirmière a refusé de confirmer votre version.","E-1 I-1"]],"Bon réflexe : l'ordre de passage appartient au médecin et à l'infirmière d'accueil, selon la gravité."],
+["s_enferme","srv",2,20,"agent du standard","La police est à l'accueil","Le patient de cardiologie a dit au téléphone qu'il était retenu de force. Il n'a pas tort.","Les policiers montent dans le service.",[
+ ["Faire rouvrir la porte, lui présenter des excuses et reprendre avec le médecin",10,3,"t","D2 P1","Il écoute le médecin, signe et s'en va. Les policiers aussi.","M","Il ne maintient pas sa plainte.","D1"],
+ ["Expliquer aux policiers que son état justifiait de le garder jusqu'au passage du chirurgien",10,1,"a","D-1","Ils demandent le certificat. Il n'y en a pas.","M","Le parquet demande des explications écrites.","D-1"],
+ ["Faire venir le psychiatre de garde pour qu'il l'hospitalise sans son accord",15,0,"t","D-3 E-2","Le psychiatre refuse. Il vous le dit poliment.","M","Le psychiatre l'a écrit dans le dossier.","D-2 I-1"]],"Bon réflexe : personne ne reste enfermé à l'hôpital hors d'un cadre légal. Dès qu'on s'en aperçoit, on ouvre."],
+["s_hall","srv",2,30,"représentante du personnel","Le service s'est arrêté","L'équipe est dans le hall. Deux infirmières sont restées pour vingt-six patients.","Une sonnette n'a pas eu de réponse pendant vingt minutes.",[
+ ["Aller dans le hall avec le technicien, faire débloquer la porte devant eux et organiser la reprise",25,3,"v","E2 P1 D1","La porte s'ouvre. Ils remontent.","TC","La réunion prévue dure dix minutes.","E1"],
+ ["Demander aux autres services de prêter du monde jusqu'au matin",10,1,"d","P1 E-2","Le service est tenu. La colère s'est étendue.","C","Quatre services signent le même courrier.","E-1"],
+ ["Noter les noms des absents pour une retenue sur salaire",10,0,"t","E-3 D-2","Ils donnent leur nom volontiers. Ils ont aussi noté le vôtre.","","Le préavis de grève est déposé.","E-2 I-1"]],"Bon réflexe : on supprime la cause, on assure les soins, on discute ensuite."],
+["c_E","srv",3,40,"cadre de nuit","Trois arrêts d'un coup","Trois soignants de la relève de demain se déclarent malades. Le cadre vous dit que ce n'est pas un virus.","Un quatrième vient d'appeler.",[
+ ["Réunir ceux qui restent, écouter, et construire la relève avec eux",25,3,"v","E3","On vous parle franchement. Deux agents acceptent de venir.","C","La relève est complète, d'une personne.","E1"],
+ ["Appeler l'intérim pour couvrir la matinée et laisser les équipes finir leur nuit",10,2,"d","P1 B-2","Trois inconnus très compétents arrivent à sept heures.","","La facture arrive à neuf heures.","B-1"],
+ ["Fermer six lits demain matin et laisser la direction des soins l'annoncer",5,0,"t","P-2 E-2","Les équipes l'ont lu avant la direction des soins.","","Deux opérations sont reportées.","P-1 I-1"]],"Bon réflexe : quand les équipes lâchent, l'écoute coûte moins cher que l'intérim."],
+["c_D","dir",3,40,"agent du standard","Le procureur de permanence","Un magistrat a reçu deux signalements sur votre hôpital cette nuit. Il veut vous parler.","Il rappelle. Il n'aime pas rappeler.",[
+ ["Le rappeler, exposer les faits et lui proposer les pièces",15,3,"t","D3","Il pose cinq questions et prend congé.","","Il classe le premier signalement.","D1"],
+ ["Demander au standard de dire que vous êtes en intervention",2,1,"d","D-2","C'est vrai la première fois.","","Une convocation arrive par courrier.","D-1"],
+ ["Lui assurer que tout est en ordre et qu'il aura un rapport complet dans la matinée",3,0,"t","D-3 I-1","Il cite une heure. Vous ne l'aviez pas.","","Le rapport complet est attendu à midi.","D-2"]],"Bon réflexe : les faits, les heures, les pièces. On dit aussi ce qu'on ne sait pas."],
+["c_I","dir",2,40,"agent du standard","Vous êtes en première page","Le site du journal local titre : « Nuit noire à l'hôpital. » Le journaliste propose un droit de réponse avant l'impression.","L'agence de presse reprend l'article.",[
+ ["Joindre la communication, donner trois faits vérifiés et une heure de rendez-vous",12,3,"a","I3","Le titre devient : « L'hôpital s'explique. »","","Un article mesuré, page quatre.","I1"],
+ ["Ne pas répondre au journal avant d'avoir l'avis du directeur, qui dort",3,1,"d","I-1","« La direction n'a pas souhaité répondre. »","","Le directeur l'apprend à la radio.","I-1"],
+ ["Appeler le rédacteur en chef pour faire retirer l'article",10,0,"t","I-3","Il ajoute un paragraphe sur votre appel.","","Votre appel devient l'article.","I-2"]],"Bon réflexe : la communication répond, avec des faits courts et vérifiés."],
+["c_P","urg",3,20,"médecin de garde","Le médecin de garde vous arrête","Il compte trois incidents graves depuis vingt heures. Il demande des renforts, maintenant.","Il a appelé le directeur lui-même.",[
+ ["Rappeler deux médecins et un cadre, et refaire avec lui le tour des patients fragiles",20,3,"a","P3 E1 B-1","Le tour prend une heure. Il évite un quatrième incident.","","Le tour de sécurité devient une habitude.","P1"],
+ ["Lui demander un écrit avec les trois incidents, pour appuyer sa demande auprès du directeur",5,1,"t","P-1 E-2","Il l'écrit. Pendant ce temps, personne n'est à son poste.","","Son écrit commence par votre réponse.","E-1 D-1"],
+ ["Lui rappeler que la nuit est dure pour tout le monde",2,0,"t","P-2 E-3","Il vous tourne le dos.","","Il quitte le tableau de garde.","E-2"]],"Bon réflexe : une alerte médicale appelle une réponse dans l'heure, avec des moyens."]
+];
+// Une décision passée change la suite : [fait, appels ou lieux concernés, phrase, minutes en plus ou en moins sur chaque choix, effet sur la patience]
+const LIENS=[
+["plan",["ide","naissances","anesth","lits","s_cesar","s_familles"],"Le plan blanc a déjà rappelé du monde.",-5,10,"CM"],
+["papier",["urg","srv","mat"],"Tout se fait sur papier depuis l'attaque.",4,-3],
+["couloir",["cris","car","elu"],"Le couloir des urgences est resté plein.",0,-5],
+["lits",["car","s_avc","s_chute"],"Les lits libérés en début de nuit vous sauvent.",-3,5],
+["scan",["car","poitrine"],"Le scanner est à l'arrêt.",5,-3],
+["police",["cris","disparu","partir"],"Le policier de tout à l'heure répond tout de suite.",-6,5]
+];
+
+/* La garde : une nuit où chaque décision a une suite, dans la nuit puis le lendemain */
 const LIEU={urg:["Urgences","#d1342b","#fff"],mat:["Maternité","#f2a7c0","#262624"],psy:["Psychiatrie","#7fb2d9","#262624"],srv:["Services","#4fae88","#1b2a22"],tec:["Technique","#f0b91e","#262624"],dir:["Standard","#e9e8e4","#262624"]},LK=Object.keys(LIEU);
-const AP=Object.fromEntries(APPELS.map(a=>[a[0],{id:a[0],l:a[1],g:a[2],d:a[3],r:a[4],t:a[5],x:a[6],w:a[7],o:a[8],rep:a[9]}]));
+const ASP={P:"Patients",E:"Équipes",D:"Droit",I:"Image",B:"Budget"},ACOUL={P:"#1d8460",E:"#4f7fc4",D:"#7a5bb0",I:"#a8527c",B:"#8a6d10"},EQ={T:["Technique","Le technicien",80],S:["Sécurité","La sécurité",60],C:["Cadre","Le cadre",70],M:["Médecin","Le médecin",60]};
+const lettres=a=>a.map((n,i)=>n?"PEX"[i]+n:"").filter(Boolean).join(" ");
+const AP={};
+for(const a of APPELS){const s=SUITES[a[0]];AP[a[0]]={id:a[0],l:a[1],g:a[2],d:a[3],r:a[4],t:a[5],x:a[6],w:a[7],rep:a[9],base:true,o:a[8].map((o,i)=>{const z=s[i+1];return{t:o[0],m:o[1],v:o[2],s:o[3],e:lettres(o[4]).replace("X",s[0]),x:o[5],eq:z[0],dl:z[1],n:z[2],ne:z[3],j:z[4],je:z[5],f:z[6]?.f,q:z[6]?.q}})}}
+for(const a of NES)AP[a[0]]={id:a[0],l:a[1],g:a[2],d:a[3],r:a[4],t:a[5],x:a[6],w:a[7],rep:a[9],o:a[8].map(o=>({t:o[0],m:o[1],v:o[2],s:o[3],e:o[4],x:o[5],eq:o[6],j:o[7],je:o[8]}))};
 const jourLocal=(d=new Date())=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
 const alea=g=>{let s=g>>>0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const melange=(a,r)=>{a=[...a];for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const hh=m=>{m=(20*60+m)%1440;return`${String(m/60|0).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`},duree=m=>m<60?`${m} min`:`${m/60|0} h${m%60?" "+String(m%60).padStart(2,"0"):""}`;
-const FIN=720;let G=null;
+const hh=m=>{m=(20*60+m)%1440;return`${String(m/60|0).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`},duree=m=>m<60?`${m} min`:`${m/60|0} h${m%60?" "+String(m%60).padStart(2,"0"):""}`,mini=t=>t[0].toLowerCase()+t.slice(1);
+const FIN=720,PAS=2.6;let G=null;
+const ordreH=()=>G.L.map((q,i)=>i).sort((a,b)=>(G.L[a].tc??G.L[a].t)-(G.L[b].tc??G.L[b].t)),filH=()=>ordreH().map(i=>G.L[i]);
+const enc=()=>G.L[G.iq],opt=q=>q.c==null?null:q.a.o[q.c];
+// une partie en cours survit à la fermeture de l'appli
+const gardeG=()=>{try{G&&G.vue!="bilan"?localStorage.setItem("premier-poste-garde",JSON.stringify(G,(k,v)=>k=="a"&&v?.id?v.id:v)):localStorage.removeItem("premier-poste-garde")}catch{}};
+const reprendG=()=>{try{const g=JSON.parse(localStorage.getItem("premier-poste-garde"));if(!g||g.v!=2||g.jour&&g.jour!=jourLocal())return null;g.L.forEach(q=>q.a=AP[q.a]);return g.L.every(q=>q.a)?g:null}catch{return null}};
 function nuit(graine,jour){ // minutes depuis 20 h ; la vague de 3 h fait tomber cinq appels
   const r=alea(graine),j=jour||jourLocal(),fete=/^\d{4}12(2[0-6])$/.test(j);
-  let L=melange(Object.values(AP).filter(a=>a.id!="noel"&&!(fete&&a.id=="ascenseur")),r);
+  let L=melange(Object.values(AP).filter(a=>a.base&&a.id!="noel"&&!(fete&&a.id=="ascenseur")),r);
   const prend=f=>{const i=L.findIndex(f);return i<0?null:L.splice(i,1)[0]},vus=new Set(),neuf=f=>{const a=prend(a=>f(a)&&!vus.has(a.l))||prend(f)||prend(()=>1);vus.add(a.l);return a};
   const soir=[neuf(a=>a.g==2),neuf(a=>a.g==1),neuf(a=>a.g==3),neuf(a=>a.g==2)];vus.clear();
   if(fete)soir[0]=AP.noel;
   const vague=[neuf(a=>a.g==3),neuf(a=>a.g==3),neuf(a=>a.g==2),neuf(a=>a.g==2),neuf(a=>a.g==1)],matin=[neuf(a=>a.g==3),neuf(a=>a.g==1),neuf(a=>a.g>1)];
-  const A=[];soir.forEach((a,i)=>A.push([a,15+i*62+(r()*35|0)]));melange(vague,r).forEach((a,i)=>A.push([a,420]));matin.forEach((a,i)=>A.push([a,560+i*22+(r()*12|0)]));
+  const A=[];soir.forEach((a,i)=>A.push([a,15+i*62+(r()*35|0)]));melange(vague,r).forEach(a=>A.push([a,420]));matin.forEach((a,i)=>A.push([a,560+i*22+(r()*12|0)]));
   const amis=melange(Object.keys(E).filter(k=>k.startsWith("a_")).map(k=>String(E[k].n||"")).filter(Boolean),Math.random);
-  return A.map(([a,t],i)=>({a,t,qui:i%2==0&&amis.length?amis[(i/2)%amis.length]:"",ord:melange([0,1,2],r),etat:"futur",pire:false}));
+  return A.map(([a,t],i)=>({a,t,qui:i%2==0&&amis.length?amis[(i/2)%amis.length]:"",ord:melange([0,1,2],r),etat:"futur",pire:false,tot:{}}));
 }
 function commence(jour){
-  const j=jourLocal();G={jour:jour?j:"",m:0,j:[6,6,6],L:nuit(jour?+j:Math.random()*4e9|0,j),dodo:0,st:{v:0,a:0,d:0,t:0},grave:[],vue:"tableau",rel:[]};
+  const j=jourLocal(),gr=jour?+j:Math.random()*4e9|0;
+  G={v:2,gr,jour:jour?j:"",date:j,m:0,x:{P:48,E:48,D:48,I:48,B:52},av:null,libre:{T:0,S:0,C:0,M:0},renf:2,faits:[],conf:50,nd:0,L:nuit(gr,j),prevu:[],nouv:[],cr:[],dodo:0,st:{v:0,a:0,d:0,t:0},vue:"tableau",iq:-1,rel:[]};
   avance();dessine(true);
 }
-function avance(){for(const q of G.L){if(q.etat=="futur"&&q.t<=G.m)q.etat="la";
-  if(q.etat=="la"&&!q.pire&&G.m>q.t+q.a.d){q.pire=true;q.neuf=true;G.j=G.j.map((x,i)=>borneJ(x-(q.a.g>1&&i==0?q.a.g-1:i==2?1:0)))}}}
-const borneJ=x=>Math.max(0,Math.min(10,x)),att=()=>G.L.filter(q=>q.etat=="la").sort((x,y)=>y.pire-x.pire||x.t-y.t);
+const lis=(e,m=1)=>(e||"").split(" ").filter(Boolean).map(x=>{const n=+x.slice(1);return[x[0],n>0?Math.floor(n*m):n]}).filter(x=>x[1]);
+function touche(L,q){for(const[k,n]of L){G.x[k]=Math.max(0,Math.min(100,G.x[k]+n*PAS));if(q)q.tot[k]=(q.tot[k]||0)+n}return L}
+const patience=q=>q.a.d+(q.sup||0)+LIENS.filter(l=>G.faits.includes(l[0])&&(l[1].includes(q.a.id)||l[1].includes(q.a.l))).reduce((s,l)=>s+l[4],0);
+function nouveau(id,t,parent){const q={a:AP[id],t,qui:parent>=0?G.L[parent].qui:"",ord:melange([0,1,2],alea(G.gr+G.L.length*7919)),etat:"futur",pire:false,tot:{},parent,neuf:true};G.L.push(q)}
+function avance(){
+  for(const p of G.prevu.filter(p=>!p.ok&&p.t<=Math.min(G.m,FIN))){
+    p.ok=true;const q=G.L[p.i];
+    if(p.q&&G.L.filter(x=>x.parent!=null).length<6&&!G.L.some(x=>x.a.id==p.q)){nouveau(p.q,p.t,p.i);q.nt=p.t;q.nx=`Un nouvel appel : « ${AP[p.q].t} ».`;continue}
+    q.nt=p.t;q.nx=p.n;q.ne=touche(lis(p.e,rate(q)),q);if(p.n)G.nouv.push(p.i);
+  }
+  for(const k of"PEDI")if(G.x[k]<32&&G.cr.length<2&&!G.cr.includes(k)&&G.m<650&&G.m>60){G.cr.push(k);nouveau("c_"+k,G.m+15,-1)}
+  for(const q of G.L){if(q.etat=="futur"&&q.t<=G.m)q.etat="la";
+    if(q.etat=="la"&&!q.pire&&G.m>q.t+patience(q)){q.pire=true;q.neuf=true;touche(lis(q.a.g>2?"P-3 E-1":q.a.g>1?"P-2 E-1":"I-1"),q)}}
+  if(G.m>=FIN)for(const q of G.L)if(q.etat!="fait"&&q.etat!="rate"){q.etat="rate";touche(lis(q.a.g>2?"P-3 E-2":"P-1 E-1"),q)}
+}
+const att=()=>G.L.filter(q=>q.etat=="la").sort((x,y)=>y.pire-x.pire||x.t-y.t),reste=()=>[...G.L.filter(q=>q.etat=="futur").map(q=>q.t),...G.prevu.filter(p=>!p.ok&&p.q&&p.t<FIN).map(p=>p.t)];
+const lien=q=>LIENS.filter(l=>G.faits.includes(l[0])&&(l[1].includes(q.a.id)||l[1].includes(q.a.l)));
+const temps=(q,o)=>Math.max(1,o.m+lien(q).reduce((s,l)=>s+l[3],0)+(G.x.E<35?5:0));
+const pris=(q,o)=>{const aide=lien(q).map(l=>l[5]||"").join("");return[...o.eq].filter(k=>G.libre[k]>G.m&&!aide.includes(k))};
+const rate=q=>q.pire0||q.demi?.5:1;
+function decide(i){
+  const q=enc(),o=q.a.o[i],m=temps(q,o),P=pris(q,o),aide=P.length&&q.renf&&G.renf>0;
+  G.av={...G.x};q.c=i;q.tc=G.m;q.etat="fait";q.demi=P.length>0&&!aide;q.pire0=q.pire;G.st[o.s]++;
+  if(aide){G.renf--;touche([["B",-1]],q)}
+  G.m+=m;for(const k of o.eq)if(!P.includes(k))G.libre[k]=G.m+EQ[k][2];
+  q.im=touche(lis(o.e,rate(q)),q);if(q.demi)q.im=[...q.im,...touche(lis(q.a.g>2?"P-2 E-1":"P-1 E-1"),q)];
+  if(o.f)G.faits.push(o.f);
+  if(o.dl)G.prevu.push({t:G.m+o.dl,i:G.iq,n:o.n,e:o.ne,q:o.q});
+  G.nouv=[];avance();G.vue="suite";dessine(true);
+}
 
 /* Plan : un faisceau de lignes part du bureau de garde, comme au sol d'un couloir */
 const YL=i=>18+i*36,chemin=i=>{const y0=108+(i-2.5)*10,y1=YL(i),x=150-Math.abs(i-2.5)*16;return`M34 ${y0}H${x}V${y1}H232`};
-function planG(actif){
+function planG(actif,petit){
   const n={};att().forEach(q=>n[q.a.l]=(n[q.a.l]||0)+1);
-  return`<svg id="gplan" viewBox="0 0 360 216" role="img" aria-label="Plan de l'hôpital"><rect x="0" y="74" width="34" height="68" fill="#fff"/><text x="17" y="108" fill="#152a63" style="fill:#152a63;text-anchor:middle;font-weight:800">ADG</text>
+  return`<svg id="gplan"${petit?' class="petit"':""} viewBox="0 0 360 216" role="img" aria-label="Plan de l'hôpital"><rect x="0" y="74" width="34" height="68" fill="#fff"/><text x="17" y="108" fill="#152a63" style="fill:#152a63;text-anchor:middle;font-weight:800">ADG</text>
   ${LK.map((k,i)=>`<path class="ligne${n[k]||actif==k?" la":""}" d="${chemin(i)}" stroke="${LIEU[k][1]}"/>`).join("")}${actif?`<path class="fil" id="gfil" d="${chemin(LK.indexOf(actif))}" stroke="${LIEU[actif][1]}"/>`:""}
   ${LK.map((k,i)=>`<circle cx="244" cy="${YL(i)}" r="13" fill="${n[k]||actif==k?LIEU[k][1]:"#24408a"}"/>${n[k]?`<text class="n" x="244" y="${YL(i)+.5}" style="fill:${LIEU[k][2]}">${n[k]}</text>`:""}<text x="265" y="${YL(i)}" opacity="${n[k]||actif==k?1:.55}">${LIEU[k][0]}</text>`).join("")}${actif?'<circle id="gpt" r="8" fill="#fff"/>':""}</svg>`;
 }
@@ -1304,65 +1570,100 @@ function deroule(){ // le fil se déroule du bureau jusqu'au service
   if(matchMedia("(prefers-reduced-motion:reduce)").matches){pose(1);return}
   const t0=performance.now(),pas=t=>{if(!f.isConnected)return;const e=Math.min(1,Math.max(0,(t-t0)/750));pose(e<.5?2*e*e:1-(2-2*e)**2/2);if(e<1)requestAnimationFrame(pas)};pose(0);requestAnimationFrame(pas);
 }
-const jauges=()=>`<div class="jauges">${["Patients","Équipes","Hôpital"].map((n,i)=>`<div role="img" aria-label="${n} : ${G.j[i]} sur 10"><i style="--c:${G.j[i]<4?"#d1342b":["#1d8460","#4f7fc4","#8a6d10"][i]};width:${G.j[i]*10}%"></i><span>${n}</span></div>`).join("")}</div>`;
-const tete=()=>`<div class="gtete"><output aria-label="Heure">${hh(G.m)}</output>${jauges()}</div>`;
+const jauges=()=>{const o=G.av||G.x;G.av=null;return`<div class="jauges">${Object.keys(ASP).map(k=>{const v=Math.round(G.x[k]);return`<div role="img" aria-label="${ASP[k]} : ${v} sur 100"><i style="--c:${v<35?"#d1342b":ACOUL[k]};--o:${Math.round(o[k])}%;width:${v}%"></i><span>${ASP[k]}</span></div>`}).join("")}</div>`};
+const moyens=()=>`<div class="moyens">${Object.keys(EQ).map(k=>{const p=G.libre[k]>G.m;return`<div${p?' class="pris"':""}><b>${EQ[k][0]}</b>${p?hh(G.libre[k]):"libre"}</div>`}).join("")}<div${G.renf?"":' class="pris"'}><b>Renforts</b>${G.renf}</div></div>`;
+const tete=()=>`<div class="gtete"><output aria-label="Heure">${hh(Math.min(G.m,FIN))}</output>${jauges()}</div>${moyens()}`;
 const peint=l=>`--c:${LIEU[l][1]};--t:${LIEU[l][2]}`,qui=q=>q.qui?`${esc(q.qui)}, ${q.a.r}`:q.a.r[0].toUpperCase()+q.a.r.slice(1);
+const effets=M=>{const o={};for(const[k,n]of M)o[k]=(o[k]||0)+n;const L=Object.entries(o).filter(x=>x[1]);return L.length?`<div class="effets">${L.map(([k,n])=>`<span class="${n>0?"plus":"moins"}">${ASP[k]} ${n>0?"+":"−"}${Math.abs(n)}</span>`).join("")}</div>`:""};
+const duo=(a,b)=>`<div class="duo"><div>${a}</div><div>${b}</div></div>`;
 
-function vGarde(){if(G)return dessine();
-  const j=jourLocal(),d=E["g_"+j],H=Object.keys(E).filter(k=>/^g_\d{8}$/.test(k)).sort(),mx=H.length?Math.max(...H.map(k=>E[k].s)):0;
-  $("gp").innerHTML=`<h1>La garde</h1>${PLANVIDE()}<p style="font-size:18px">Il est 20 h, l'hôpital est à vous jusqu'à 8 h. Chaque décision prend du temps, et certains appels s'aggravent plus vite que d'autres. À vous de deviner lesquels.</p>
-  ${d?`<div class="repere"><strong>Garde du jour : ${d.s} sur 100</strong></div><button class="bt fort" data-g="libre">Refaire une garde au hasard</button><button class="bt" style="width:100%;margin-top:6px" data-g="part">Partager ma garde du jour</button>`:`<button class="bt fort" data-g="jour">Prendre la garde du jour</button><p style="margin-top:12px">Tout le monde reçoit les mêmes appels aujourd'hui. Seule votre première partie compte.</p><button class="bt" style="width:100%" data-g="libre">S'entraîner au hasard</button>`}
-  ${H.length>1?`<h2>${H.length} gardes du jour, record ${mx}</h2>`:""}<p style="margin-top:26px">C'est un jeu : à l'hôpital, suivez la procédure de votre établissement. Les articles cités ont été vérifiés en décembre 2026.</p><p id="gmsg" role="status"></p>`;
+function vGarde(){if(!G)G=reprendG();if(G)return dessine();
+  const j=jourLocal(),d=E["g_"+j]?.n==2?E["g_"+j]:null,H=Object.keys(E).filter(k=>/^g_\d{8}$/.test(k)&&E[k].n==2).sort(),mx=H.length?Math.max(...H.map(k=>E[k].s)):0;
+  $("gp").innerHTML=`<h1>La garde</h1>${PLANVIDE()}<p style="font-size:18px">Il est 20 h, l'hôpital est à vous jusqu'à 8 h. Ce que vous décidez revient plus tard dans la nuit, puis sur le bureau du directeur.</p>
+  <ul class="regles"><li><b>Équipes</b>Un technicien envoyé quelque part manque ailleurs. Sans lui, votre décision perd la moitié de son effet et les patients attendent.</li><li><b>Renforts</b>Vous pouvez en rappeler deux dans la nuit. Ils coûtent cher.</li><li><b>Directeur</b>Réveillez-le pour ce qui le mérite.</li></ul>
+  ${d?`<div class="repere"><strong>Garde du jour : ${d.s} sur 100</strong></div><button class="bt fort" data-g="libre">Refaire une garde au hasard</button><button class="bt" style="width:100%;margin-top:6px" data-g="part">Partager ma garde du jour</button>`:`<button class="bt fort" data-g="jour">Prendre la garde du jour</button><p style="margin-top:12px">Tout le monde commence avec les mêmes appels. La suite dépend de vous. Seule votre première partie compte.</p><button class="bt" style="width:100%" data-g="libre">S'entraîner au hasard</button>`}
+  ${H.length>1?`<h2>${H.length} gardes du jour, record ${mx}</h2>`:""}<p style="margin-top:26px">C'est un jeu : à l'hôpital, suivez la procédure de votre établissement. Les suites sont inventées. Les articles cités ont été vérifiés en décembre 2026.</p><p id="gmsg" role="status"></p>`;
 }
 const PLANVIDE=()=>{const g=G;G={L:[]};const s=planG();G=g;return s};
 function dessine(haut){
   const p=$("gp"),A=att();
   if(G.vue=="tableau"){
-    if(!A.length){const s=G.L.filter(q=>q.etat=="futur").sort((a,b)=>a.t-b.t)[0];
-      if(!s){G.vue="releve";return dessine(true)}
-      p.innerHTML=`<div class="duo"><div>${tete()}${planG()}</div><div><h2>Tout est calme</h2><button class="bt fort" data-g="dormir">Dormir un peu</button></div></div>`;
-    }else p.innerHTML=`<div class="duo"><div>${tete()}${planG()}</div><div><h2>${A.length>1?`${A.length} appels. Lequel d'abord ?`:"Un appel"}</h2>${A.map(q=>{const r=G.m-q.t,n=q.neuf;q.neuf=false;return`<button class="appel${n?" pire":""}" style="${peint(q.a.l)}" data-q="${q.a.id}"><span><strong>${q.a.t}</strong>${q.pire?q.a.w:LIEU[q.a.l][0]+", "+(q.qui?esc(q.qui):q.a.r)}</span><b>${q.pire?"!":r||""}<small>${q.pire?"aggravé":r?"min d'attente":"à l'instant"}</small></b></button>`}).join("")}</div></div>`;
-  }else if(G.vue=="appel"){const q=G.q;
-    p.innerHTML=`<div class="duo"><div>${tete()}${planG(q.a.l)}</div><div><div class="scene" style="${peint(q.a.l)}"><p>${qui(q)}</p><h2>${q.a.t}</h2><p>${q.a.x}${q.pire?" "+q.a.w:""}</p></div><div class="choixg">${q.ord.map(i=>`<button data-o2="${i}"><span>${q.a.o[i][0]}</span><b>${duree(q.a.o[i][1])}</b></button>`).join("")}</div><button class="bt" style="width:100%;background:#24408a;color:#fff" data-g="retour">Voir les autres appels</button></div></div>`;deroule();
-  }else if(G.vue=="suite"){const q=G.q,o=q.a.o[q.c],m=q.a.o[0];
-    p.innerHTML=`${tete()}<div class="scene" style="${peint(q.a.l)};margin-top:16px"><p>${q.a.t}</p><p class="suite" style="margin:8px 0 0">${o[5]}</p></div>${q.c?`<p class="repere"><strong>Mieux :</strong> ${m[0][0].toLowerCase()+m[0].slice(1)}.</p>`:""}<p class="repere">${q.a.rep}</p><button class="bt fort" data-g="suite">Reprendre la garde</button>`;
+    if(!A.length&&!reste().length||G.m>=FIN){G.m=Math.max(G.m,FIN);avance();G.vue="releve";return dessine(true)}
+    const N=G.nouv.map(i=>G.L[i]);
+    p.innerHTML=duo(tete()+planG(N[0]?.a.l),`${N.length?`<h2>Des nouvelles</h2>${N.map(q=>`<div class="nouv" style="${peint(q.a.l)}"><b>${hh(q.nt)}</b><div><strong>${q.a.t}</strong><p>${q.nx}</p>${effets(q.ne||[])}</div></div>`).join("")}`:""}
+    ${A.length?`<h2>${A.length>1?`${A.length} appels. Lequel d'abord ?`:"Un appel"}</h2>${A.map(q=>{const r=G.m-q.t,n=q.neuf;q.neuf=false;return`<button class="appel${n?" pire":""}" style="${peint(q.a.l)}" data-q="${G.L.indexOf(q)}"><span><strong>${q.a.t}</strong>${q.pire?q.a.w:LIEU[q.a.l][0]+", "+(q.qui?esc(q.qui):q.a.r)}</span><b>${q.pire?"!":r||""}<small>${q.pire?"aggravé":r?"min d'attente":"à l'instant"}</small></b></button>`}).join("")}`:`<h2>Tout est calme</h2><button class="bt fort" data-g="dormir">Dormir un peu</button>`}`);
+    if(N.length)deroule();
+  }else if(G.vue=="appel"){const q=enc(),X=q.ord.map(i=>[i,q.a.o[i],pris(q,q.a.o[i])]),occ=X.some(x=>x[2].length),par=q.parent>=0?G.L[q.parent]:null;
+    p.innerHTML=duo(tete()+planG(q.a.l,1),`<div class="scene" style="${peint(q.a.l)}"><p>${qui(q)}</p><h2>${q.a.t}</h2><p>${q.a.x}${q.pire?" "+q.a.w:""}</p></div>
+    ${par?`<p class="repere">Suite de votre décision de ${hh(par.tc)} : ${mini(opt(par).t)}.</p>`:q.a.id[1]=="_"?`<p class="repere">Cet appel vient de l'ensemble de vos décisions de la nuit.</p>`:""}${lien(q).map(l=>`<p class="repere">${l[2]}</p>`).join("")}${q.dm?`<p class="repere">${q.dm}</p>`:""}
+    <div class="choixg">${X.map(([i,o,P])=>`<button data-o2="${i}"${q.non==i?' class="non"':""}><span>${o.t}${P.length?`<small>${P.map(k=>`${EQ[k][1]} est pris${k=="S"?"e":""} jusqu'à ${hh(G.libre[k])}`).join(". ")}.${q.renf&&G.renf?" Renfort rappelé.":""}</small>`:""}</span><b>${duree(temps(q,o))}</b></button>`).join("")}</div>
+    <div class="outils">${occ&&G.renf?`<button class="bt" data-g="renfort" aria-pressed="${!!q.renf}">${q.renf?"Renfort prévu":"Rappeler un renfort"}</button>`:""}${!q.sup&&!q.pire&&G.libre.C<=G.m?`<button class="bt" data-g="cadre">Envoyer le cadre en attendant</button>`:""}${q.dm?"":`<button class="bt" data-g="directeur">Appeler le directeur</button>`}<button class="bt" data-g="retour">Voir les autres appels</button></div>`);deroule();
+  }else if(G.vue=="suite"){const q=enc(),o=opt(q),s=G.prevu.find(x=>x.i==G.iq&&!x.ok);
+    p.innerHTML=duo(tete()+planG(q.a.l,1),`<div class="scene" style="${peint(q.a.l)}"><p>${q.a.t}</p><p class="suite" style="margin:8px 0 0">${o.x}</p></div>${effets(q.im)}${q.demi?`<p class="repere">Une équipe manquait : votre décision a eu moins d'effet.</p>`:""}${q.pire0?`<p class="repere">L'appel avait déjà mal tourné : votre décision a eu moins d'effet.</p>`:""}${s?`<p class="repere">Des nouvelles sont attendues vers ${hh(Math.round(s.t/10)*10)}.</p>`:""}<button class="bt fort" data-g="suite">Reprendre la garde</button>`);deroule();
   }else if(G.vue=="releve"){
-    p.innerHTML=`<h1>8 h, la relève</h1><p style="font-size:18px;margin-top:16px">Le chef d'établissement a deux minutes. De quels appels lui parlez-vous ? Choisissez-en trois.</p><div class="choixg">${G.L.map(q=>`<button data-r="${q.a.id}" aria-pressed="${G.rel.includes(q.a.id)}"><span>${q.a.t}</span></button>`).join("")}</div><button class="bt fort" data-g="fin"${G.rel.length<3?" disabled":""}>Terminer la garde</button>`;
+    p.innerHTML=`<h1>8 h, le rapport</h1><p style="font-size:18px;margin-top:16px">Le directeur vous reçoit. Vous avez le temps de quatre sujets. Ce que vous lui transmettez, il peut encore le rattraper.</p><div class="choixg">${ordreH().map(i=>[G.L[i],i]).map(([q,i])=>`<button data-r="${i}" aria-pressed="${G.rel.includes(i)}"><span>${q.a.t}<small>${q.c==null?"Vous n'avez pas répondu.":q.nx&&!/^Un nouvel/.test(q.nx)?q.nx:opt(q).x}</small></span><b>${hh(q.tc??q.t)}</b></button>`).join("")}</div><button class="bt fort" data-g="rapport"${G.rel.length<4?" disabled":""}>Faire mon rapport (${G.rel.length} sur 4)</button>`;
+  }else if(G.vue=="question"){const q=enc();
+    p.innerHTML=`<h1>« Et ceci ? »</h1><div class="scene" style="${peint(q.a.l)};margin-top:16px"><h2>${q.a.t}</h2><p>Le directeur l'a appris avant vous. Il attend votre réponse.</p></div><div class="choixg">${melange([0,1,2],alea(G.gr+99)).map(i=>`<button data-rep="${i}"><span>${["Donner les faits, les heures et votre décision, puis dire ce qui reste à faire","Répondre que la situation est réglée et que vous l'auriez mentionnée dans le rapport écrit","Expliquer que le cadre de nuit a suivi ce dossier et qu'il pourra lui répondre"][i]}</span></button>`).join("")}</div>`;
+  }else if(G.vue=="lendemain"){
+    const F=G.L.filter(q=>q.jx).sort((a,b)=>poidsJ(b)-poidsJ(a)).slice(0,6);
+    p.innerHTML=duo(`<h1>Le lendemain</h1><div class="scene" style="--c:#f0b91e;--t:#262624;margin-top:16px"><p>Le directeur</p><p class="suite" style="margin:8px 0 0">${G.conf>=75?"« Je dors mieux quand c'est vous. »":G.conf>=55?"« Merci. Rien ne m'a surpris ce matin. »":G.conf>=35?"« J'aurais aimé en savoir plus, et plus tôt. »":"« Nous allons reparler de cette nuit. »"}</p></div>${G.rx?`<p class="repere">${G.rx}</p>`:""}${jauges()}`,`<h2>Ce que votre nuit a changé</h2>${F.map(q=>`<div class="nouv" style="${peint(q.a.l)}"><b>${hh(q.tc??q.t)}</b><div><strong>${q.a.t}</strong><p>${q.jx}</p>${effets(q.jl)}${q.sauve?"<p>Prévenu ce matin, le directeur a limité les dégâts.</p>":""}</div></div>`).join("")}<button class="bt fort" data-g="fin">Voir le bilan</button>`);
   }else bilan();
-  if(haut)scrollTo(0,0);
+  gardeG();if(haut)scrollTo(0,0);
+}
+const poids=q=>q.a.g+(q.pire?1:0)+(q.c==null||opt(q).v==0?2:opt(q).v==1?1:0)+(q.nx&&/^Un nouvel/.test(q.nx)?.5:0),poidsJ=q=>(q.jl||[]).reduce((s,x)=>s+Math.abs(x[1])*(x[1]<0?1.2:1),0)+q.a.g/10;
+function rapport(){ // le directeur juge le tri, puis le lendemain arrive
+  for(const p of G.prevu.filter(p=>!p.ok)){p.ok=true;const q=G.L[p.i];q.nt=null;q.nx=p.n;q.ne=touche(lis(p.e,rate(q)),q)}
+  const T=G.L.map(poids).sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b),R=G.rel.reduce((s,i)=>s+poids(G.L[i]),0);G.conf+=Math.round((R/T-.72)*110);
+  const O=G.L.map((q,i)=>i).filter(i=>!G.rel.includes(i)&&!G.L[i].dm&&poids(G.L[i])>=4).sort((a,b)=>poids(G.L[b])-poids(G.L[a]));
+  if(O.length){G.iq=O[0];G.vue="question"}else{demain()}
+  dessine(true);
+}
+function demain(){
+  G.av={...G.x};G.L.forEach((q,i)=>{const o=opt(q);if(!o){q.jx="L'équipe de jour a trouvé l'appel sans réponse.";q.jl=touche(lis("D-1 E-1"),q);return}
+    const L=lis(o.je,rate(q)),neg=L.some(x=>x[1]<0);q.sauve=neg&&G.rel.includes(i);q.jx=o.j;q.jl=touche(q.sauve?L.map(([k,n])=>[k,n<0?n+1:n]).filter(x=>x[1]):L,q)});
+  G.conf=Math.max(0,Math.min(100,G.conf));G.vue="lendemain";
 }
 const STY={v:["Vous allez voir","Vous quittez le bureau pour comprendre. Les équipes apprécient, l'horloge moins."],a:["Vous appelez les bonnes personnes","Médecin, cadre, technicien : vous réunissez avant de décider."],d:["Vous faites confiance","Vous confiez le problème à celui qui sait le régler, et vous passez au suivant."],t:["Vous tranchez","Vous décidez vite et vous l'assumez."]};
-function note(){
-  const Q=[0,3,6,9],n=G.L.reduce((s,q)=>s+(q.c==null?0:Q[q.a.o[q.c][2]]-(q.pire?3:0)),0)/(G.L.length*9)*85;
-  const poids=q=>q.a.g+(q.pire?1:0)+(q.c!=null&&q.a.o[q.c][2]==0?1:0),mx=[...G.L].map(poids).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b),r=G.L.filter(q=>G.rel.includes(q.a.id)).reduce((s,q)=>s+poids(q),0);
-  return Math.max(0,Math.round(n+15*r/mx));
-}
-const COUL=["#d1342b","#e8893c","#f0b91e","#4fae88"],vaut=q=>q.c==null?0:Math.max(0,q.a.o[q.c][2]-(q.pire?1:0));
+const POIDS={P:.28,E:.2,D:.17,I:.1,B:.1},note=()=>Math.round(Object.keys(POIDS).reduce((s,k)=>s+POIDS[k]*G.x[k],0)+.15*G.conf);
+const COUL=["#d1342b","#e8893c","#f0b91e","#4fae88"],vaut=q=>q.c==null?0:Math.max(0,opt(q).v-(q.pire0||q.demi?1:0)),style=()=>Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0];
 function bilan(){
-  const s=G.s,st=Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0],pire=G.L.filter(q=>q.pire).length,gr=G.L.filter(q=>q.a.g==3),ok=gr.filter(q=>!q.pire).length;
-  $("gp").innerHTML=`<h1>${s>=85?"Belle garde":s>=65?"Garde tenue":s>=45?"Nuit agitée":"Quelle nuit"}</h1><div class="note">${s}</div><div class="nuit" role="img" aria-label="Vos décisions, du rouge au vert">${G.L.map(q=>`<i style="--q:${COUL[vaut(q)]}"></i>`).join("")}</div>
-  <div class="scene" style="--c:#f0b91e;--t:#262624"><h2>${STY[st][0]}</h2><p>${STY[st][1]}</p></div>
-  <p style="font-size:18px">Appels graves traités à temps : ${ok} sur ${gr.length}. ${pire?`${pire} appel${pire>1?"s se sont aggravés":" s'est aggravé"}.`:"Rien ne s'est aggravé."} Vous avez dormi ${duree(G.dodo)}.</p>
-  <button class="bt fort" data-g="part">Partager</button><button class="bt" style="width:100%;margin-top:6px" data-g="libre">Refaire une garde au hasard</button><p id="gmsg" role="status" style="margin-top:12px"></p>
-  <h2>À retenir</h2><ul class="bilan">${G.L.filter(q=>vaut(q)<3).map(q=>`<li><strong>${q.a.t}</strong>${q.a.rep}</li>`).join("")||"<li>Vous avez pris la meilleure décision partout.</li>"}</ul><button class="bt" style="width:100%;margin-top:12px" data-g="accueil">Fermer</button>`;
+  const s=G.s,st=style(),gr=G.L.filter(q=>q.a.g==3),ok=gr.filter(q=>q.c!=null&&!q.pire0).length,nes=G.L.filter(q=>!q.a.base).length;
+  $("gp").innerHTML=`${duo(`<h1>${s>=85?"Belle garde":s>=65?"Garde tenue":s>=45?"Nuit agitée":"Quelle nuit"}</h1><div class="note">${s}</div><div class="nuit" role="img" aria-label="Vos décisions, du rouge au vert">${filH().map(q=>`<i style="--q:${COUL[vaut(q)]}"></i>`).join("")}</div>
+  <div class="total">${[...Object.keys(ASP).map(k=>[ASP[k],G.x[k],POIDS[k],ACOUL[k]]),["Directeur",G.conf,.15,"#55554f"]].map(([n,v,p,c])=>`<div><i style="--c:${v<35?"#d1342b":c};width:${Math.round(v)}%"></i><span>${n}</span><b>${Math.round(v)}<small> compte pour ${Math.round(p*100)} %</small></b></div>`).join("")}</div>`,
+  `<div class="scene" style="--c:#f0b91e;--t:#262624"><h2 style="margin-top:0!important">${STY[st][0]}</h2><p>${STY[st][1]}</p></div>
+  <p style="font-size:18px">Appels graves traités à temps : ${ok} sur ${gr.length}. ${nes?`${nes} appel${nes>1?"s sont venus":" est venu"} de vos décisions.`:"Aucune décision n'a provoqué de nouvel appel."} Vous avez dormi ${duree(G.dodo)}.</p>
+  <button class="bt fort" data-g="part">Partager ma note</button><div class="deuxb" style="margin-top:6px"><button class="bt" data-g="copie">Copier le rapport</button><button class="bt" data-g="libre">Refaire une garde</button></div><p id="gmsg" role="status" style="margin-top:12px"></p>`)}
+  <h2>Le fil de vos décisions</h2>${filH().map(q=>{const o=opt(q),T=Object.entries(q.tot).filter(x=>x[1]);return`<details class="filq" name="fil"><summary style="${peint(q.a.l)}"><b>${hh(q.tc??q.t)}</b><strong>${q.a.t}</strong><i style="background:${COUL[vaut(q)]}"></i></summary><div>${q.parent>=0?`<p>Provoqué par « ${G.L[q.parent].a.t} ».</p>`:""}
+  ${o?`<p><strong>Votre décision.</strong> ${o.t}. ${o.x}</p>${q.nx?`<p><strong>${q.nt?hh(q.nt):"Au matin"}.</strong> ${q.nx}</p>`:""}`:"<p>Vous n'avez pas répondu.</p>"}<p><strong>Le lendemain.</strong> ${q.jx}</p>${effets(T)}${vaut(q)<3?`<p><strong>Mieux.</strong> ${o&&o.v==3?q.pire0?"Répondre plus tôt.":"Attendre d'avoir l'équipe, ou rappeler un renfort.":q.a.o[0].t+"."}</p>`:""}<p>${q.a.rep}</p></div></details>`}).join("")}<button class="bt" style="width:100%;margin-top:12px" data-g="accueil">Fermer</button>`;
 }
+function texteRapport(){
+  const d=new Date(+G.date.slice(0,4),+G.date.slice(4,6)-1,+G.date.slice(6)),d2=new Date(+d+864e5),f=x=>x.toLocaleDateString("fr",{day:"numeric",month:"long",year:"numeric"}),T=ordreH();
+  return`Rapport de garde administrative (exercice)\nNuit du ${f(d)} au ${f(d2)}, de 20 h à 8 h\n\n${T.map(i=>{const q=G.L[i],o=opt(q);return`${hh(q.tc??q.t)}, ${LIEU[q.a.l][0]}. ${q.a.t}.\nFaits : ${q.a.x}\n${o?`Décision : ${mini(o.t)}.\nSuites : ${o.x}${q.nx?" "+q.nx:""}`:"Aucune réponse avant 8 h."}`}).join("\n\n")}\n\nSujets signalés au directeur : ${G.rel.map(i=>G.L[i].a.t).join(" ; ")}.`;
+}
+async function copieT(t,ok){try{await navigator.clipboard.writeText(t);$("gmsg").textContent=ok}catch{$("gmsg").textContent=t}}
 async function partageG(){
-  const o=G?.s!=null?{s:G.s,v:G.L.map(vaut).join(""),j:G.jour,st:Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0]}:{...E["g_"+jourLocal()],j:jourLocal()};
+  const o=G?.s!=null?{s:G.s,v:filH().map(vaut).join(""),j:G.jour,st:style()}:{...E["g_"+jourLocal()],j:jourLocal()};
   const t=`${o.j?"Garde du jour":"Garde d'entraînement"} : ${o.s}/100\n${String(o.v).replace(/\d/g,c=>["🟥","🟧","🟨","🟩"][c]||"")}\n${STY[o.st]?.[0]||""}${location.protocol=="https:"&&!/claude/.test(location.host)?"\n"+location.origin+location.pathname+"#garde":""}`;
   if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name=="AbortError")return}
-  try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Copié. Collez-le dans votre conversation."}catch{$("gmsg").textContent=t}
+  copieT(t,"Copié. Collez-le dans votre conversation.");
 }
 $("gp").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.q){G.q=G.L.find(q=>q.a.id==d.q);G.vue="appel";return dessine(true)}
-  if(d.o2){const q=G.q,o=q.a.o[q.c=+d.o2];q.pire0=q.pire;q.etat="fait";G.st[o[3]]++;G.m+=o[1];G.j=G.j.map((x,i)=>borneJ(x+Math.round(o[4][i]*(q.pire&&o[4][i]>0?.5:1))));avance();G.vue="suite";return dessine(true)}
-  if(d.r){G.rel=G.rel.includes(d.r)?G.rel.filter(x=>x!=d.r):[...G.rel,d.r].slice(-3);return dessine()}
+  if(d.q){G.iq=+d.q;G.vue="appel";return dessine(true)}
+  if(d.o2)return decide(+d.o2);
+  if(d.r){const i=+d.r;G.rel=G.rel.includes(i)?G.rel.filter(x=>x!=i):[...G.rel,i].slice(-4);return dessine()}
+  if(d.rep){const i=+d.rep;G.conf+=[6,-10,-6][i];if(i==2)G.x.E=Math.max(0,G.x.E-PAS);G.rx=["Il a noté vos heures et vos raisons. Il vous a remercié d'avoir été clair.","Il avait déjà eu le service au téléphone. Il a noté l'écart.","Le cadre l'a appris dans l'heure. Il a peu apprécié."][i];demain();return dessine(true)}
   switch(d.g){
-    case"jour":return commence(1);case"libre":return commence(0);case"retour":G.vue="tableau";return dessine(true);case"part":return partageG();
-    case"suite":G.vue=G.L.every(q=>q.etat=="fait")?"releve":"tableau";return dessine(true);
-    case"dormir":{const s=Math.min(...G.L.filter(q=>q.etat=="futur").map(q=>q.t));G.dodo+=Math.max(0,s-G.m);G.m=Math.max(G.m,s);avance();return dessine(true)}
-    case"fin":G.s=note();G.vue="bilan";if(G.jour&&!E["g_"+G.jour])ecrit("g_"+G.jour,{s:G.s,v:G.L.map(vaut).join(""),st:Object.entries(G.st).sort((a,b)=>b[1]-a[1])[0][0]});return dessine(true);
-    case"accueil":G=null;vGarde();scrollTo(0,0)}
+    case"jour":return commence(1);case"libre":return commence(0);case"retour":G.vue="tableau";return dessine(true);case"part":return partageG();case"copie":return copieT(texteRapport(),"Rapport copié.");
+    case"suite":G.vue="tableau";return dessine(true);
+    case"renfort":enc().renf=!enc().renf;return dessine();
+    case"cadre":{const q=enc();q.sup=20;q.dm0=1;G.libre.C=G.m+30;G.m+=1;avance();return dessine()}
+    case"directeur":{const q=enc(),g=q.a.g,V=q.a.o.map((o,i)=>[o.v,i]).sort((a,b)=>a[0]-b[0]);G.nd++;G.m+=4;G.conf+=g>2?G.nd>4?-3:6:g>1?-2:-9;q.non=V[0][1];
+      q.dm=g>2?"Le directeur : « Vous avez bien fait de m'appeler. » Il écarte une des trois options.":g>1?"Le directeur vous écoute, puis vous rappelle que vous avez une délégation. Il écarte une des trois options.":"Le directeur dormait. « Pour ça ? » Il écarte une option et raccroche.";avance();return dessine(true)}
+    case"dormir":{const s=Math.min(...reste());G.dodo+=Math.max(0,s-G.m);G.m=Math.max(G.m,s);G.nouv=[];avance();return dessine(true)}
+    case"rapport":return rapport();
+    case"fin":G.s=note();G.vue="bilan";if(G.jour&&E["g_"+G.jour]?.n!=2)ecrit("g_"+G.jour,{n:2,s:G.s,v:filH().map(vaut).join(""),st:style()});return dessine(true);
+    case"accueil":G=null;gardeG();vGarde();scrollTo(0,0)}
 };
 
 /* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
@@ -1391,7 +1692,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="80ae494e";$("version").textContent="Version "+VERSION+".";
+const VERSION="0aceeafc";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
