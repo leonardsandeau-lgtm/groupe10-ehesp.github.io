@@ -1842,7 +1842,7 @@ eau:{amb:"eau",
  e:{vue:"naissance",p:{},qui:["sagefemme"],dit:"J'ai du savon jusqu'aux coudes et plus une goutte. Le bébé, lui, n'a pas été prévenu.",q:[["De quoi avez-vous besoin tout de suite ?","« Dix litres propres et vingt minutes. J'ai cinq minutes et deux bidons. »",1]],o:[[66,56,"La mère","Elle souffle. Entre deux souffles, elle demande si c'est normal. Tout le monde dit oui."]]},
  g:{vue:"soussol",p:{eau:3,etin:1,noir:1},qui:["agent"],dit:"Marcel a touché l'armoire. Il est tombé d'un coup, comme une veste.",q:[["Est-ce qu'il respire ?","« Oui. Il dit que le carton est sauvé. »",1]],o:[[40,66,"Marcel","Il s'excuse pour le carton. Il s'est excusé quatre fois."]]}},
 
-detenu:{amb:"nuit",
+detenu:{amb:"evasion",
  a:{vue:"chambre214",p:{lit:1,flic:1},qui:["ide"],dit:"Un des deux policiers vient de partir. L'autre me demande si on a du café fort.",q:[["Comment est le détenu ?","« Poli. Il a mal et il dit merci. C'est presque plus inquiétant. »"],["Que voit-on depuis la fenêtre ?","« Un toit. Plat. À un mètre. Je n'y avais jamais pensé avant ce soir. »",1],["Et les voisins de chambre ?","« Un monsieur dort avec ses chaussures. L'autre a mis son portefeuille dans sa taie. »"]],o:[[53,28,"La fenêtre","Elle s'ouvre sans poignée, avec une pièce de monnaie. Vous venez d'essayer.",1],[15,66,"Le policier","Il est assis dos à la porte. Sur la chaise, un paquet cadeau mal emballé attend son fils."]],
   plus:["Faire changer le détenu de chambre à distance, vers une pièce sans fenêtre sur le toit",8,3,"P1 E1 D1","Le lit traverse le couloir. Le policier suit avec son café.","b",50,{tel:1,f:"detenu"}]},
  b:{vue:"chambre214",p:{lit:1,flic:1},qui:["medecin","police"],dit:"On ne passe pas un homme au scanner avec du métal aux poignets. C'est tout ce que je demande.",q:[["Que craint le policier ?","Il prend le téléphone. « Une porte de trop. Vous en avez combien, des portes ? »",1],["Que craint le médecin ?","« Que ce soit l'appendice, et que je le découvre trop tard. »",1]],o:[[44,60,"Le détenu","Il regarde le plafond. Il dit : « Je peux marcher devant, si ça vous arrange. »"]]},
@@ -1954,7 +1954,7 @@ function nuit(graine,jour){ // minutes depuis 20 h ; la vague de 3 h fait tomber
   let L=melange(Object.values(AP).filter(a=>a.base&&a.id!="noel"&&!(fete&&a.id=="ascenseur")),r);
   const prend=f=>{const i=L.findIndex(f);return i<0?null:L.splice(i,1)[0]},vus=new Set(),neuf=f=>{const a=prend(a=>f(a)&&!vus.has(a.l))||prend(f)||prend(()=>1);vus.add(a.l);return a};
   const soir=[neuf(a=>a.g==2),neuf(a=>a.g==1),neuf(a=>a.g==3),neuf(a=>a.g==2)];vus.clear();
-  if(fete)soir[0]=AP.noel;
+  if(fete&&(graine==+j||r()<.2))soir[0]=AP.noel;
   const vague=[neuf(a=>a.g==3),neuf(a=>a.g==3),neuf(a=>a.g==2),neuf(a=>a.g==2),neuf(a=>a.g==1)],matin=[neuf(a=>a.g==3),neuf(a=>a.g==1),neuf(a=>a.g>1)];
   const A=[];soir.forEach((a,i)=>A.push([a,15+i*62+(r()*35|0)]));melange(vague,r).forEach(a=>A.push([a,420]));matin.forEach((a,i)=>A.push([a,560+i*22+(r()*12|0)]));
   const amis=melange(Object.keys(E).filter(k=>k.startsWith("a_")).map(k=>String(E[k].n||"")).filter(Boolean),Math.random);
@@ -2110,17 +2110,21 @@ $("gp").onclick=e=>{
 
 
 /* Musique 8 bits originale, jouée note par note par l'appli : mélodie et arpège en onde carrée, basse en triangle, percussions en bruit */
-// thème : [tempo, accords (un par mesure de 8 croches), mélodie A, mélodie B, percussions, arpège]
 const NOTES={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11},midi=n=>NOTES[n.slice(0,-1)]+12*(+n.slice(-1)+1),ACC={Am:"A C E",F:"F A C",C:"C E G",G:"G B D",Dm:"D F A","A#":"A# D F",Em:"E G B",A7:"A C# E",Gm:"G A# D","D#":"D# G A#",D:"D F# A","F#m":"F# A C#",E:"E G# B",Cm:"C D# G","G#":"G# C D#",Fm:"F G# C",B7:"B D# F#"};
+// Chaque thème : t tempo, s swing, ac huit accords, A et B mélodies (croches), b basse, d batterie (doubles croches : x grosse caisse, s caisse claire, o charleston), a arpège, l couleur du son
 const THEMES={
-calme:[76,"Am F C G Am F G Am","A4 - - C5 E5 - D5 - C5 - - A4 F4 - - - G4 - - C5 E5 - G5 - D5 - - B4 G4 - - -","A4 - - C5 E5 - A5 - G5 - F5 - C5 - - - B4 - - D5 G4 - - - A4 - - - - - - -","........","0..1..2."],
-urgences:[138,"Dm Dm A# A7 Dm Gm A7 Dm","D5 - F5 - A5 - F5 D5 D5 E5 F5 - A5 - - - A#4 - D5 - F5 - D5 - C#5 - E5 - A4 - - -","D5 - A5 - F5 - D5 - A#4 - D5 G5 F5 - D5 - E5 - C#5 - A4 - E5 - D5 - - - D5 - - -","x.o.x.oo","01210121"],
-nuit:[68,"Em C Am B7 Em C B7 Em","E5 - - - G5 - - - E5 - - - C5 - - - A4 - - - C5 - E5 - D#5 - - - B4 - - -","E5 - - - B5 - - - G5 - E5 - C5 - - - F#5 - - - D#5 - B4 - E5 - - - - - - -","........","0...1.2."],
-pediatrie:[104,"C Am F G C Em F C","G5 - E5 - C5 - E5 - A5 - E5 - C5 - - - F5 - A5 - C6 - A5 - G5 - D5 - B4 - - -","E5 - G5 - C6 - G5 - B5 - G5 - E5 - - - F5 - A5 - F5 - C5 - C5 - - - - - - -","..o...o.","02120212"],
-moniteurs:[112,"Gm D# A# D Gm D# D Gm","G5 - - D5 A#4 - D5 - G5 - - D#5 A#4 - - - F5 - - D5 A#4 - F5 - F#5 - D5 - A4 - - -","G5 - A#5 - G5 - D5 - D#5 - G5 - A#4 - - - A5 - F#5 - D5 - A4 - G4 - - - - - - -","x...x...","01020102"],
-eau:[92,"F#m D A7 E F#m D E F#m","C#5 - - F#5 - - A5 - F#5 - - D5 - - A4 - E5 - - C#5 - - A4 - B4 - - E5 - - G#5 -","F#5 - - A5 - - C#6 - A5 - - F#5 - - D5 - G#5 - - B4 - - E5 - F#5 - - - - - - -","x..o..o.","0.1.2.1."],
-serveur:[126,"Cm G# Fm G Cm D# G Cm","C5 C5 - D#5 - C5 G4 - G#4 - C5 - D#5 - - - F5 F5 - G#5 - F5 C5 - B4 - D5 - G5 - - -","D#5 - C5 - G5 - D#5 - D#5 - G5 - A#5 - - - D5 - B4 - G4 - D5 - C5 - - - C5 - - -","x.oxx.o.","00120012"]};
-const MUS={ctx:null,nom:"",pas:0,quand:0,minut:0,stress:0,gain:null,bruit:null};
+calme:{t:128,s:.16,ac:"Am F C G Am F G Am",A:"A4 - C5 E5 - D5 C5 - A4 - F4 A4 C5 - - - G4 - C5 E5 - G5 E5 - D5 - B4 D5 G4 - - -",B:"A5 - G5 E5 - C5 D5 E5 F5 - E5 C5 - A4 - - B4 D5 G5 - F5 D5 B4 - A4 - - E4 A4 - - -",b:"funk",d:"x.o.s.o.x.x.s.oo",a:"0.2.1.2.",l:"doux"},
+urgences:{t:176,s:0,ac:"Dm Dm A# A7 Dm Gm A7 Dm",A:"D5 D5 F5 A5 - F5 D5 - D5 E5 F5 - A5 - D6 - A#5 - F5 D5 - F5 A#5 - A5 - E5 C#5 E5 - A4 -",B:"D6 - A5 F5 D5 F5 A5 - A#5 - G5 D5 G5 A#5 D6 - C#6 - A5 E5 - C#5 E5 A5 D5 - A5 - D5 - - -",b:"galop",d:"x.o.s.oxo.x.s.o.",a:"01210121",l:"vif"},
+nuit:{t:126,s:.22,ac:"Em Em Am B7 Em C B7 Em",A:"E5 - - D#5 E5 - G5 - B4 - - - - - - - A4 - C5 E5 - D5 C5 - B4 - - D#5 F#5 - - -",B:"B5 - - A5 G5 - E5 - C5 - E5 G5 - F#5 E5 - D#5 - F#5 B5 - A5 F#5 - E5 - - B4 E4 - - -",b:"walk",d:"x..o..x.s..o..o.",a:"..1...2.",l:"feutre"},
+evasion:{t:152,s:.08,ac:"Em Em C B7 Em Am B7 Em",A:"E4 - E4 G4 - G4 F#4 - E4 - E4 A#4 - A#4 A4 - C5 - C5 E5 - E5 D5 - B4 - D#5 F#5 - A5 - -",B:"B5 - G5 - E5 - G5 - C6 - A5 - E5 - A5 - F#5 G5 F#5 D#5 B4 - D#5 - E5 - - - - - - -",b:"espion",d:"x.oos.o.x.oos.oo",a:".0.1.2.1",l:"vif"},
+pediatrie:{t:144,s:.12,ac:"C Am F G C Em F C",A:"G5 E5 C5 E5 G5 - C6 - A5 E5 C5 E5 A5 - - - F5 A5 C6 A5 F5 - A5 - G5 D5 B4 D5 G5 - - -",B:"E6 - C6 G5 - G5 A5 B5 B5 - G5 E5 - - - - A5 C6 A5 F5 - F5 G5 A5 G5 - E5 - C5 - - -",b:"polka",d:"x...s.o.x...s.oo",a:"0212.212",l:"boite"},
+moniteurs:{t:132,s:0,ac:"Gm D# A# D Gm D# D Gm",A:"G5 - G5 - D5 F5 G5 - A#5 - G5 D#5 - G5 - - F5 - D5 A#4 - D5 F5 - F#5 - D5 A4 D5 - - -",B:"D6 - A#5 G5 - A#5 D6 - D#6 - A#5 G5 - A#5 G5 - A5 - F#5 D5 F#5 A5 C6 - A#5 - G5 - G5 - - -",b:"disco",d:"x.o.x.osx.o.xsos",a:".0.2.1.2",l:"vif"},
+eau:{t:132,s:.05,ac:"F#m D A7 E F#m D E F#m",A:"C#5 - - F#5 - A5 G#5 - F#5 - - D5 - F#5 - - E5 - - C#5 - E5 A5 - G#5 - - E5 - B4 - -",B:"C#6 - - A5 - F#5 A5 - B5 - - A5 - F#5 D5 - E5 - G#5 B5 - G#5 E5 - F#5 - - C#5 F#4 - - -",b:"bossa",d:"x..xo.x.x..xs.o.",a:"0.12.01.",l:"doux"},
+serveur:{t:160,s:0,ac:"Cm G# Fm G Cm D# G Cm",A:"C5 C6 - C5 D#5 - G5 - G#4 G#5 - G#4 C5 - D#5 - F5 F5 - G#5 C6 - G#5 - B4 D5 G5 B5 - G5 - -",B:"D#6 - C6 G5 - C6 D#6 - A#5 - G5 D#5 - G5 A#5 - D6 - B5 G5 B5 - D6 - C6 - G5 - C5 - - -",b:"techno",d:"x.o.x.o.xso.x.os",a:"01201201",l:"vif"},
+// « Jingle Bells », James Pierpont, 1857, domaine public
+noel:{t:172,s:.1,ac:"G G G G C G A7 D",A:"B4 - B4 - B4 - - - B4 - B4 - B4 - - - B4 - D5 - G4 - - A4 B4 - - - - - - -",B:"C5 - C5 - C5 - - C5 C5 - B4 - B4 - B4 B4 B4 - A4 - A4 - B4 - A4 - - - D5 - - -",b:"polka",d:"x.o.s.o.x.o.s.oo",a:"0.2.1.2.",l:"boite"}};
+const BASSES={funk:"0.012.0.",galop:"00000120",walk:"0.1.2.1.",espion:"00.12.00",polka:"0.2.1.2.",disco:"08080818",bossa:"0..20..1",techno:"0.80.80."},SONS={doux:[.25,.1],vif:[.125,.09],feutre:[.5,.1],boite:[.5,.085]};
+const MUS={ctx:null,nom:"",pas:0,quand:0,minut:0,stress:0,q:.1,tr:0,urg:0,depuis:0,gain:null,bruit:null};
 const musOK=()=>reg().mus!==false;
 // iPhone : demander une vraie lecture audio, sinon le mode silencieux coupe tout ; relancer l'audio qu'iOS a mis en pause
 function session(){try{if(navigator.audioSession)navigator.audioSession.type=musOK()||reg().son!==false?"playback":"auto"}catch{}}
@@ -2128,21 +2132,38 @@ function reveille(){const C=MUS.ctx;if(!C)return;if(C.state!="running"&&C.state!
   if(C.state=="running"&&MUS.vu!=null&&C.currentTime==MUS.vu&&performance.now()-MUS.vuA>1500){try{C.close()}catch{}const n=MUS.nom,t=MUS.stress;MUS.ctx=null;MUS.nom="";MUS.vu=null;clearInterval(MUS.minut);MUS.minut=0;if(n)musique(n,t);return}
   if(C.currentTime!=MUS.vu){MUS.vu=C.currentTime;MUS.vuA=performance.now()}}
 function musCtx(){try{session();if(!MUS.ctx){const C=MUS.ctx=new(window.AudioContext||window.webkitAudioContext)();MUS.gain=C.createGain();MUS.gain.gain.value=.0001;const cp=C.createDynamicsCompressor(),vo=C.createGain();cp.threshold.value=-20;cp.ratio.value=5;vo.gain.value=2.6;MUS.gain.connect(cp).connect(vo).connect(C.destination);MUS.sortie=vo;const n=C.createBuffer(1,C.sampleRate*.2,C.sampleRate),d=n.getChannelData(0);let s=0x7fff;for(let i=0;i<d.length;i++){if(i%6==0){s=s>>1|((s^s>>1)&1)<<14}d[i]=s&1?.8:-.8}MUS.bruit=n}reveille();return MUS.ctx}catch{return null}}
-function voix(C,out,type,m,t,d,v){const o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v*.8,t+d*.5);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
-function tape(C,out,t,fort,buf){const s=C.createBufferSource(),g=C.createGain(),f=C.createBiquadFilter();s.buffer=buf;f.type=fort?"lowpass":"highpass";f.frequency.value=fort?420:5200;g.gain.setValueAtTime(fort?.34:.09,t);g.gain.exponentialRampToValueAtTime(.001,t+(fort?.13:.05));s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.16)}
-// joue la croche n du thème à l'instant t
-function croche(C,out,T,n,t,dur,stress,buf){
-  const[,ac,A,B,per,arp]=T,k=n%64,mes=k>>3,b=k&7,acc=ACC[ac.split(" ")[mes]].split(" "),L=(k<32?A:B).split(" "),i=k%32,note=L[i];
-  if(note!="-"&&note!="."){let l=1;while(L[i+l]=="-"&&l<6&&i+l<32)l++;voix(C,out,"square",midi(note),t,dur*l*.92,.085)}
-  const base=acc[0];if(stress?b%2==0:b%4==0||b==6&&T[0]>100)voix(C,out,"triangle",midi(base+"2")+(b==6?12:0),t,dur*(stress?.9:1.7),.3);
-  const a=arp[b];if(a!=".")voix(C,out,"square",midi(acc[+a]+"4")-(NOTES[acc[+a]]>8?12:0),t,dur*.45,.03);
-  const p=per[b];if(p=="x")tape(C,out,t,1,buf);else if(p=="o")tape(C,out,t,0,buf);if(stress&&b%2)tape(C,out,t,0,buf);
+const PUL=new WeakMap();
+function pulse(C,k){let m=PUL.get(C);if(!m)PUL.set(C,m={});if(m[k])return m[k];const N=24,r=new Float32Array(N),q=new Float32Array(N);for(let n=1;n<N;n++)r[n]=2*Math.sin(Math.PI*n*k)/(Math.PI*n);return m[k]=C.createPeriodicWave(r,q)}
+const voix=(...a)=>voixB(...a);
+function voixB(C,out,type,m,t,d,v,vib){const o=C.createOscillator(),g=C.createGain(),f=440*2**((m-69)/12);if(typeof type=="number")o.setPeriodicWave(pulse(C,type));else o.type=type;o.frequency.setValueAtTime(f,t);
+  if(vib&&d>.28)for(let x=.16;x<d;x+=.045)o.frequency.setValueAtTime(f*(1+.009*Math.sin(x*42)),t+x);
+  g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v*.8,t+d*.5);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
+function tape(C,out,t,q,buf){ // 0 charleston, 1 caisse claire, 2 grosse caisse
+  if(q==2){const o=C.createOscillator(),g=C.createGain();o.type="triangle";o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(46,t+.1);g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g).connect(out);o.start(t);o.stop(t+.15);return}
+  const s=C.createBufferSource(),g=C.createGain(),f=C.createBiquadFilter(),d=q?.11:.035;s.buffer=buf;f.type=q?"bandpass":"highpass";f.frequency.value=q?1900:6500;f.Q.value=.6;g.gain.setValueAtTime(q?.3:.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+d+.02);
+}
+// joue la croche n : intro, A, B, A orné à deux voix, B, solo improvisé sur les accords, puis on recommence
+const PLANM=["i","A","B","H","B","S0","S1"],LONG=PLANM.length*32;
+// q : tension de 0 à 1. Calme : tout s'allège. Tendu : charleston, basse battante, ton qui monte, sirène.
+const TEMPO=q=>.8+.62*q;
+function croche(C,out,T,n,t,dur,q,buf,tr=0){
+  const stress=q>.6,dens=q>.42,cool=q<.18,voix=(C,out,l,m,...z)=>voixB(C,out,l,m+tr,...z);
+  const k=n%LONG,part=PLANM[k>>5],i=k%32,b=k&7,x=part[0],mes=(x=="B"||part=="S1"?4:0)+(i>>3),acc=ACC[T.ac.split(" ")[mes]].split(" "),[lar,vol]=SONS[T.l],sw=b%2?dur*T.s:0;t+=sw;
+  const ton=(j,o)=>{const p=acc[j%3]+o;return midi(p)+(NOTES[acc[j%3]]<NOTES[acc[0]]?12:0)};
+  if(x=="A"||x=="B"||x=="H"){const L=(x=="B"?T.B:T.A).split(" "),no=L[i];if(no!="-"){let l=1;while(L[i+l]=="-"&&l<6&&i+l<32)l++;const m=midi(no),d=dur*l*.92;voix(C,out,lar,m,t,d,vol,1);voix(C,out,lar,m,t+dur*1.5,d*.6,vol*.22);
+    if(x=="H"){const bas=[0,1,2].flatMap(j=>[ton(j,"4"),ton(j,"5"),ton(j,"3")]).filter(y=>y<m-2).sort((a,c)=>c-a)[0];if(bas)voix(C,out,.5,bas,t,d,vol*.55);if(l>1)voix(C,out,lar,m+12,t+dur*.5,dur*.3,vol*.5)}}}
+  else if(x=="S"){const h=(k*2654435761>>>0)/4294967296;if(b%2==0||h<.62){const r=[0,1,2,1,2,3,2,1][(b+(mes*3)%8)%8],m=ton(r,"5")+(r>2?12:0);voix(C,out,lar,m,t,dur*.8,vol*.9);if(h>.7)voix(C,out,lar,m+[12,7,-5][k%3],t+dur*.5,dur*.35,vol*.7)}}
+  else{const j="0..12.1.0..21.0."[(i%16)];if(j!=".")voix(C,out,lar,ton(+j,"5"),t,dur*1.4,vol*.8,1)} // motif commun à tous les thèmes
+  if(q>.82&&b%2==0)voix(C,out,.125,ton(b%4?1:0,"6"),t,dur*.9,.022);
+  const bz=BASSES[T.b][b];if(bz!=".")voix(C,out,"triangle",bz=="8"?ton(0,"2")+12:ton(+bz,"2"),t,dur*(stress?.7:.9),.3);else if(stress&&b%2==0)voix(C,out,"triangle",ton(0,"2"),t,dur*.6,.24);
+  const a=T.a[b];if(a!="."&&x!="i"){const m=ton(+a,"4");voix(C,out,.5,m,t,dur*.4,.026);if(stress)voix(C,out,.5,m+12,t+dur*.5,dur*.3,.022)}
+  const fin=i>=28&&k<LONG-1;for(const h of[0,1]){if(cool&&(h||x=="i"))continue;const c=fin&&T.t>120&&!cool?"s.sosxss"[(b-4)*2+h]:T.d[b*2+h],u=t+h*dur*.5;if(c=="x")tape(C,out,u,2,buf);else if(c=="s"&&!cool)tape(C,out,u,1,buf);else if(c=="o"||c=="s"||dens&&h)tape(C,out,u,0,buf)}
 }
 function musique(nom,stress=0){ // change de thème, ou accélère si la situation dérape
   if(!musOK()||!THEMES[nom])return musStop();const C=musCtx();if(!C)return;
-  MUS.stress=stress;if(MUS.nom!=nom){MUS.nom=nom;MUS.pas=0;MUS.quand=C.currentTime+.12}
+  MUS.stress=stress;if(MUS.nom!=nom){MUS.nom=nom;MUS.pas=0;MUS.q=stress;MUS.tr=0;MUS.quand=C.currentTime+.12}
   MUS.gain.gain.cancelScheduledValues(C.currentTime);MUS.gain.gain.setTargetAtTime(.55,C.currentTime,.25);
-  if(!MUS.minut)MUS.minut=setInterval(()=>{if(C.state!="running"||!MUS.nom)return;const T=THEMES[MUS.nom],d=30/(T[0]*(1+.13*MUS.stress));if(MUS.quand<C.currentTime-.3)MUS.quand=C.currentTime+.05;while(MUS.quand<C.currentTime+.35){croche(C,MUS.gain,T,MUS.pas++,MUS.quand,d,MUS.stress,MUS.bruit);MUS.quand+=d}},90);
+  if(!MUS.minut)MUS.minut=setInterval(()=>{if(C.state!="running"||!MUS.nom)return;const T=THEMES[MUS.nom];if(MUS.quand<C.currentTime-.3)MUS.quand=C.currentTime+.05;while(MUS.quand<C.currentTime+.35){const but=Math.min(1,MUS.stress+(MUS.urg?Math.min(.3,(performance.now()-MUS.depuis)/200000):0));MUS.q+=Math.max(-.035,Math.min(.025,but-MUS.q));if(MUS.pas%16==0)MUS.tr=MUS.q>.88?2:MUS.q>.68?1:0;const d=30/(T.t*TEMPO(MUS.q));croche(C,MUS.gain,T,MUS.pas++,MUS.quand,d,MUS.q,MUS.bruit,MUS.tr);MUS.quand+=d}},90);
 }
 function musStop(){if(!MUS.ctx)return;clearInterval(MUS.minut);MUS.minut=0;MUS.nom="";MUS.gain.gain.setTargetAtTime(.0001,MUS.ctx.currentTime,.08)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)musStop();else if(G?.v==3&&!$("garde").hidden)ambiance()});
@@ -2176,8 +2197,9 @@ let hasard=()=>{const r=alea(G.gr+G.tir++*7919);r();return r()};
 
 function commenceN(k,jour){
   const j=jourLocal(),gr=jour?+j:Math.random()*4e9|0,r=alea(gr),fete=/^\d{4}12(2[0-6])$/.test(j);
-  const hs=melange(HK,r).slice(0,k),pt=melange(Object.values(AP).filter(a=>a.base&&a.g<3&&a.id!="noel"&&a.id!="ascenseur"&&!(a.id=="fuite"&&hs.includes("eau"))),r).slice(0,2).map(a=>a.id);if(fete)pt[0]="noel";
-  const D=[[],[85],[50,170],[40,95,185]][k],H=[...pt.map((id,i)=>({id,t:i?330+(r()*40|0):12+(r()*12|0)})),...hs.map((id,i)=>({id,t:D[i]+(r()*25|0)}))].map(h=>({...h,nd:"a",pas:[],mal:0,dit:0}));
+  const vus=jour?[]:E.z_vus?.l||[],age=id=>vus.lastIndexOf(id),tri=L=>L.map((x,i)=>[x,i]).sort((a,b)=>age(a[0].id||a[0])-age(b[0].id||b[0])||a[1]-b[1]).map(x=>x[0]);
+  const tous=melange(HK,r),hs=(jour?tous:melange(tri(tous).slice(0,Math.min(HK.length,k+1)),r)).slice(0,k),pt=tri(melange(Object.values(AP).filter(a=>a.base&&a.g<3&&a.id!="noel"&&a.id!="ascenseur"&&!(a.id=="fuite"&&hs.includes("eau"))),r)).slice(0,2).map(a=>a.id);if(fete&&(jour||r()<.2))pt[jour?0:r()*2|0]="noel";if(!jour)ecrit("z_vus",{l:[...vus,...hs,...pt].slice(-22)});
+  const D=[[],[85],[50,170],[40,95,185]][k],H=[...pt.map((id,i)=>({id,t:i?330+(r()*40|0):(jour?12:10+(r()*130|0))+(r()*12|0)})),...hs.map((id,i)=>({id,t:(jour?D[i]:Math.max(12,D[i]-(r()*60|0)))+(r()*25|0)}))].map(h=>({...h,nd:"a",pas:[],mal:0,dit:0}));
   G={v:3,k,gr,tir:0,jour:jour?j:"",date:j,m:0,x:{P:50,E:50,D:50,I:50,B:55},av:null,conf:50,ft:FAT[k],ici:false,faits:[],H,hi:-1,dep:0,dodo:0,veil:0,tour:0,rp:{},snap:[],vue:"debut",mot:""};
   dessine(true);
 }
@@ -2301,15 +2323,25 @@ let vueAv="";
 const mots=t=>t.split(" ").map((m,i)=>`<span class="mot" style="animation-delay:${Math.min(i*.045,2.6).toFixed(2)}s">${m}</span>`).join(" ");
 const cadreV=(v,p,q,sur,parle)=>`<svg viewBox="0 0 360 240" aria-hidden="true">${q.length||!sur?tableauV(v,p,q,sur,parle):(VUE[v]||VUE.accueil)(p||{})}</svg>`;
 const coin=()=>`<div class="coin"><output aria-label="Heure">${hh(Math.min(G.m,FIN))}</output><span>${G.ici?"À l'hôpital":"Chez vous"}</span><span class="fatigue" role="img" aria-label="Fatigue : ${Math.round(G.ft)} sur 100"><i style="width:${G.ft}%;background:${G.ft>=74?"#d1342b":G.ft>=60?"#8a4b12":"#3a5bb5"}"></i><em>Fatigue</em></span><button data-n="mus" aria-pressed="${musOK()}">${musOK()?"Musique":"Muet"}</button></div>`;
-function ambiance(){ // le thème suit le lieu, et s'emballe avec la situation
-  if(!G||G.v!=3||$("garde").hidden)return;const h=G.H[G.hi],a=h&&IMM[h.id]?.amb;
-  if(h&&["scene","chapitre","suite","issue"].includes(G.vue))return musique(a||{urg:"urgences",mat:"pediatrie",psy:"nuit",tec:"serveur"}[conte(h).l]||"nuit",h.mal>1&&G.vue!="issue"?1:0);musique("calme");
+// tension de 0 (tout va bien) à 1 (tout lâche) : elle commande la vitesse et l'épaisseur de la musique
+function tension(){
+  const h=G.H[G.hi],actifs=G.H.filter(x=>!x.fin&&x.pas.length),bas=(G.x.P<35?.12:0)+(G.x.E<30?.05:0)+(G.ft>=74?.08:0);let q=.08;
+  if(G.vue=="repos"||G.vue=="debut")q=.02+.07*actifs.reduce((s,x)=>s+x.mal,0);
+  else if(G.vue=="choisir")q=.62;
+  else if(G.vue=="issue")q=[.7,.4,.12,0][noeud(h).v]??.1;
+  else if(h){const n=noeud(h),d=h.pas.at(-1);q=(conte(h).petit?.14:.24)+.15*h.mal+(n.u&&G.vue!="suite"?.18:0)+(n.u?.05*(h.act||0):0)+(d?[.16,.06,-.05,-.12][d.v]:0)}
+  return Math.max(0,Math.min(1,q+(G.vue=="issue"?0:bas)));
+}
+function ambiance(){
+  if(!G||G.v!=3||$("garde").hidden)return;const h=G.H[G.hi],a=h&&IMM[h.id]?.amb,urg=G.vue=="scene"&&!!noeud(h).u;
+  if(urg&&MUS.urg!=h.id+h.nd)MUS.depuis=performance.now();MUS.urg=urg?h.id+h.nd:0;
+  musique(h&&["scene","chapitre","suite","issue"].includes(G.vue)?h.id=="noel"?"noel":a||{urg:"urgences",mat:"pediatrie",psy:"nuit",tec:"serveur"}[conte(h).l]||"nuit":"calme",["bilan","lendemain","question"].includes(G.vue)?.05:tension());
 }
 function dessN(haut){
   const p=$("gp"),h=G.H[G.hi];ambiance();const cle=G.vue+G.hi+(h?.nd||"")+G.ici,neuf=cle!=vueAv;vueAv=cle;
   if(G.vue=="debut"){p.innerHTML=duo(decor(),`<h1>${NIV[G.k][0]}</h1><p style="font-size:20px;margin:16px 0">Il est 20 h. Vous êtes chez vous, le téléphone de garde est sur la table. L'hôpital est à ${route()} minutes.</p><p style="font-size:18px">Pour chaque appel, vous décidez à distance ou vous prenez la route. Entre deux appels, vous choisissez de dormir ou de veiller. Au-delà d'un certain point, la fatigue vous retire des options.</p><button class="bt fort" data-n="go">Commencer la nuit</button>`)}
-  else if(G.vue=="repos"){const s=prochain(),actifs=G.H.filter(x=>!x.fin&&x.pas.length).length;
-    p.innerHTML=duo(decor()+teteN(),`<h2>${G.mot?"Et maintenant ?":G.ici?"Plus rien ne sonne":"Le téléphone se tait"}</h2>${G.mot?`<p class="repere">${G.mot}</p>`:`<p style="font-size:18px">${actifs?actifs>1?"Deux affaires au moins ne sont pas terminées.":"Une affaire n'est pas terminée.":"Pour l'instant, tout est calme."}${G.ft>=74?" Vous relisez la même ligne pour la troisième fois.":G.ft>=60?" Vos yeux piquent.":""}</p>`}<div class="choixg">${G.ici?
+  else if(G.vue=="repos"){const s=prochain(),actifs=G.H.filter(x=>!x.fin&&x.pas.length).length,attente=G.H.filter(x=>!x.fin&&x.pas.length).map(x=>`« ${conte(x).t} »`);
+    p.innerHTML=duo(decor()+teteN(),`<h2>${G.mot?"Et maintenant ?":G.ici?"Plus rien ne sonne":"Le téléphone se tait"}</h2>${G.mot?`<p class="repere">${G.mot}</p>`:`<p style="font-size:18px">${attente.length?`Vous attendez des nouvelles : ${attente.join(" et ")}. Le service vous rappellera.`:"Pour l'instant, tout est calme."}${G.ft>=74?" Vous relisez la même ligne pour la troisième fois.":G.ft>=60?" Vos yeux piquent.":""}</p>`}<div class="choixg">${G.ici?
       boutN("chambre","Dormir dans la chambre de garde","Le lit grince, mais vous êtes sur place.")+boutN("rentrer","Rentrer dormir chez vous",`${route()} minutes de route, puis un vrai sommeil.`)+(G.rp.tour?"":boutN("tour","Faire le tour des services","Vous verrez ce qu'on ne vous dit pas au téléphone."))+boutN("veiller","Rester éveillé au bureau","Vous décrocherez tout de suite."):
       boutN("dormir","Vous recoucher","Vous récupérez. La sonnerie vous réveillera.")+boutN("vibreur","Vous recoucher, téléphone en vibreur","Vous récupérez mieux, si vous l'entendez.")+(G.rp.rappel?"":boutN("rappel","Rappeler le service avant de dormir","Utile s'il reste un doute. Agaçant sinon."))+boutN("veiller","Rester debout, le téléphone à la main","Vous décrocherez tout de suite.")+(actifs?boutN("aller","Partir pour l'hôpital sans attendre",`${route()} minutes de route.`):"")}</div>`)}
   else if(G.vue=="choisir"){const A=enSonne();p.innerHTML=duo(decor({l:lieuDe(A[0][0]),sonne:1})+teteN(),`<h2>${A.length} appels en même temps</h2><p style="font-size:18px">Le second attendra que le premier soit réglé.</p>${A.map(([x,i])=>`<button class="appel${neuf?" pire":""}" style="${peint(lieuDe(x))}" data-h="${i}"><span><strong>${titreDe(x)}</strong>${LIEU[lieuDe(x)][0]}, ${noeud(x).w}</span><b><small>${x.pas.length?"suite":"nouveau"}</small></b></button>`).join("")}`);if(neuf)bruit("tel")}
@@ -2384,7 +2416,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="b0b52a57";$("version").textContent="Version "+VERSION+".";
+const VERSION="b230201b";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
