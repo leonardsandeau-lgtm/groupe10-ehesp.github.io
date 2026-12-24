@@ -143,6 +143,7 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 <details class="src"><summary>Sources et limites</summary>
 <p>Postes 2026 : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054791501">avis du 3 septembre 2026</a>. Il manque les trois intitulés de Créteil et Villeneuve-Saint-Georges, les additifs des 5, 12 et 19 septembre, et peut-être d'autres postes de la fin de l'avis. L'avis écrit « CHU » pour Metz-Thionville, qui est un CHR : l'appli corrige.</p>
 <p>Postes 2023 : <a href="https://www.cng.sante.fr/sites/default/files/media/2023-09/SPRN2323488V_JORF%20n%C2%B00203_Texte%20n%C2%B0%2073_Pub%20EDH%2002-09-23.pdf">avis du 2 septembre 2023</a>. Postes 2024 et 2025 : affectations publiées par le CNG (<a href="https://www.cng.sante.fr/documents/titularisations-affectations-edh-2023-2024">2024</a>, <a href="https://www.cng.sante.fr/documents/edh-2024-2025postes-affectations">2025</a>). Pour ces deux années, ce sont les postes pourvus : ceux qui n'ont pas trouvé preneur manquent. Ces trois années ont été relevées automatiquement, sans contrôle ligne à ligne, et les intitulés sont abrégés.</p>
+<p id="version"></p>
 <p>Fiches d'hôpitaux : HAS et répertoire FINESS, relevés via <a href="https://atlas-des-soins.irreductix.fr/">l'atlas des soins</a> (Licence Ouverte 2.0). Les lits sont ceux du site principal, hors psychiatrie. Les liens de recherche ouvrent Google.</p>
 <p>Carrière : <a href="https://www.fhf.fr/sites/default/files/2025-12/d%C3%A9cret%202025-1144%20statut%20corps%20DH.pdf">décret n° 2025-1144</a>, articles 5, 14 et 15 ; <a href="https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-08/SFHN2620791N.pdf">note d'information SFHN2620791N</a> pour la mobilité ; <a href="https://www.chfo.org/votre-metier/presentation-du-metier-de-directeur-dhopital/directeur-dhopital-mon-statut-mes-droits/dh-sur-emploi-fonctionnel/">fiche du CHFO</a> pour les emplois fonctionnels. Les dates sont calculées au plus tôt, sans reprise de services antérieurs. À faire confirmer par le CNG.</p>
 <p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Ce repère sert au filtre de la carte et au critère « Grande ville » du Profil. Il ne change pas le classement à lui seul.</p>
@@ -168,6 +169,7 @@ nav a{flex-direction:row;justify-content:flex-start;gap:14px;padding:0 24px;font
 dialog{width:min(720px,56vw)}
 }
 </style>
+<button id="neuve" hidden style="position:fixed;left:0;right:0;bottom:var(--bas,0px);z-index:9;border:0;min-height:60px;background:#f0b91e;color:#262624;font:700 18px/1.2 Jost,sans-serif">Nouvelle version : toucher pour l'ouvrir</button>
 <div id="etat" role="status" hidden></div>
 <nav aria-label="Écrans"><a href="#duels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v9H0zM0 11h20v9H0z"/></svg>Duels</a><a href="#postes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a7 7 0 0 1 7 7c0 5-7 13-7 13S3 12 3 7a7 7 0 0 1 7-7z"/></svg>Carte</a><a href="#garde"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1a9 9 0 1 0 11 11A8 8 0 0 1 8 1z"/></svg>Garde</a><a href="#profil"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/></svg>Profil</a><a href="#parcours"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0l20 10L0 20z"/></svg>Parcours</a></nav>
 <dialog id="fiche"></dialog>
@@ -1387,6 +1389,11 @@ try{Object.assign(E,JSON.parse(localStorage.getItem("premier-poste")||"{}"))}cat
 calcule();rendu();
 $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone===true;
 navigator.storage?.persist?.().catch(()=>{});
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
+// Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
+const VERSION="80ae494e";$("version").textContent="Version "+VERSION+".";
+const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
+$("neuve").onclick=()=>location.reload();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
 }
 </script></body></html>
