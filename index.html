@@ -59,11 +59,13 @@ nav svg{width:20px;height:20px;fill:currentColor}nav a[aria-current]{background:
 <button class="tuile b" id="tb"></button></div></section>
 
 <style>
-.carte{background:var(--mur);margin:0 -16px;padding:4px}#plan{display:block;width:100%;max-height:62vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.carte{position:relative;background:var(--mur);margin:0 -16px;padding:4px}#plan{display:block;width:100%;max-height:62vh;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #plan g{cursor:pointer}#plan text{font-family:Jost,sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}#plan .on circle{fill:#262624}#plan g:focus-visible{outline:none}#plan g:focus-visible circle{stroke:#f0b91e;stroke-width:8}
-#ou{margin:20px 0 12px}#tout{width:100%;margin-bottom:8px}#postes .page{padding-top:0}
+#ou{margin:20px 0 12px}#tout{position:absolute;right:8px;top:8px;min-height:48px;padding:0 14px;background:var(--rouge)}
+.zoom{position:absolute;left:8px;top:8px;display:grid;gap:4px}.zoom button{width:48px;height:48px;border:0;background:#262624;color:#fff;font:700 26px/1 Jost,sans-serif}.zoom button[disabled]{background:#d2d1cc;color:#55554f}
+#postes .page{padding-top:0}
 .filtres select{border:0;background:var(--beton);appearance:none;-webkit-appearance:none;font-weight:700;padding:8px;text-overflow:ellipsis}.filtres select.actif{background:var(--rouge);color:#fff}
-.filtres{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;position:sticky;top:var(--ht);background:var(--craie);margin:0 -16px;padding:8px 16px;z-index:2}
+.filtres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;position:sticky;top:var(--ht);background:var(--craie);margin:0 -16px;padding:8px 16px;z-index:2}
 .poste{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;background:var(--clair);margin-bottom:4px;align-items:stretch}
 .poste>b{font:800 22px/1 Jost,sans-serif;display:grid;place-items:center;background:var(--beton)}
 .poste.haut>b{background:var(--mur);color:#fff}
@@ -74,8 +76,8 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .dt{background:var(--mur);color:#fff;padding:calc(20px + var(--ht)) 16px 26px}.dt h2{margin:26px 0 12px;font-size:32px}.dt p{margin:0}.dt .bt{background:#fff;color:#262624}
 .dc{padding:16px 16px 42px}.dc h3{margin:26px 0 8px}.dc li{background:var(--clair);padding:12px;margin-bottom:4px}
 </style>
-<section id="postes" hidden><div class="page"><div class="filtres"><select id="fv" aria-label="Villes"><option value="2">Grandes villes d'abord</option><option value="3">Grandes villes seules</option><option value="0">Toutes à égalité</option></select><select id="ff" aria-label="Fonction"></select><select id="fr" aria-label="Région"></select></div>
-<div class="carte"><svg id="plan" role="group" aria-label="Carte des postes"></svg></div><h2 id="ou" aria-live="polite"></h2><button class="bt gris" id="tout" hidden>Toute la carte</button><ul id="lp"></ul></div></section>
+<section id="postes" hidden><div class="page"><div class="filtres"><select id="fv" aria-label="Villes"><option value="">Villes</option><option value="2">Grandes villes</option></select><select id="ff" aria-label="Fonction"></select><select id="fr" aria-label="Région"></select></div>
+<div class="carte"><svg id="plan" role="group" aria-label="Carte des postes"><path id="fond"/><g id="pts"></g></svg><div class="zoom"><button id="zp" aria-label="Zoomer">+</button><button id="zm" aria-label="Dézoomer">−</button></div><button class="bt" id="tout" hidden>Toute la carte</button></div><h2 id="ou" aria-live="polite"></h2><ul id="lp"></ul></div></section>
 
 <style>
 .verdict{background:var(--jaune);color:#262624;padding:26px 16px;margin-top:20px}.verdict p{font:800 clamp(26px,7vw,44px)/1.02 Jost,sans-serif;letter-spacing:-.02em;margin:0}
@@ -111,7 +113,7 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 <p>Postes 2026 : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054791501">avis du 3 septembre 2026</a>. Il manque les trois intitulés de Créteil et Villeneuve-Saint-Georges, les additifs des 5, 12 et 19 septembre, et peut-être d'autres postes de la fin de l'avis. L'avis écrit « CHU » pour Metz-Thionville, qui est un CHR : l'appli corrige.</p>
 <p>Postes 2023 : <a href="https://www.cng.sante.fr/sites/default/files/media/2023-09/SPRN2323488V_JORF%20n%C2%B00203_Texte%20n%C2%B0%2073_Pub%20EDH%2002-09-23.pdf">avis du 2 septembre 2023</a>, relevé par extraction automatique, sans contrôle ligne à ligne.</p>
 <p>Carrière : <a href="https://www.fhf.fr/sites/default/files/2025-12/d%C3%A9cret%202025-1144%20statut%20corps%20DH.pdf">décret n° 2025-1144</a>, articles 5, 14 et 15 ; <a href="https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-08/SFHN2620791N.pdf">note d'information SFHN2620791N</a> pour la mobilité ; <a href="https://www.chfo.org/votre-metier/presentation-du-metier-de-directeur-dhopital/directeur-dhopital-mon-statut-mes-droits/dh-sur-emploi-fonctionnel/">fiche du CHFO</a> pour les emplois fonctionnels. Les dates sont calculées au plus tôt, sans reprise de services antérieurs. À faire confirmer par le CNG.</p>
-<p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Le classement place ensuite les villes de plus de 100 000 habitants, puis les autres. Les duels portent sur ces deux premiers groupes, complétés par des postes d'autres villes pour les fonctions qui y ont moins de cinq postes.</p>
+<p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Ce repère sert au filtre de la carte et au critère « Grande ville » du Profil. Il ne change pas le classement à lui seul.</p>
 <p>Le classement par fonction, les questions d'entretien et le calcul des préférences sont propres à l'appli. Le classement reflète vos goûts, pas vos chances d'obtenir un poste ni la qualité d'un établissement.</p></details></div></section>
 </main>
 <div id="etat" role="status" hidden></div>
@@ -395,7 +397,7 @@ const ETOILE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20l-8
 Object.assign(VILLES,Object.fromEntries(L.filter(p=>!VILLES[p.v]).map(p=>[p.v,[p.x,p.y]])));
 
 /* Stockage : un document par élément, dans l'espace privé de la personne */
-const E={};let col=null,sur=false,filtre={f:"",r:"",h:""},duel=null,M=null,rang=[];
+const E={};let col=null,sur=false,filtre={f:"",r:"",h:"",g:""},duel=null,M=null,rang=[];
 const local=()=>{try{localStorage.setItem("premier-poste",JSON.stringify(E))}catch{alerte("Enregistrement impossible sur cet appareil.")}};
 const alerte=t=>{$("etat").textContent=t;$("etat").hidden=!t};
 const file={};let attend=new Set();
@@ -406,7 +408,7 @@ function ecrit(k,v){
   marque(k,1);local();if(!col)return;
   file[k]=(file[k]||Promise.resolve()).then(()=>v===null?col.doc(k).delete():col.doc(k).set(v)).then(()=>{marque(k,0);alerte("")},()=>alerte("Enregistrement impossible. Vos réponses restent sur cet appareil."));
 }
-const reg=()=>E.reglages||{},mode=()=>+(reg().villes??2),reserve=()=>mode()?Modele.reserve(L,mode()==3?2:1):L;
+const reg=()=>E.reglages||{};
 const duels=()=>Object.keys(E).filter(k=>k.startsWith("d_")).map(k=>({k,...E[k]})).filter(d=>ID[d.a]&&ID[d.b]).sort((a,b)=>a.k<b.k?-1:1);
 const poste=id=>E["p_"+id]||{};
 const suivis=()=>L.filter(p=>poste(p.id).suivi);
@@ -414,13 +416,13 @@ const suivis=()=>L.filter(p=>poste(p.id).suivi);
 function calcule(){
   Modele.regle(REG,VILLES[reg().ville]||VILLES.Paris);
   M=Modele.ajuste(duels().map(d=>({a:ID[d.a],b:ID[d.b],y:d.y})));
-  const gv=mode();rang=[...L].sort((a,b)=>(gv?b.g-a.g:0)||M.score(b)-M.score(a));
+  rang=[...L].sort((a,b)=>M.score(b)-M.score(a));
 }
 const place=p=>rang.indexOf(p)+1,assez=()=>duels().length>=10;
 const paris=()=>{const c=duels().filter(d=>d.c&&d.p!=null&&d.y!=.5);return{n:c.length,ok:c.filter(d=>(d.p>.5)==(d.y==1)).length}};
 
 /* Duels */
-function tire(){const D=duels(),t=Modele.paire(M,reserve(),new Set(D.map(d=>[d.a,d.b].sort().join())),D.length);duel={a:t.p[0],b:t.p[1],c:t.c,p:D.length>=8?M.proba(...t.p):null}}
+function tire(){const D=duels(),t=Modele.paire(M,L,new Set(D.map(d=>[d.a,d.b].sort().join())),D.length);duel={a:t.p[0],b:t.p[1],c:t.c,p:D.length>=8?M.proba(...t.p):null}}
 function vDuels(){
   if(!duel)tire();
   const h=p=>`<i aria-hidden="true"></i><strong>${esc(p.i)}</strong><span>${esc(p.e)}</span><span>${esc(p.v)}, ${esc(p.n)}</span>`;
@@ -437,32 +439,81 @@ $("undo").onclick=()=>{const d=duels().pop();if(!d)return;ecrit(d.k,null);calcul
 
 /* Postes */
 const carte=p=>{const s=!!poste(p.id).suivi,n=assez()?place(p):"";return `<li class="poste${n&&n<=10?" haut":""}"><b>${n}</b><button class="ouvre" data-o="${p.id}"><strong>${esc(p.i)}</strong><span>${esc(p.e)}, ${esc(p.v)} (${p.d})</span></button><button class="suit" data-s="${p.id}" aria-pressed="${s}" aria-label="Suivre ce poste">${ETOILE}</button></li>`};
-const dedans=sauf=>(assez()?rang:mode()?[...L].sort((a,b)=>b.g-a.g):L).filter(p=>(mode()!=3||p.g==2)&&(!filtre.f||(filtre.f=="suivis"?poste(p.id).suivi:p.f==filtre.f))&&(!filtre.r||p.r==filtre.r)&&(sauf||!filtre.h||p.h==filtre.h));
+const dedans=sauf=>(assez()?rang:L).filter(p=>(!filtre.g||p.g==2)&&(!filtre.f||(filtre.f=="suivis"?poste(p.id).suivi:p.f==filtre.f))&&(!filtre.r||p.r==filtre.r)&&(sauf||!filtre.h||p.h==filtre.h||"v:"+p.v==filtre.h));
+/* Carte : vue = coin haut gauche et facteur de zoom. Au-delà de 2,2, les agglomérations s'ouvrent ville par ville. */
+const W0=1170,H0=1110,KM=14,vue={x:0,y:-20,k:1},lieu=k=>k.replace(/^v:/,"");let anim=0,trame=0;
+const borne=v=>{v.k=Math.min(KM,Math.max(1,v.k));v.x=Math.min(W0-W0/v.k,Math.max(0,v.x));v.y=Math.min(H0-20-H0/v.k,Math.max(-20,v.y));return v};
+const redessine=()=>{trame||=requestAnimationFrame(()=>{trame=0;vPlan()})};
+function va(c){
+  cancelAnimationFrame(anim);borne(c);const d={...vue},t0=performance.now();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){Object.assign(vue,c);vPlan();return}
+  const cx=v=>v.x+W0/v.k/2,cy=v=>v.y+H0/v.k/2;
+  const pas=t=>{const e=Math.min(1,(t-t0)/260),q=e*(2-e),k=d.k*(c.k/d.k)**q,m=Math.abs(c.k-d.k)<.01?q:(1/k-1/d.k)/(1/c.k-1/d.k);
+    Object.assign(vue,borne({k,x:cx(d)+(cx(c)-cx(d))*m-W0/k/2,y:cy(d)+(cy(c)-cy(d))*m-H0/k/2}));vPlan();if(e<1)anim=requestAnimationFrame(pas)};
+  anim=requestAnimationFrame(pas);
+}
+const zoome=(f,x=vue.x+W0/vue.k/2,y=vue.y+H0/vue.k/2)=>{const k=Math.min(KM,Math.max(1,vue.k*f)),r=vue.k/k;va({k,x:x-(x-vue.x)*r,y:y-(y-vue.y)*r})};
+function cadre(a){ // montre tous ces postes
+  if(!a.length)return;const X=a.map(p=>p.x),Y=a.map(p=>p.y),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+  const k=Math.min(9,W0/((x1-x0)*1.45+30),H0/((y1-y0)*1.45+30));va({k,x:(x0+x1)/2-W0/k/2,y:(y0+y1)/2-H0/k/2});
+}
 function vPlan(){
-  const svg=$("plan"),u=1170/Math.max(300,Math.min(svg.clientWidth||366,900)),m={};
-  dedans(1).forEach(p=>(m[p.h]??=[]).push(p));
-  const g=Object.entries(m).map(([h,a])=>({h,n:a.length,g:a[0].g,x:a[0].hx,y:a[0].hy})).sort((a,b)=>a.g-b.g||a.n-b.n);
-  svg.setAttribute("viewBox","0 -20 1170 1110");
-  const rr=q=>(q.g==2?13+Math.sqrt(q.n)*2.4:q.g==1?9:5)*u;
-  svg.innerHTML=`<path d="${FRANCE}" fill="#f6f6f3" stroke="#c9ced9" stroke-width="2"/>`+g.map(q=>{const R=rr(q),c=q.g?"#c22d25":"#9c9b95",bas=q.h=="Montpellier"?q.y-R-9*u:q.y+R+9*u;
-    return `<g data-h="${esc(q.h)}" data-x="${q.x}" data-y="${q.y}" tabindex="0" role="button" aria-label="${esc(q.h)}, ${q.n} poste${q.n>1?"s":""}" class="${filtre.h==q.h?"on":""}"><circle cx="${q.x}" cy="${q.y}" r="${R}" fill="${c}" stroke="#f6f6f3" stroke-width="${1.5*u}"/>${q.g==2||q.n>1&&q.g?`<text x="${q.x}" y="${q.y}" fill="#fff" font-size="${(q.g==2?17:12)*u}">${q.n}</text>`:""}${q.g==2||filtre.h==q.h?`<text x="${q.x}" y="${bas}" fill="#262624" stroke="#f6f6f3" stroke-width="${4*u}" paint-order="stroke" font-size="${14*u}">${esc(q.h)}</text>`:""}</g>`}).join("");
+  const svg=$("plan"),k=vue.k,larg=Math.max(280,Math.min(svg.clientWidth||366,(svg.clientHeight||350)*W0/H0)),u=W0/larg/k,ouvert=k>=2.2,m={};
+  if(!$("fond").getAttribute("d")){$("fond").setAttribute("d",FRANCE);$("fond").setAttribute("fill","#f6f6f3");$("fond").setAttribute("stroke","#c9ced9")}
+  $("fond").setAttribute("stroke-width",1*u);svg.setAttribute("viewBox",[vue.x,vue.y,W0/k,H0/k].join(" "));svg.style.touchAction=k>1.01?"none":"pan-y";
+  dedans(1).forEach(p=>(m[ouvert?"v:"+p.v:p.h]??=[]).push(p));
+  const g=Object.entries(m).map(([h,a])=>{const p=a[0],gr=p.g==2&&(!ouvert||p.v==p.h);return{h,n:a.length,gr,x:ouvert?p.x:p.hx,y:ouvert?p.y:p.hy,on:filtre.h==h||filtre.h==p.h||!ouvert&&a.some(q=>"v:"+q.v==filtre.h)}});
+  g.forEach(q=>q.R=((q.gr?13+Math.sqrt(q.n)*2.4:q.n>1?11:7)*(ouvert?1.15:1))*u);
+  g.sort((a,b)=>b.gr-a.gr||b.n-a.n||a.x-b.x);
+  const pris=g.filter(q=>q.gr||ouvert).map(q=>[q.x-q.R,q.y-q.R,q.x+q.R,q.y+q.R]),T=14*u;
+  g.forEach(q=>{if(!(q.gr||ouvert||q.on))return;const t=lieu(q.h),L=t.length*7.6*u,e=q.R+3*u;
+    for(const[x,y]of[[q.x-L/2,q.y+e],[q.x-L/2,q.y-e-T],[q.x+e,q.y-T/2],[q.x-e-L,q.y-T/2]]){const z=[x,y,x+L,y+T];
+      if(pris.some(p=>p[0]<z[2]&&p[2]>z[0]&&p[1]<z[3]&&p[3]>z[1]))continue;pris.push(z);q.t=[x+L/2,y+T/2,t];break}});
+  $("pts").innerHTML=[...g].reverse().map(q=>`<g data-h="${esc(q.h)}" data-x="${q.x}" data-y="${q.y}" data-r="${q.R}" tabindex="0" role="button" aria-label="${esc(lieu(q.h))}, ${q.n} poste${q.n>1?"s":""}" class="${q.on?"on":""}"><circle cx="${q.x}" cy="${q.y}" r="${q.R}" fill="#c22d25" stroke="#f6f6f3" stroke-width="${1.5*u}"/>${q.gr||q.n>1?`<text x="${q.x}" y="${q.y}" fill="#fff" font-size="${(q.gr?17:13)*u}">${q.n}</text>`:""}</g>`).join("")
+    +g.filter(q=>q.t).map(q=>`<text x="${q.t[0]}" y="${q.t[1]}" fill="#262624" stroke="#f6f6f3" stroke-width="${4*u}" paint-order="stroke" font-size="${14*u}">${esc(q.t[2])}</text>`).join("");
+  $("zm").disabled=k<=1.01;$("zp").disabled=k>=KM-.01;$("tout").hidden=k<=1.01&&!filtre.h;
 }
 function vPostes(){
   const a=dedans();
-  $("fv").value=mode();$("ff").value=filtre.f;$("fr").value=filtre.r;for(const i of["ff","fr"])$(i).classList.toggle("actif",!!$(i).value);$("fv").classList.toggle("actif",mode()>0);
-  $("ou").textContent=`${a.length} poste${a.length>1?"s":""}${filtre.h?" à "+filtre.h+(a.some(p=>p.v!=p.h)?" et alentour":""):""}`;$("tout").hidden=!filtre.h;
+  $("fv").value=filtre.g;$("ff").value=filtre.f;$("fr").value=filtre.r;for(const i of["fv","ff","fr"])$(i).classList.toggle("actif",!!$(i).value);
+  $("ou").textContent=`${a.length} poste${a.length>1?"s":""}${filtre.h?" à "+lieu(filtre.h)+(!filtre.h.startsWith("v:")&&a.some(p=>p.v!=p.h)?" et alentour":""):""}`;
   vPlan();
   $("lp").innerHTML=a.map(carte).join("")||"<li>Aucun poste ici. Élargissez les filtres.</li>";
 }
-$("plan").onclick=e=>{const s=$("plan"),m=s.getScreenCTM(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());let q=null,d=30/m.a;
-  s.querySelectorAll("g").forEach(g=>{const z=Math.hypot(g.dataset.x-p.x,g.dataset.y-p.y)-(g.querySelector("circle").getAttribute("r")*.6);if(z<d){d=z;q=g.dataset.h}});
-  if(q){filtre.h=filtre.h==q?"":q;vPostes()}};
-$("plan").onkeydown=e=>{const g=e.target.closest("g");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();filtre.h=filtre.h==g.dataset.h?"":g.dataset.h;vPostes()}};
-$("tout").onclick=()=>{filtre.h="";vPostes()};
-$("fv").onchange=e=>{ecrit("reglages",{...reg(),villes:+e.target.value});filtre.h="";duel=null;calcule();vPostes()};
+const choisit=h=>{
+  filtre.h=filtre.h==h?"":h;vPostes();if(!filtre.h)return;
+  const a=dedans();if(!h.startsWith("v:")&&new Set(a.map(p=>p.v)).size>1)cadre(a);
+};
+const doigts=new Map();let geste=null,bouge=false,dernier=0;
+const monde=(x,y)=>new DOMPoint(x,y).matrixTransform($("plan").getScreenCTM().inverse());
+const mesure=()=>{const d=[...doigts.values()],x=d.reduce((s,p)=>s+p.x,0)/d.length,y=d.reduce((s,p)=>s+p.y,0)/d.length;return{x,y,e:d.length>1?Math.hypot(d[0].x-d[1].x,d[0].y-d[1].y):0}};
+{const P=$("plan");
+P.onpointerdown=e=>{if(!doigts.size)bouge=false;cancelAnimationFrame(anim);doigts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});geste=mesure()};
+P.onpointermove=e=>{const d=doigts.get(e.pointerId);if(!d)return;d.x=e.clientX;d.y=e.clientY;
+  if(Math.hypot(d.x-d.x0,d.y-d.y0)>8||doigts.size>1){if(!bouge){bouge=true;try{P.setPointerCapture(e.pointerId)}catch{}}}
+  if(!bouge||doigts.size<2&&vue.k<=1.01){geste=mesure();return}
+  const n=mesure(),a=monde(geste.x,geste.y),b=monde(n.x,n.y),k=doigts.size>1&&geste.e?Math.min(KM,Math.max(1,vue.k*n.e/geste.e)):vue.k,f=vue.k/k;
+  // le point tenu sous les doigts reste sous les doigts
+  Object.assign(vue,borne({k,x:a.x-(b.x-vue.x)*f,y:a.y-(b.y-vue.y)*f}));$("plan").setAttribute("viewBox",[vue.x,vue.y,W0/k,H0/k].join(" "));geste=n;redessine()};
+const fin=e=>{doigts.delete(e.pointerId);if(doigts.size)geste=mesure()};P.onpointerup=P.onpointercancel=fin;
+P.addEventListener("pointerleave",e=>{if(e.pointerType=="mouse"&&!P.hasPointerCapture(e.pointerId))fin(e)});
+P.addEventListener("touchmove",e=>{if(e.cancelable&&(e.touches.length>1||vue.k>1.01))e.preventDefault()},{passive:false});
+P.addEventListener("gesturestart",e=>e.preventDefault());
+P.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();const p=monde(e.clientX,e.clientY),k=Math.min(KM,Math.max(1,vue.k*Math.exp(-e.deltaY/120))),f=vue.k/k;Object.assign(vue,borne({k,x:p.x-(p.x-vue.x)*f,y:p.y-(p.y-vue.y)*f}));redessine()},{passive:false});
+P.onclick=e=>{if(bouge){bouge=false;return}
+  const p=monde(e.clientX,e.clientY),ech=P.getScreenCTM().a;let q=null,d=26/ech;
+  P.querySelectorAll("[data-h]").forEach(g=>{const z=Math.hypot(g.dataset.x-p.x,g.dataset.y-p.y)-g.dataset.r*.6;if(z<d){d=z;q=g.dataset.h}});
+  const t=performance.now();if(q){dernier=0;return choisit(q)}
+  if(t-dernier<350){dernier=0;zoome(2.2,p.x,p.y)}else dernier=t};
+P.onkeydown=e=>{const g=e.target.closest("[data-h]");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();choisit(g.dataset.h)}}}
+addEventListener("resize",()=>{if(!$("postes").hidden)redessine()});
+$("zp").onclick=()=>zoome(1.9);$("zm").onclick=()=>zoome(1/1.9);
+const entiere=()=>va({x:0,y:-20,k:1});
+$("tout").onclick=()=>{filtre.h="";vPostes();entiere()};
+$("fv").onchange=e=>{filtre.g=e.target.value;filtre.h="";vPostes()};
 $("ff").innerHTML=`<option value="">Fonction</option><option value="suivis">Mes postes suivis</option>`+Object.entries(FAM).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 $("fr").innerHTML=`<option value="">Région</option>`+[...REG].sort((a,b)=>a.localeCompare(b,"fr")).map(r=>`<option>${esc(r)}</option>`).join("");
-$("ff").onchange=e=>{filtre.f=e.target.value;filtre.h="";vPostes()};$("fr").onchange=e=>{filtre.r=e.target.value;filtre.h="";vPostes()};
+$("ff").onchange=e=>{filtre.f=e.target.value;filtre.h="";vPostes()};$("fr").onchange=e=>{filtre.r=e.target.value;filtre.h="";vPostes();filtre.r?cadre(dedans()):entiere()};
 const bascule=id=>ecrit("p_"+id,{...poste(id),suivi:!poste(id).suivi});
 document.addEventListener("click",e=>{
   const s=e.target.closest("[data-s]"),o=e.target.closest("[data-o]");
@@ -473,7 +524,7 @@ let attente=null;
 function fiche(p){
   const x=poste(p.id),av=AVANT.filter(a=>a.d==p.d&&a.v==p.v),km=Math.round(Modele.km(p)/10)*10;
   $("fiche").innerHTML=`<div class="dt"><button class="bt" data-x>Fermer</button><h2>${esc(p.i)}</h2><p>${esc(p.e)}</p><p>${esc(p.v)}, ${esc(p.n)}</p></div>
-  <div class="dc"><p>${TYP[p.t]}, à environ ${km} km de ${esc(reg().ville||"Paris")} à vol d'oiseau.${assez()?` ${place(p)}<sup>e</sup> sur ${L.length} selon ${mode()?"vos duels, grandes villes d'abord":"vos duels"}.`:""}</p>
+  <div class="dc"><p>${TYP[p.t]}, à environ ${km} km de ${esc(reg().ville||"Paris")} à vol d'oiseau.${assez()?` ${place(p)}<sup>e</sup> sur ${L.length} selon vos duels.`:""}</p>
   <button class="bt" data-suivre aria-pressed="${!!x.suivi}">${x.suivi?"Ne plus suivre":"Suivre ce poste"}</button>
   <h3>Mes notes</h3><textarea id="note" rows="5" aria-label="Mes notes">${esc(x.note)}</textarea>
   <h3>À demander en entretien</h3><ul>${[...Q[p.f],...COMMUN].map(q=>`<li>${q}</li>`).join("")}</ul>
