@@ -111,7 +111,7 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 <p>Postes 2026 : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054791501">avis du 3 septembre 2026</a>. Il manque les trois intitulés de Créteil et Villeneuve-Saint-Georges, les additifs des 5, 12 et 19 septembre, et peut-être d'autres postes de la fin de l'avis. L'avis écrit « CHU » pour Metz-Thionville, qui est un CHR : l'appli corrige.</p>
 <p>Postes 2023 : <a href="https://www.cng.sante.fr/sites/default/files/media/2023-09/SPRN2323488V_JORF%20n%C2%B00203_Texte%20n%C2%B0%2073_Pub%20EDH%2002-09-23.pdf">avis du 2 septembre 2023</a>, relevé par extraction automatique, sans contrôle ligne à ligne.</p>
 <p>Carrière : <a href="https://www.fhf.fr/sites/default/files/2025-12/d%C3%A9cret%202025-1144%20statut%20corps%20DH.pdf">décret n° 2025-1144</a>, articles 5, 14 et 15 ; <a href="https://bulletins-officiels.social.gouv.fr/sites/textes-officiels/files/2026-08/SFHN2620791N.pdf">note d'information SFHN2620791N</a> pour la mobilité ; <a href="https://www.chfo.org/votre-metier/presentation-du-metier-de-directeur-dhopital/directeur-dhopital-mon-statut-mes-droits/dh-sur-emploi-fonctionnel/">fiche du CHFO</a> pour les emplois fonctionnels. Les dates sont calculées au plus tôt, sans reprise de services antérieurs. À faire confirmer par le CNG.</p>
-<p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Le classement place ensuite les villes de plus de 100 000 habitants, puis les autres. Les duels portent sur ces deux premiers groupes.</p>
+<p>Grande ville : commune de plus de 200 000 habitants (population officielle Insee) et ses alentours, dans un rayon de 15 km, ou 25 km pour Paris. Le classement place ensuite les villes de plus de 100 000 habitants, puis les autres. Les duels portent sur ces deux premiers groupes, complétés par des postes d'autres villes pour les fonctions qui y ont moins de cinq postes.</p>
 <p>Le classement par fonction, les questions d'entretien et le calcul des préférences sont propres à l'appli. Le classement reflète vos goûts, pas vos chances d'obtenir un poste ni la qualité d'un établissement.</p></details></div></section>
 </main>
 <div id="etat" role="status" hidden></div>
@@ -353,13 +353,24 @@ const Modele=(()=>{
       D.forEach((d,k)=>{const p=sig(dot(w,d)),q=p*(1-p),e=obs[k].y-p;for(let i=0;i<n;i++)if(d[i]){g[i]+=e*d[i];for(let j=0;j<n;j++)H[i][j]+=q*d[i]*d[j]}});
       C=inv(H);const s=C.map(r=>dot(r,g));w=w.map((x,i)=>x+s[i]);if(Math.max(...s.map(Math.abs))<1e-6)break}
     return{w,C,score:p=>dot(w,vec(p)),proba:(a,b)=>sig(dot(w,vec(a))-dot(w,vec(b))),
+      // gain attendu sur les seules fonctions, pour les départager plus vite
+      infoF:(a,b)=>{const x=vec(a),y=vec(b),d=x.map((z,i)=>z-y[i]),p=sig(dot(w,d)),q=p*(1-p),c=C.map(r=>dot(r,d));let s=0,m=0;for(let i=0;i<8;i++)m+=c[i]/8;for(let i=0;i<8;i++)s+=(c[i]-m)**2;return q*s/(1+q*dot(d,c))},
       info:(a,b)=>{const x=vec(a),y=vec(b),d=x.map((z,i)=>z-y[i]),p=sig(dot(w,d));return p*(1-p)*dot(d,C.map(r=>dot(r,d)))}}}
   // un duel sur trois est tiré au hasard : lui seul sert à mesurer la fiabilité
   function paire(m,L,vus,n,rnd=Math.random){
     const t=()=>{let a,b,k=0;do{a=L[rnd()*L.length|0];b=L[rnd()*L.length|0]}while((a==b||a.i==b.i&&a.v==b.v||vus.has([a.id,b.id].sort().join()))&&++k<200);return[a,b]};
     if(n%3==2)return{p:t(),c:1};
-    let best,s=-1;for(let i=0;i<150;i++){const p=t(),z=m.info(...p);if(z>s){s=z;best=p}}return{p:best,c:0}}
-  return{F,T,noms,vec,km,ajuste,paire,regle:(r,p)=>{R=r;ref=p}}
+    let best,s=-1;for(let i=0;i<150;i++){const p=t(),z=n%3==1?m.info(...p):m.infoF(...p);if(z>s){s=z;best=p}}return{p:best,c:0}}
+  // chances que chaque fonction soit la première (un) ou parmi les trois premières (trois), par tirages dans la loi a posteriori
+  function chances(m){
+    const L=[];for(let i=0;i<8;i++){L.push([]);for(let j=0;j<=i;j++){let v=m.C[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];L[i][j]=i==j?Math.sqrt(Math.max(v,1e-9)):v/L[j][j]}}
+    let s=12345;const u=()=>(s=(s*1664525+1013904223)%4294967296)/4294967296,g=()=>Math.sqrt(-2*Math.log(u()+1e-12))*Math.cos(6.2832*u());
+    const un=Array(8).fill(0),trois=Array(8).fill(0),N=2000;
+    for(let t=0;t<N;t++){const z=F.map(g),x=F.map((_,i)=>{let a=m.w[i];for(let j=0;j<=i;j++)a+=L[i][j]*z[j];return a}),o=F.map((_,i)=>i).sort((a,b)=>x[b]-x[a]);un[o[0]]++;o.slice(0,3).forEach(i=>trois[i]++)}
+    return F.map((f,i)=>({f,un:un[i]/N,trois:trois[i]/N})).sort((a,b)=>b.un-a.un)}
+  // postes proposés en duel : la zone choisie, complétée ailleurs pour les fonctions qui y ont moins de cinq postes
+  const reserve=(L,g)=>{const n={};L.forEach(p=>{if(p.g>=g)n[p.f]=(n[p.f]||0)+1});return L.filter(p=>p.g>=g||(n[p.f]||0)<5)};
+  return{F,T,chances,reserve,noms,vec,km,ajuste,paire,regle:(r,p)=>{R=r;ref=p}}
 })();
 
 </script>
@@ -395,7 +406,7 @@ function ecrit(k,v){
   marque(k,1);local();if(!col)return;
   file[k]=(file[k]||Promise.resolve()).then(()=>v===null?col.doc(k).delete():col.doc(k).set(v)).then(()=>{marque(k,0);alerte("")},()=>alerte("Enregistrement impossible. Vos réponses restent sur cet appareil."));
 }
-const reg=()=>E.reglages||{},mode=()=>+(reg().villes??2),reserve=()=>mode()==3?L.filter(p=>p.g==2):mode()?L.filter(p=>p.g):L;
+const reg=()=>E.reglages||{},mode=()=>+(reg().villes??2),reserve=()=>mode()?Modele.reserve(L,mode()==3?2:1):L;
 const duels=()=>Object.keys(E).filter(k=>k.startsWith("d_")).map(k=>({k,...E[k]})).filter(d=>ID[d.a]&&ID[d.b]).sort((a,b)=>a.k<b.k?-1:1);
 const poste=id=>E["p_"+id]||{};
 const suivis=()=>L.filter(p=>poste(p.id).suivi);
@@ -480,15 +491,16 @@ function vProfil(){
   const n=duels().length,v=$("pv");
   if(!assez()){v.innerHTML=`<div class="verdict"><p>Encore ${10-n} duel${10-n>1?"s":""} avant un premier résultat</p></div><p style="margin-top:20px"><a class="bt" style="display:inline-block;text-decoration:none" href="#duels">Reprendre les duels</a></p>`;return}
   const N=Modele.noms(),w=Object.fromEntries(N.map((k,i)=>[k,M.w[i]])),mf=Modele.F.reduce((s,k)=>s+w["f:"+k],0)/8;
-  const choisi=[...Modele.F].sort((a,b)=>w["f:"+b]-w["f:"+a]).slice(0,3),dit=reg().dit||[];
+  const vues={};duels().forEach(d=>new Set([ID[d.a].f,ID[d.b].f]).forEach(f=>vues[f]=(vues[f]||0)+1));
+  const H0=Modele.chances(M),H1=H0.filter(h=>vues[h.f]>2),H=H1.length>2?H1:H0,T3=[...H].sort((a,b)=>b.trois-a.trois).slice(0,3),dit=reg().dit||[];
   const mt=(w["t:CHU"]+w["t:CH"]+w["t:PSY"])/3,ville=reg().ville||"Paris";
   const B=[...Modele.F.map(k=>[FAM[k],w["f:"+k]-mf]),...Modele.T.map(k=>[TYP[k],w["t:"+k]-mt]),[`Loin de ${ville} (250 km de plus)`,w.dist],["Poste d'adjoint à un directeur",w.adj],["Grande ville",w.gv]].sort((a,b)=>b[1]-a[1]);
   const mx=Math.max(.6,...B.map(b=>Math.abs(b[1]))),pa=paris(),t=rang[0];
-  const net=k=>{const c=N.map(q=>q.startsWith("f:")?(q=="f:"+k?1:0)-1/8:0);let v=0;c.forEach((a,i)=>c.forEach((b,j)=>v+=a*b*M.C[i][j]));return(w["f:"+k]-mf)/Math.sqrt(v)>1.28};
-  const surs=choisi.filter(net),ecart=surs.filter(k=>!dit.includes(k)),L3=a=>a.map(k=>FAM[k]).join(" ; ");
-  const ph=!surs.length?"Aucune fonction ne se détache nettement pour l'instant":n<30?`Tendance : ${L3(surs)}. À confirmer avec ${30-n} duel${30-n>1?"s":""} de plus`:ecart.length&&dit.length?`Vous n'aviez pas cité : ${L3(ecart)}`:`Vos choix confirment : ${L3(surs)}`;
+  const [h1,h2,h3]=H.map(h=>FAM[h.f]),sur=x=>Math.min(9,Math.max(1,Math.round(x*10)));
+  const ph=H[0].un>=.6?`${h1} : la fonction se détache`:H[0].un+H[1].un>=.6?`Ça se joue entre ${h1} et ${h2}`:`Pour l'instant, plutôt ${h1}, puis ${h2} et ${h3}`;
   v.innerHTML=`<div class="verdict"><p>${esc(ph)}</p></div>
-  ${dit.length?`<h2>Dit et choisi</h2><div class="deux"><div><h3>Vous aviez dit</h3><ul>${dit.map(k=>`<li>${FAM[k]}</li>`).join("")}</ul></div><div><h3>Vous choisissez</h3><ul>${choisi.map(k=>`<li>${FAM[k]}${surs.includes(k)?"":" (à confirmer)"}</li>`).join("")}</ul></div></div>`:""}
+  ${dit.length?`<h2>Dit et choisi</h2><div class="deux"><div><h3>Vous aviez dit</h3><ul>${dit.map(k=>`<li>${FAM[k]}</li>`).join("")}</ul></div><div><h3>Vous choisissez</h3><ul>${T3.map(h=>`<li>${FAM[h.f]} (${sur(h.trois)} chances sur 10)</li>`).join("")}</ul></div></div>`:""}
+  ${dit.length?"<p style=\"margin-top:12px\">Les chances sont celles de faire partie de vos trois fonctions préférées. Elles se précisent avec les duels. Une fonction compte à partir de trois duels.</p>":""}
   <h2>Ce qui pèse</h2>${B.map(([t,x])=>{const l=Math.abs(x)/mx*50;return `<div class="barre"><span>${esc(t)}</span><div role="img" aria-label="${x>0?"attire":"repousse"}"><i class="${x<0?"moins":""}" style="width:${l}%;left:${x<0?50-l:50}%"></i></div></div>`}).join("")}<p>Bleu : attire. Rouge : repousse.</p>
   <h2>Vos dix premiers</h2><div id="mur">${plan()}</div><ul style="margin-top:6px">${rang.slice(0,10).map(carte).join("")}</ul>
   <h2 id="amis">Avec vos amis</h2><div id="am"></div>
