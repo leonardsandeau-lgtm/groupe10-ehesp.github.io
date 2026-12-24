@@ -271,6 +271,33 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .a1phot{--q1:#8f8e88;--q2:#7a7973;--tr:#cfd6e2}.a1phot .mer{fill:#5f9cc0}.a1phot .phare,.a1phot .halo,.a1phot .sil{opacity:0}.a1phot .etg{fill:none;stroke:#262624;stroke-opacity:.16}
 .a1hop text[data-n]{paint-order:stroke;stroke-width:5px;stroke-linejoin:round}
 .a1hop{flex:none}.leger .a1vag,.leger .a1nua,.leger .a1ois,.leger .a1vent,.leger .a1chute,.leger .a1pluie,.leger .a1helice,.leger .a1fumT,.leger .led,.leger .phare,.leger .a1sol,.leger .a1nav1,.leger .a1nav2{animation:none!important}.leger .a1chute,.leger .a1pluie{display:none}.a1hop *{transition-duration:.5s}
+.a1hop [data-w][data-c=p]{fill:#e0752d}.a1hop [data-w][data-c=p]+.sil{opacity:.75}.a1hop .mq{font:800 14px/1 Jost,sans-serif;stroke:none}
+.a1ond{animation:a1ond 1.8s linear infinite}@keyframes a1ond{0%,100%{opacity:.1}40%{opacity:1}}.a1ham{animation:a1ham 3.4s ease-in-out infinite alternate}@keyframes a1ham{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}.a1hop .a1zz{font:800 13px/1 Jost,sans-serif;fill:#23479a;animation:a1zz 2.7s linear infinite}@keyframes a1zz{from{transform:none;opacity:1}to{transform:translate(13px,-26px);opacity:0}}
+.a1att .j1,.a1att .j2{animation-duration:1.6s}.a1mar{animation:a1mar .5s ease-in infinite alternate;transform-origin:5px -11px}@keyframes a1mar{from{transform:rotate(-20deg)}to{transform:rotate(42deg)}}
+.a1fou{animation:a1fou .8s ease-out both}@keyframes a1fou{from{transform:translate(calc(var(--x)*3.4),70px);opacity:0}to{transform:translate(var(--x),var(--y))}}.a1ru1{animation:a1ru1 .6s 1.2s ease-in both;transform-origin:-32px -15px}.a1ru2{animation:a1ru2 .6s 1.2s ease-in both;transform-origin:32px -15px}@keyframes a1ru1{to{transform:rotate(80deg) scaleX(.6)}}@keyframes a1ru2{to{transform:rotate(-80deg) scaleX(.6)}}
+.a1con{animation:a1con 2.1s cubic-bezier(.2,.8,.6,1) both;opacity:0}@keyframes a1con{0%{transform:none;opacity:1}35%{transform:translate(calc(var(--x)*.7),var(--h)) rotate(200deg);opacity:1}100%{transform:translate(var(--x),70px) rotate(620deg);opacity:0}}
+.a1ina{position:absolute;left:0;right:0;bottom:0;border:0;background:#c22d25;color:#fff;text-align:left;padding:14px 16px;display:grid;gap:4px;z-index:4;animation:a1monte .4s both;line-height:1.3;font-size:16px}.a1ina strong{font:800 26px/1 Jost,sans-serif}
+.leger .a1ond,.leger .a1ham,.leger .a1zz,.leger .a1mar{animation:none}
+@media(min-width:1000px){.a1ina{padding:22px 26px;font-size:19px}.a1ina strong{font-size:38px}}
+/* tour par tour */
+.a1.tour .a1vif{display:none}.a1.tour.vcarte .a1vif{display:flex;flex:1;min-height:0}.a1.tour.vcarte .a1cote{flex:none}.a1.tour.vcarte .a1pan{display:none}.a1.tour .a1vue,.a1.passe .a1vue{flex:1;min-height:0;position:relative;overflow:hidden}.a1.passe .a1vif{display:flex;flex:1;min-height:0}.a1.passe .a1cote,.a1.passe .a1voir,.a1.passe .a1zo,.a1.passe .a1ent{display:none}
+.a1val{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#262624;color:#fff;padding:8px 8px 8px 14px;flex:none}.a1val>div{display:grid;gap:5px;font-size:14px;font-weight:600}.a1val .a1dj i,.a1val .a1dj{border-color:#fff}.a1val>button{border:0;background:#f0b91e;color:#262624;min-height:56px;font:800 19px/1.1 Jost,sans-serif;padding:0 14px}
+.a1fil[hidden]{display:none}.a1.tour .a1fil{min-height:0;padding:9px 14px}
+.a1ver{background:#152a63;color:#fff;padding:16px 14px 14px;display:grid;gap:12px}.a1ver p{margin:0;font:700 21px/1.25 Jost,sans-serif}.a1ver button{border:0;background:#fff;color:#152a63;min-height:48px;font-weight:800;font-size:17px;justify-self:start;padding:0 18px}
+.a1tab{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;margin:0 -3px;width:calc(100% + 6px)}.a1tab caption{text-align:left;font:800 20px/1.2 Jost,sans-serif;padding:4px 3px 6px}.a1tab th{font-size:13px;font-weight:700;padding:2px;text-align:left}.a1tab thead th:not(:first-child){text-align:center}.a1tab th:first-child{width:25%}.a1tab tbody button{border:0;background:var(--c);color:#fff;font:800 15px/1.1 Jost,sans-serif;width:100%;min-height:62px;padding:0 6px;text-align:left}.a1tab tr:nth-child(3) button{color:#262624}.a1tab td{padding:6px 2px 5px;text-align:center;vertical-align:middle;line-height:1.05}.a1tab td b{font:800 21px/1 Jost,sans-serif}.a1tab td small{font-size:12.5px;font-weight:600}.a1tab td em{display:block;font-style:normal;margin-top:5px}.a1tab td em i{font-style:normal;font-size:12.5px;font-weight:700;padding:2px 5px;background:#fff;color:#262624}.a1pan .a1tab em{color:inherit;font-size:12.5px}.a1tab .to td,.a1tab .to th{background:var(--beton)}.a1tab .to th{padding-left:7px}
+.a1tab .ok{background:#cfe6da;color:#12402d}.a1tab .mo{background:#f7dc8b;color:#262624}.a1tab .fo{background:#e0752d;color:#1c1c1a}.a1tab .gr{background:#c22d25;color:#fff}.a1tab .nu{background:var(--clair)}.a1tab em.ok,.a1tab em.mo,.a1tab em.fo,.a1tab em.gr,.a1tab em.nu{background:none}.a1tab em.gr i{background:#8f1f19;color:#fff}.a1tab em.fo i{background:#a84f12;color:#fff}.a1tab em.ok i{background:#197754;color:#fff}.a1tab em.mo i{background:#fff4cf}
+.a1cinq{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.a1cinq>div{background:var(--clair);padding:8px;display:grid;gap:3px}.a1cinq span{font-size:13px}.a1cinq b{font:800 25px/1 Jost,sans-serif}.a1pan .a1cinq em.ha{color:#12603f}.a1pan .a1cinq em.ba{color:#a8241d}
+.a1men{display:grid;gap:4px}.a1men>div{padding:11px 13px;display:grid;gap:4px;line-height:1.35;font-size:15px;background:#f7dc8b;color:#262624}.a1men .va{background:#c22d25;color:#fff}.a1men .bo{background:#cfe6da;color:#12402d}.a1men strong{font:700 17px/1.2 Jost,sans-serif}.a1av1{margin:0;padding:11px 13px;background:#f7dc8b;color:#262624;line-height:1.35;font-size:15px}.a1av1.va{background:#c22d25;color:#fff}
+.a1ave{display:grid;gap:3px}.a1ave li{display:grid;grid-template-columns:112px 1fr;gap:10px;background:var(--clair);padding:10px 12px;line-height:1.3;font-size:15px}
+.a1.tour .a1ju>div{padding:7px 10px 17px}.a1.tour .a1ju i{height:11px}.a1ju i.ok{background:#197754}.a1ju i.mo{background:#f0b91e}.a1ju i.fo{background:#e0752d}.a1ju i.gr{background:#c22d25}.a1ju u{position:absolute;bottom:0;width:4px;height:17px;background:var(--fer);margin-left:-2px}
+.a1pq{border:0;background:var(--beton);color:var(--fer);min-height:48px;font-weight:700}.a1et{display:flex;flex-wrap:wrap;gap:4px}.a1et i{font-style:normal;font-size:13px;font-weight:700;background:#d2d1cc;color:#262624;padding:2px 6px}.a1et i.bien{background:#197754;color:#fff}.a1et i.mal{background:#a8241d;color:#fff}.a1pan .a1act button{justify-content:flex-start;gap:7px}.a1act .a1px{padding:0}
+.a1cap{position:absolute;left:0;right:0;bottom:0;background:#152a63;color:#fff;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.a1cap strong{font:800 30px/1 Jost,sans-serif}.a1cap p{margin:0;grid-column:1/-1;min-height:46px;font-size:17px;line-height:1.35}.a1cap button{border:0;background:#fff;color:#152a63;min-height:44px;padding:0 16px;font-weight:700;grid-row:1;grid-column:2}.a1bar{grid-column:1/-1;height:12px;background:#0a1536}.a1bar i{display:block;height:100%;width:0;background:#f0b91e}.a1.passe .a1ina{z-index:6;padding-bottom:26px}
+.a1cr{padding:20px 16px 34px;display:grid;gap:14px;align-content:start;max-width:820px;width:100%;margin:0 auto}.a1cr h2{margin:0;font-size:33px;line-height:1.05}.a1cr h3{margin:8px 0 0;font-size:22px}.a1cq{display:grid;gap:4px}.a1cq li{display:grid;grid-template-columns:46px 1fr;background:var(--clair);animation:a1monte .4s both}.a1cq li>i{display:block;height:100%}.a1cq li>svg{width:46px;height:46px}.a1cq li>div{padding:11px 13px}.a1cq p{margin:0;line-height:1.35;font-size:16.5px}.a1cq b{font:700 15px/1.2 Jost,sans-serif}.a1cq li.m{background:#f4d5d2;color:#3d0f0c}.a1cq li.g{background:#cfe6da;color:#12402d}
+.a1dec{display:grid;grid-template-columns:1fr 1fr;gap:4px}.a1dec p{margin:0;padding:11px 12px;font-weight:700;line-height:1.3;font-size:15px;background:#197754;color:#fff}.a1dec p.m{background:#a8241d}.a1pqe{margin:0;background:#f7dc8b;color:#262624;padding:12px 14px;line-height:1.35}.a1cre{display:grid;gap:2px;font-size:16px}.a1cre b{display:inline-block;min-width:32px;font-family:Jost,sans-serif;font-size:19px}
+@media(max-width:999px){#a1 .a1ong button{font-size:14px}}
+@media(min-width:1000px){.a1.tour{grid-template-columns:minmax(0,1fr) 560px}.a1.tour .a1vif{display:flex}.a1.passe{display:flex!important}.a1bc{display:none}.a1tab td b{font-size:24px}.a1tab th{font-size:14px}.a1val{padding:12px 12px 12px 22px}.a1cap{padding:22px 28px}}
+.a1tab .to b{font-size:18px}.a1tab .to small{font-size:11px}.a1tab .to em i{padding:2px 3px;font-size:11.5px;white-space:nowrap}
+.a1tab .to small{white-space:nowrap}.a1tab .to td b{letter-spacing:-.03em}
 </style>
 <section id="annee" hidden><div id="a1" class="a1"></div></section>
 
@@ -3326,28 +3353,29 @@ codage:["Codage avec le DIM",12,2,3,1,0,"victor","roche","Chaque séjour est mie
 const TER=[["med",-5.6,1.5],["med",1.5,-5.6],["urg",12,-5.6],["urg",18.6,1.5],["ger",-5.6,12],["ger",1.5,18.6],["blo",18.6,12],["blo",12,18.6]];
 /* candidats : [qui, combien, fatigue apportée, semaines d'attente, fidélité, services où ils excellent, mot] */
 const CD=[
-["Quatre amies, même promotion",4,0,3,.6,"","Elles veulent rester ensemble."],
-["Trois aides-soignantes d'une clinique qui ferme",3,0,1,1,"ger","Elles peuvent commencer lundi."],
-["Un couple d'infirmiers de Lille",2,0,4,1.2,"","Ils cherchent un logement et une école."],
-["Deux infirmiers de bloc",2,0,4,1,"blo","Le privé leur propose plus."],
-["Trois jeunes diplômés pressés",3,0,2,.4,"urg","Ils veulent tout voir, vite."],
-["Deux aides-soignants de nuit",2,0,2,1.3,"ger","La nuit, ils connaissent."],
-["Une ancienne qui revient",1,0,1,1.8,"med","Partie il y a trois ans. Elle sait où sont les clés."],
-["Deux infirmières de pompiers",2,0,3,1,"urg","Rien ne les surprend."],
-["Trois reconversions, ex-usine",3,0,4,1.3,"ger","Ils portent, ils écoutent, ils apprennent."],
-["Deux temps partiels",2,0,2,1.4,"med","Jamais le mercredi."],
-["Quatre contrats d'un an",4,0,2,.3,"","Ils seront partis avant que vous sachiez leurs prénoms."],
-["Une infirmière formatrice",1,0,3,1.6,"med","Elle fait grandir les autres."],
-["Trois infirmiers du bout du département",3,0,3,.9,"med","Une heure de route, matin et soir."],
-["Deux instrumentistes",2,0,3,1.1,"blo","Ils travaillent en musique."]];
-const etat=(libre)=>({k:libre?200:260,x:{P:62,E:50,D:50,J:50},dette:4212,t:0,q:0,sal0:0,PJ:{},cand:[],att:[],inc:[],dem:[],F:{odile:56,roche:52,victor:54},courbe:[],tarif:1,indice:0,ifaq:5,ligne:{},cum:{t2a:0},vus:[],greve:0,greveW:-9,part:0,entre:0,libre:libre?1:0,
+["4 infirmières",4,0,3,.6,"","Même promotion. Elles veulent rester ensemble."],
+["3 aides-soignantes",3,0,1,1,"ger","Leur clinique ferme. Elles sont libres tout de suite."],
+["2 infirmiers",2,0,4,1.2,"","Un couple de Lille. Ils cherchent aussi un logement."],
+["2 infirmiers de bloc",2,0,4,1,"blo","Une clinique privée leur propose plus."],
+["3 jeunes diplômés",3,0,2,.4,"urg","Ils veulent tout voir, vite."],
+["2 aides-soignants de nuit",2,0,2,1.3,"ger","Dix ans de nuits. Ils savent faire."],
+["1 infirmière expérimentée",1,0,1,1.8,"med","Partie il y a trois ans, elle veut revenir."],
+["2 infirmières venues du privé",2,0,3,1,"urg","Elles ont l'habitude de l'urgence."],
+["3 aides-soignants en reconversion",3,0,4,1.3,"ger","Ils travaillaient en usine. Ils pensent rester longtemps."],
+["2 infirmières à temps partiel",2,0,2,1.4,"med","Jamais le mercredi."],
+["4 infirmiers, contrats d'un an",4,0,2,.3,"","Ils repartiront à la fin du contrat."],
+["1 infirmière formatrice",1,0,3,1.6,"med","Elle forme les autres."],
+["3 infirmiers",3,0,3,.9,"med","Ils habitent à une heure de route."],
+["2 aides de bloc",2,0,3,1.1,"blo","Elles connaissent déjà le chirurgien."]];
+const etat=libre=>{const N=etat0(libre),C=JSON.parse(JSON.stringify(N));C.w=2;for(let i=0;i<63;i++){pas(C);if(C.t>=21)C.t=0}UK.forEach(u=>{N.U[u].p=C.U[u].p;N.U[u].load=C.U[u].load;N.U[u].pres=C.U[u].pres});N.sej=C.sej;N.mm=C.mm;return N};
+const etat0=(libre)=>({k:libre?200:260,x:{P:62,E:50,D:50,J:50},dette:4212,t:0,q:0,sal0:0,mo:1,al:{tarif:pio([-.004,0,0,.006,.01]),indice:R()<.6,eco:R()<.7,degel:R()<.55},PJ:{},cand:[],att:[],inc:[],dem:[],F:{odile:56,roche:52,victor:54},courbe:[],tarif:1,indice:0,ifaq:5,ligne:{},cum:{t2a:0},vus:[],greve:0,greveW:-9,part:0,entre:0,libre:libre?1:0,
   U:Object.fromEntries(UK.map(u=>{const d=D0[u];return[u,{c:d[0],o:d[1],a:u=="ger"?.13:.09,us:u=="ger"?60:44,cap:d[2],p:d[2]*.86,li:0,lif:0,renf:0,vu:0,load:1,fid:1}]}))});
 const on=(N,id)=>N.PJ[id]&&N.PJ[id].ok?1:0,fx=(N,id,u)=>on(N,id)?(PJ[id][5]?(TER[N.PJ[id].pl][0]==u?1.7:.7):1):0;
 const base=UK.reduce((s,u)=>s+D0[u][1],0),tete=N=>UK.reduce((s,u)=>s+N.U[u].o,0);
 const saison=w=>{const s=(w-1)%52+1;return s<10||s>49?"hiver":s<23?"printemps":s<36?"ete":"automne"};
 const grippe=w=>{const s=(w-1)%52+1;return s>=4&&s<=8||s>=50?1:0},chaud=w=>{const s=(w-1)%52+1;return s>=29&&s<=32?1:0},conges=w=>{const s=(w-1)%52+1;return s>=27&&s<=35?1:0};
 const ouverts=(N,u)=>Math.max(4,N.U[u].cap-N.U[u].li-(u=="blo"&&N.F.roche<25?8:0));
-const besoin=(N,u)=>Math.max(N.U[u].p,ouverts(N,u)*.6)*D0[u][0]*.9/D0[u][2]*(on(N,"douze")?.955:1)*(1-.03*on(N,"maq"))*(1-.01*on(N,"logi"));
+const besoin=(N,u)=>Math.max(N.U[u].p,ouverts(N,u)*.6)*D0[u][0]*.9/D0[u][2]*(on(N,"douze")?.955:1)*(1-.03*on(N,"maq"))*(1-.01*on(N,"logi"))*(N.libre?.965:1);
 const propres=(N,u)=>{const q=N.U[u];return q.o*(1-q.a)*(conges(N.w)?.88:1)*(N.greve>0?.72:1)};
 function presents(N){ // l'équipe de remplacement va là où il manque du monde
   const p={};UK.forEach(u=>p[u]=propres(N,u)+N.U[u].renf);let r=on(N,"pool")?6:0;N.poolou={};
@@ -3357,7 +3385,7 @@ const TF={urg:.056,med:1.72,ger:2.7,blo:.86}; // recette moyenne par passage ou 
 const AILE={urg:6,med:10,ger:10,blo:6};
 function budget(N){const s=N.sej||{},n=N.nsej||1,c=N.tarif*(1+.03*on(N,"codage"));const t2a=UK.reduce((a,u)=>a+(s[u]??REF[u])*TF[u]*c,0);
   const ent=Object.keys(N.PJ).reduce((a,i)=>a+(on(N,i)?PJ[i][4]:0),0),int=UK.reduce((a,u)=>a+N.U[u].renf*2.4,0);
-  const R={t2a,migac:60-(N.eco||0),ifaq:N.ifaq,fir:6,autres:62},C={t1:tete(N)*.95*(1+N.indice)+58,int,t2:52+t2a*.13,t3:42+ent,t4:27};
+  const R={t2a,migac:(N.libre?64:60)-(N.eco||0),ifaq:N.ifaq,fir:6,autres:62},C={t1:tete(N)*.95*(1+N.indice)+58,int,t2:52+t2a*.13,t3:42+ent,t4:27};
   const r=Object.values(R).reduce((a,b)=>a+b),d=Object.values(C).reduce((a,b)=>a+b);return{R,C,r,d,res:r-d}}
 const REF={urg:213,med:61,ger:28,blo:71};
 const flux=N=>budget(N).res;
@@ -3366,7 +3394,7 @@ function pas(N){ // huit heures
   const lib={med:0,ger:0};
   UK.forEach(u=>{const q=N.U[u],d=D0[u];q.load=besoin(N,u)/Math.max(1,p[u]);q.pres=p[u];
     let ar=d[4]*(u=="urg"?(h==2?.53:1.18)*(1+.13*grippe(N.w)+.12*chaud(N.w)):u=="ger"?1+.12*grippe(N.w)+.2*chaud(N.w):u=="blo"?(j>4?0:h==2?0:2.1):1);if(on(N,"jour"))ar*=u=="blo"?1.14:u=="med"?.93:1;
-    if(u=="urg")ar*=N.urgX||1;if(u=="blo"&&N.chir>N.w)ar*=.62;if(u!="urg")ar*=1+(N.x.P-62)*.0052;ar*=(.8+.4*R())*(1+Math.min(N.w,60)*.0009);const place=ouverts(N,u);const s=q.p/d[3]/(1+Math.max(0,q.load-1)*1.3)*(u=="blo"&&on(N,"jour")?1.2:1)*(1+.07*fx(N,"sortie",u));q.p-=s;N.sj??={urg:0,med:0,ger:0,blo:0};N.sj[u]+=s;
+    if(u=="urg")ar*=N.urgX||1;if(u=="blo"&&N.chir>N.w)ar*=.62;if(u!="urg")ar*=1+(N.x.P-62)*.0052;ar*=(1+Math.min(N.w,60)*.0009);const place=ouverts(N,u);const s=q.p/d[3]/(1+Math.max(0,q.load-1)*1.3)*(u=="blo"&&on(N,"jour")?1.2:1)*(1+.07*fx(N,"sortie",u));q.p-=s;N.sj??={urg:0,med:0,ger:0,blo:0};N.sj[u]+=s;
     if(u=="urg"){N.adm=s*.225;q.p+=ar}else{const v=Math.max(0,place-q.p),e=Math.min(ar,v);q.p+=e;lib[u]=place-q.p}
     N.pass=(N.pass||0)+ar});
   let a=N.adm+N.q;const m=Math.min(a*.76,Math.max(0,lib.med)),g=Math.min(a*.24,Math.max(0,lib.ger));N.U.med.p+=m;N.U.ger.p+=g;a-=m+g;
@@ -3378,50 +3406,64 @@ function pas(N){ // huit heures
     const ca=.05+.018*grippe(N.w)+Math.pow(q.us/100,1.6)*.24-.018*on(N,"plan")-.01*on(N,"prime")-.022*on(N,"retour")-.008*fx(N,"creche",u)+.01*on(N,"douze");q.a+=(ca-q.a)*.035;q.a=bn(q.a,.03,.4);
     if(d>0)N.dette+=(besoin(N,u)-p[u])*1.15*(on(N,"logi")?.5:1);
     const pd=(.007+Math.max(0,q.us-54)/100*.11)/q.fid*(1-.28*fx(N,"creche",u))*(1-.35*on(N,"loge"))*(1+N.dette/40000)*(on(N,"prime")?.8:1)*(N.x.D<30?1.3:1);
-    if(R()<pd){q.o--;N.part++;ev.push(["part",u])}
+    q.dep=(q.dep||0)+pd;if(q.dep>=1){q.dep--;q.o--;N.part++;ev.push(["part",u])}
     sL+=Math.max(0,l-.97);sU+=q.us});
   const tP=90-sL/4*150-N.q*1.1-li*.45,tE=112-sU/4*1.12;
   N.x.P=bn(N.x.P+(tP-N.x.P)*.013);N.x.E=bn(N.x.E+(tE-N.x.E)*.013);
   N.x.D=bn(N.x.D+(68-N.dette/190+(on(N,"plan")?6:0)+(on(N,"prime")?4:0)-N.x.D)*.0035);
   N.F.odile=bn(N.F.odile+(N.x.E*.5+N.x.P*.3+14-N.F.odile)*.004);N.F.roche=bn(N.F.roche+(N.x.P-N.q*2-N.F.roche)*.004);N.F.victor=bn(N.F.victor+(38+N.k*.18-N.F.victor)*.005);
   N.k+=flux(N)/21;if(N.greve>0)N.greve--;
-  N.t++;if(N.t>=21){N.sej=N.sj;N.sj=null;N.cum.t2a+=budget(N).R.t2a;N.pp??=N.x.P;N.ifaq+=(bn((N.x.P-38)/40,0,1.35)*7+bn((N.x.P-N.pp)*.12,0,3)-N.ifaq)*.25;if(N.w%12==0)N.pp=N.x.P}return ev}
-function lundi(N){ // ce qui arrive avec la nouvelle semaine. N.w est déjà la semaine qui commence
-  const ev=[];N.t=0;N.jet=4+(N.bonus||0);N.bonus=0;N.fait=[];
+  N.my??=Object.fromEntries(UK.map(u=>[u,[0,0,0]]));UK.forEach(u=>{const y=N.my[u];y[0]+=p[u]/21;y[1]+=N.U[u].load*Math.max(1,p[u])/21;y[2]+=N.U[u].p/21});
+  N.t++;if(N.t>=21){N.mm=N.my;N.my=null;N.sej=N.sj;N.sj=null;N.cum.t2a+=budget(N).R.t2a;N.pp??=N.x.P;N.ifaq+=(bn((N.x.P-38)/40,0,1.35)*7+bn((N.x.P-N.pp)*.12,0,3)-N.ifaq)*.25;if(N.w%12==0)N.pp=N.x.P}return ev}
+/* un tour : une semaine dans le trimestre, un mois dans l'année (4, 4 puis 5 semaines) */
+const tl=N=>N.libre?[4,4,5][(N.mo-1)%3]:1;
+function semaineS(N){ // ce qui arrive un lundi. N.w est déjà la semaine qui commence
+  const ev=[];N.t=0;
   UK.forEach(u=>{const q=N.U[u];if(q.renf){q.renfS=(q.renfS||1)-1;if(q.renfS<1)q.renf=0}});
   N.att=N.att.filter(([w,u,n,f])=>{if(w>N.w)return 1;const q=N.U[u];q.fid=bn((q.fid*q.o+f*n)/(q.o+n),.4,2);q.o+=n;N.entre+=n;ev.push(["arrive",u,n]);return 0});
   for(const i in N.PJ){const p=N.PJ[i];if(!p.ok&&p.f<=N.w){p.ok=1;ev.push(["pret",i]);if(i=="plan"||i=="prime")N.x.D=bn(N.x.D+4)}}
   if(on(N,"ecole")&&(N.w-N.PJ.ecole.f)%4==0){const u=[...UK].sort((a,b)=>N.U[b].load-N.U[a].load)[0];N.U[u].o+=3;N.entre+=3;ev.push(["ecole",u])}
   if(N.firA==N.w){const ok=N.x.D+N.x.P>92;if(ok)N.k+=30;ev.push(["fir",ok])}
-  const s=(N.w-1)%52+1;if(N.libre){ // la campagne tarifaire, le point d'indice, le dégel
-    if(s==2){const v=pio([-.004,0,0,.006,.01]);N.tarif*=1+v;ev.push(["tarif",v])}
-    if(s==27&&R()<.6){N.indice+=.012;ev.push(["indice"])}
-    if(s==20&&R()<.7){N.eco=5;ev.push(["eco"])}
+  const s=N.w;if(N.libre){
+    if(s==2){const v=N.al.tarif;N.tarif*=1+v;ev.push(["tarif",v])}
+    if(s==27&&N.al.indice){N.indice+=.012;ev.push(["indice"])}
+    if(s==20&&N.al.eco){N.eco=5;ev.push(["eco"])}
     if(s==14){N.urgX=1.13;ev.push(["cliniq"])}
     if(s==24){const ok=N.F.roche>=62;if(!ok)N.chir=N.w+9;ev.push(["chir",ok])}
     if(s==37){UK.forEach(u=>N.U[u].a=bn(N.U[u].a+.05,.03,.4));N.dette+=600;ev.push(["rentree"])}
     if(s==43){const ok=N.x.P>=72&&N.x.D>=45;N.ifaq=ok?14:1;N.k+=ok?20:0;N.x.E=bn(N.x.E+(ok?5:-7));ev.push(["cert",ok])}
-    if(s==49){const ok=R()<.55;if(ok)N.k+=Math.round(N.cum.t2a*.007);ev.push(["degel",ok,Math.round(N.cum.t2a*.007)])}}
-  const n=2+on(N,"creche")+on(N,"loge")+(N.x.E>60?1:0);N.cand=[];const l=CD.map((c,i)=>i);while(N.cand.length<n)N.cand.push(l.splice(R()*l.length|0,1)[0]);
-  N.dem=N.dem.filter(d=>{const m=DEM[d.i];if(m.ok(N,d)){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]+m.g):N.x.D=bn(N.x.D+m.g);if(m.k)N.k+=m.k;ev.push(["tenu",d.i]);N.tenues=(N.tenues||0)+1;return 0}
-    if(N.w>=d.f){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]-m.p):N.x.D=bn(N.x.D-m.p);ev.push(["rate",d.i]);return 0}return 1});
-  N.pro=null;if(N.w>=(N.libre?2:4)&&N.dem.length<2&&R()<.62){const c=DEM.map((m,i)=>i).filter(i=>!N.dem.some(d=>d.i==i)&&N.dern!==i&&DEM[i].si(N));if(c.length){N.pro=pio(c);N.dern=N.pro}}
-  if(N.libre&&N.x.D<26&&N.w-N.greveW>8){N.greve=9;N.greveW=N.w;ev.push(["greve"])}
+    if(s==49){const n=Math.round(N.cum.t2a*.007);if(N.al.degel)N.k+=n;ev.push(["degel",N.al.degel,n])}}
   return ev}
+/* d'où viennent les actions du tour : chaque point a une raison */
+const credits=N=>[[N.libre?5:3,"chaque tour"],...(N.x.E>=55?[[1,"les équipes vont assez bien (55 ou plus)"]]:[]),...(N.x.D>=55?[[1,"le dialogue est bon (55 ou plus)"]]:[]),...(N.F.odile>=60?[[1,"Odile Marchetti vous ouvre les services"]]:[]),...(N.tenu1?[[1,"une promesse tenue"]]:[]),...(N.rate1?[[-1,"une promesse oubliée"]]:[])];
+function tour(N){ // le nouveau tour commence : promesses, candidats, actions
+  const ev=[];N.fait=[];N.tenu1=N.rate1=0;
+  N.dem=N.dem.filter(d=>{const m=DEM[d.i];if(m.ok(N,d)){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]+m.g):N.x.D=bn(N.x.D+m.g);if(m.k)N.k+=m.k;ev.push(["tenu",d.i]);N.tenues=(N.tenues||0)+1;N.tenu1=1;return 0}
+    if(N.w>=d.f){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]-m.p):N.x.D=bn(N.x.D-m.p);ev.push(["rate",d.i]);N.rate1=1;return 0}return 1});
+  N.nint=UK.some(u=>N.U[u].renf)||N.dernint>=N.w-tl(N)-1&&N.dernint?(N.nint||0)+1:0;N.nbouge=0;
+  const n=2+on(N,"creche")+on(N,"loge")+(N.x.E>60?1:0);N.cand=[];N.ordre??=CD.map((_,i)=>i).sort(()=>R()-.5);while(N.cand.length<n){const c=N.ordre.shift();N.ordre.push(c);N.cand.push(c)}
+  N.pro=null;if(N.mo>=(N.libre?2:4)&&N.dem.length<2){const c=DEM.map((m,i)=>i).filter(i=>!N.dem.some(d=>d.i==i)&&!(N.demv||[]).slice(-3).includes(i)&&DEM[i].si(N));if(c.length){N.pro=c.sort((a,b)=>hF(N,DEM[a].q)-hF(N,DEM[b].q))[0];(N.demv??=[]).push(N.pro)}}
+  if(N.libre&&N.x.D<26&&N.w-N.greveW>8){N.greve=9;N.greveW=N.w;ev.push(["greve"])}
+  N.jet=Math.max(1,credits(N).reduce((a,c)=>a+c[0],0));return ev}
+const hF=(N,k)=>k=="nadia"?N.x.D:N.F[k];
+/* huit heures de plus. N.sem : semaines qui restent dans le tour */
+function avance(N){const ev=pas(N);if(N.t>=21){N.sem--;N.w++;N.t=0;if(!N.libre||N.w<=52)ev.push(...semaineS(N))}return ev}
+/* ce qui se passera si l'on valide maintenant. Le modèle n'a pas de hasard pendant le tour. */
+function prevoit(N){const C=JSON.parse(JSON.stringify(N));C.evs=[];C.sem=tl(C);while(C.sem>0)C.evs.push(...avance(C));C.res=C.k-N.k;return C}
 /* demandes des alliés : une promesse, une date */
 const DEM=[
 {q:"nadia",t:"Faites baisser la fatigue en gériatrie sous 52.",s:5,g:12,p:14,si:N=>N.U.ger.us>56,ok:N=>N.U.ger.us<52},
-{q:"nadia",t:"Ramenez les heures dues sous 3 000.",s:6,g:13,p:12,si:N=>N.dette>3600,ok:N=>N.dette<3000},
+{q:"nadia",t:"Ramenez la dette sociale sous 3 000 heures.",s:6,g:13,p:12,si:N=>N.dette>3600,ok:N=>N.dette<3000},
 {q:"nadia",t:"Ouvrez une salle de repos.",s:6,g:10,p:12,si:N=>!N.PJ.repos,ok:N=>!!N.PJ.repos},
 {q:"roche",t:"Plus personne sur un brancard en attendant un lit.",s:4,g:14,p:12,si:N=>N.q>1.5,ok:N=>N.q<.6},
 {q:"roche",t:"Rouvrez tous les lits.",s:3,g:12,p:10,si:N=>UK.some(u=>N.U[u].li),ok:N=>UK.every(u=>!N.U[u].li)},
 {q:"roche",t:"Je veux un bloc au complet : 34 agents.",s:6,g:12,p:8,si:N=>N.U.blo.o<33,ok:N=>N.U.blo.o>=34},
 {q:"victor",t:"Terminez avec 120 000 € en caisse.",s:5,g:14,p:12,k:15,si:N=>N.k<150&&N.k>60,ok:(N,d)=>N.w>=d.f&&N.k>=120},
-{q:"victor",t:"Pas un seul intérimaire pendant quatre semaines.",s:4,g:14,p:10,k:15,si:N=>UK.every(u=>!N.U[u].renf),ok:(N,d)=>N.w>=d.f&&(N.dernint||0)<d.d},
+{q:"victor",t:"Pas un seul nouvel intérimaire d'ici là.",s:4,g:14,p:10,k:15,si:N=>UK.every(u=>!N.U[u].renf),ok:(N,d)=>N.w>=d.f&&(N.dernint||0)<d.d},
 {q:"odile",t:"Trois agents de plus aux urgences.",s:6,g:12,p:10,si:N=>N.U.urg.o<46,ok:(N,d)=>N.U.urg.o>=d.v+3},
 {q:"odile",t:"Passez dans les quatre services.",s:4,g:12,p:8,si:N=>UK.filter(u=>N.w-N.U[u].vu>3).length>2,ok:(N,d)=>UK.every(u=>N.U[u].vu>=d.d)},
-{q:"odile",t:"Zéro départ, c'est possible : moins de deux en un mois.",s:4,g:12,p:6,si:N=>N.part>1,ok:(N,d)=>N.w>=d.f&&N.part-d.pa<2}];
-const promet=N=>{const i=N.pro;N.dem.push({i,f:N.w+DEM[i].s,d:N.w,v:N.U.urg.o,pa:N.part});N.pro=null};
+{q:"odile",t:"Presque aucun départ d'ici là : cinq au plus sur l'année, un seul sur le trimestre.",s:4,g:12,p:6,si:N=>N.part>1,ok:(N,d)=>N.w>=d.f&&N.part-d.pa<=(N.libre?5:1)}];
+const promet=N=>{const i=N.pro;let f=N.w,mo=N.mo;for(let k=0;k<(N.libre?DEM[i].s>=6?3:2:DEM[i].s);k++){f+=tl({libre:N.libre,mo});mo++}N.dem.push({i,f,m:mo,d:N.w,v:N.U.urg.o,pa:N.part});N.pro=null};
 const refuse=N=>{const m=DEM[N.pro];N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]-4):N.x.D=bn(N.x.D-3);N.pro=null};
 /* actions */
 const prixJ=(N,k)=>k=="visite"||k=="bouge"?N.F.odile<25?2:1:1;
@@ -3434,14 +3476,14 @@ function peut(N,k,v,w){const q=N.U[v];
 function fait(N,k,v,w){if(!peut(N,k,v,w))return 0;const q=N.U[v];
   if(k=="ferme"){q.li=AILE[v];N.x.P=bn(N.x.P-2);N.F.roche=bn(N.F.roche-4);return 1}
   if(k=="ouvre"){q.li=0;N.F.roche=bn(N.F.roche+2);return 1}
-  if(k=="interim"){q.renf+=3;q.renfS=2;N.dernint=N.w;N.F.victor=bn(N.F.victor-4);return 1}
+  if(k=="interim"){q.renf+=3;q.renfS=N.libre?tl(N):2;N.dernint=N.w;N.F.victor=bn(N.F.victor-4);return 1}
   N.jet-=prixJ(N,k);
   if(k=="visite"){q.us=bn(q.us-3,5);q.vu=N.w;N.x.D=bn(N.x.D+1.6*(1-N.x.D/95));N.x.E=bn(N.x.E+.5);N.fait.push("v"+v)}
   if(k=="heures"){N.k-=18;N.dette-=800;N.x.D=bn(N.x.D+3.5);N.F.victor=bn(N.F.victor-2)}
   if(k=="fir"){N.fir=N.w;N.firA=N.w+3}
   if(k=="ac"){N.ac=N.w;N.k+=70;N.gel=N.w+4;N.x.D=bn(N.x.D-7);N.F.victor=bn(N.F.victor+8)}
   if(k=="josiane"){N.fait.push("j");N.pr=N.w+1}
-  if(k=="bouge"){q.o-=2;N.U[w].o+=2;N.U[w].us=bn(N.U[w].us-1);const d=on(N,"plan")?4:1.5;q.us=bn(q.us+2);N.x.D=bn(N.x.D-d);N.x.E=bn(N.x.E-.6)}
+  if(k=="bouge"){N.nbouge=(N.nbouge||0)+1;q.o-=2;N.U[w].o+=2;N.U[w].us=bn(N.U[w].us-1);const d=on(N,"plan")?4:1.5;q.us=bn(q.us+2);N.x.D=bn(N.x.D-d);N.x.E=bn(N.x.E-.6)}
   if(k=="recrute"){const c=CD[v];N.cand=N.cand.filter(i=>i!=v);const f=c[4]*(on(N,"tuteur")?1.8:1);N.att.push([N.w+Math.max(1,c[3]-on(N,"tuteur")),w,c[1],c[5]==w?f*1.3:f]);N.F.victor=bn(N.F.victor-1.2*c[1])}
   return 1}
 const VAL=q=>q;
@@ -3450,51 +3492,36 @@ const libreT=N=>TER.map((_,i)=>i).filter(i=>!Object.values(N.PJ).some(p=>p.pl===
 const peutP=(N,id)=>!N.PJ[id]&&Object.values(N.PJ).filter(p=>!p.ok).length<2&&N.k>=PJ[id][1]&&N.jet>=PJ[id][2]&&(!PJ[id][5]||libreT(N).length>0);
 function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=p[1];N.jet-=p[2];N.PJ[id]={f:N.w+p[3],w:N.w,pl:p[5]?pl:undefined};
   const v=avis(N,id),d=(k,n)=>k=="nadia"?N.x.D=bn(N.x.D+n):N.F[k]=bn(N.F[k]+n);v.pour.forEach(k=>d(k,4));v.contre.forEach(k=>d(k,-6));return 1}
-const perdu=N=>N.k<(N.libre?-60:-100)?"K":N.x.P<=8?"P":N.x.E<=8?"E":N.x.D<=5?"D":null;
-return{budget,AILE,TF,UK,D0,NOM,PJ,TER,CD,DEM,etat,on,fx,pas,lundi,presents,besoin,ouverts,flux,saison,grippe,chaud,conges,promet,refuse,peut,fait,prixJ,avis,libreT,peutP,lance,perdu,bn,tete};
+const perdu=N=>N.k<(-100)?"K":N.x.P<=8?"P":N.x.E<=8?"E":N.x.D<=5?"D":null;
+return{tl,semaineS,tour,credits,avance,prevoit,budget,AILE,TF,REF,UK,D0,NOM,PJ,TER,CD,DEM,etat,on,fx,pas,presents,besoin,ouverts,flux,saison,grippe,chaud,conges,promet,refuse,peut,fait,prixJ,avis,libreT,peutP,lance,perdu,bn,tete,hF};
 })();
 
-/* Année 1 : ce qui arrive pendant la semaine, et le journal local. Effets : P E D J K comme dans les scènes ; us fatigue du service, o agents ; O R V les alliés. */
+/* Année 1 : les événements. Chacun a une cause mesurable (r : à 1, il arrive), une explication (pq) et une façon de l'éviter (ev).
+   Effets : P E D J K comme dans les scènes ; us fatigue du service, o agents ; O R V les alliés. */
 const A1F={
-INC:[
-{u:"ger",q:"samira",t:"L'ascenseur est en panne. Les plateaux montent à la main, trois étages.",c:[["Descendre porter des plateaux",1,"E+2 D+2 us-3"],["Payer le dépannage du soir",0,"K-4"],["Attendre demain",0,"us+3 E-1"]],x:"us+4 D-1"},
-{u:"ger",q:"ines",t:"Deux arrêts ce matin. Il reste une personne pour dix-huit toilettes.",c:[["Demander un volontaire en médecine",0,"us-2 D-1"],["Venir et prendre un étage de courses",1,"us-4 D+2"],["Appeler une agence",0,"K-5 us-2"]],x:"us+5 P-2"},
-{u:"ger",q:"marthe",t:"Une famille veut porter plainte. Le dîner de leur mère est resté sur la table, hors de portée.",c:[["Recevoir la famille aujourd'hui",1,"P+2 D+1"],["Envoyer une lettre d'excuses",0,"P-1"]],x:"P-2 J-1"},
-{u:"ger",q:"samira",t:"On a retrouvé un résident à l'arrêt de bus, en pantoufles. Il allait travailler.",c:[["Renforcer la porte ce soir",0,"K-3 P+1"],["Réunir l'équipe pour comprendre",1,"E+1 P+2"]],x:"P-3"},
-{u:"urg",q:"ines",t:"Onze heures d'attente. Un homme frappe la vitre du plat de la main.",c:[["Descendre lui parler",1,"D+2 us-2"],["Envoyer la sécurité",0,"K-2"],["Laisser l'équipe gérer",0,"us+4 E-1"]],x:"us+5 E-2",si:N=>!N.PJ.garde?.ok},
-{u:"urg",q:"roche",t:"Un médecin des urgences annonce qu'il part. Il tient encore la porte ouverte.",c:[["L'écouter une demi-journée",1,"R+5 E+1"],["Le laisser partir",0,"R-4 us+2"]],x:"R-6 us+3"},
-{u:"urg",q:"ines",t:"Un car scolaire a glissé. Vingt enfants, surtout des poignets.",c:[["Appeler du renfort tout de suite",0,"K-6 P+2"],["Prendre deux personnes au bloc",0,"P+1 R-3"]],x:"us+6 P-3"},
-{u:"urg",q:"odile",t:"Le planning donne à Inès un soir puis un matin. Dix heures entre les deux.",c:[["Refaire le planning",1,"J+2 D+1"],["Lui demander si ça l'arrange",0,"J-2 us+2"]],x:"J-2 us+2"},
-{u:"med",q:"francoise",t:"Trois infirmières demandent la même semaine de vacances. Elles ont la même école, donc les mêmes dates.",c:[["Chercher un partage avec elles",1,"D+2 E+1"],["Premier arrivé, premier servi",0,"D-2"],["Accepter les trois",0,"us+4 E+1"]],x:"D-2 us+2"},
-{u:"med",q:"kevin",t:"Le lave-linge du troisième est mort. Les tenues arrivent humides.",c:[["Acheter la machine",0,"K-7 E+2"],["Louer un camion de linge",0,"K-3"],["Ouvrir un ticket",0,"D-3"]],x:"D-2 E-1"},
-{u:"med",q:"odile",t:"Une cadre dort dans son bureau depuis lundi. Elle dit que c'est plus simple.",c:[["La renvoyer chez elle et tenir le service",1,"E+3 O+3 us-2"],["Lui trouver une chambre de garde",0,"E-1"]],x:"E-2 o-1"},
-{u:"med",q:"nadia",t:"Un agent a fait cinquante-deux heures en sept jours. Il ne s'est pas plaint. Moi, si.",c:[["Le mettre au repos aujourd'hui",0,"J+2 us+1 D+1"],["Lui payer les heures",0,"K-1 J-3"]],x:"J-3 D-2"},
-{u:"blo",q:"roche",t:"Le chirurgien a jeté une pince. Elle a touché le mur, à vingt centimètres d'une infirmière.",c:[["Recueillir le signalement et protéger l'infirmière",1,"J+3 E+2 R-3"],["Demander des excuses en privé",0,"E-2 J-1"]],x:"J-3 E-3"},
-{u:"blo",q:"roche",t:"La clinique appelle vos deux meilleures infirmières de bloc. Pendant leur pause.",c:[["Leur parler de la suite de leur carrière",1,"E+2 us-3"],["Accorder une prime",0,"K-9"],["Ne rien faire",0,"o-1"]],x:"o-2"},
-{u:"blo",q:"victor",t:"Une opération sur six commence en retard. Personne ne sait pourquoi. Moi, je sais combien ça coûte.",c:[["Suivre une matinée au bloc",1,"V+4 R+2 K+3"],["Demander un rapport",0,"R-3"]],x:"V-3"},
-{u:"ger",q:"nadia",t:"Les vestiaires sont à quatre degrés. On se change en manteau.",c:[["Faire réparer ce soir",0,"K-4 D+3"],["Prêter des radiateurs",0,"D-1"]],x:"D-3",si:(N,s)=>s=="hiver"},
-{u:"ger",q:"samira",t:"Trente-six degrés dans les chambres du sud. On passe avec des brumisateurs et des glaces.",c:[["Acheter vingt climatiseurs",0,"K-9 P+3 us-3"],["Déplacer les résidents au nord",1,"P+2"]],x:"P-4 us+4",si:(N,s)=>s=="ete"},
-{u:"med",q:"roche",t:"La grippe est dans les couloirs. Six soignants toussent en même temps.",c:[["Vacciner dans les services, vous d'abord",1,"P+2 E+1 us-2"],["Rappeler le port du masque",0,"us+1"]],x:"us+5",si:(N,s)=>s=="hiver"},
-{u:"med",q:"castaing",t:"Le journal veut venir demain. Il a déjà choisi son titre.",c:[["Ouvrir les portes et laisser parler les équipes",1,"D+2 E+2"],["Répondre par écrit",0,"D-1"]],x:"D-2"},
-{u:"urg",q:"marthe",t:"Les élèves de l'école d'infirmiers visitent le service. L'une d'elles a posé sa main sur la porte comme si c'était chez elle.",c:[["Leur offrir le café et prendre les noms",1,"E+2 O+3"],["Leur laisser une brochure",0,"E-1"]],x:""},
-{u:"blo",q:"victor",t:"Un fournisseur propose des intérimaires à moitié prix. Le contrat tient sur une serviette.",c:[["Refuser",0,"J+1"],["Signer",0,"K+6 J-4"]],x:""},
-{u:"ger",q:"marthe",t:"Rose a quatre-vingt-dix-neuf ans demain. L'équipe n'a pas le temps de faire un gâteau.",c:[["Apporter le gâteau",1,"E+3 us-3 D+1"],["Envoyer des fleurs",0,"K-1 E+1"]],x:"E-1"}],
-/* le journal : premier titre dont la condition est vraie */
-UNE:[
-[z=>z.greve,"Les nuits s'arrêtent","Un tiers des agents a cessé le travail. Les services tournent au minimum."],
-[z=>z.q>9,"Port-Clair dort dans le couloir",z=>`${Math.round(z.q)} malades ont attendu un lit aux urgences. La médecine est pleine.`],
-[z=>z.pret,"On inaugure",z=>`${z.pret} : ouvert depuis lundi. Le maire a coupé le ruban, puis s'est coupé.`],
-[z=>z.part>2,"Ils partent",z=>`${z.part} soignants ont quitté l'hôpital ${z.ici}. Personne n'a fait de pot.`],
-[z=>z.x.P<30,"« Je ne reviendrai pas »","Des patients racontent. La direction n'a pas souhaité répondre."],
-[z=>z.usm>70,z=>`${z.usn} à bout de forces`,"Les arrêts de travail se multiplient. Ceux qui restent remplacent les absents, puis s'arrêtent à leur tour."],
-[z=>z.k<0,"L'hôpital dans le rouge","Les charges dépassent les recettes. Le directeur des finances mange à son bureau."],
-[z=>z.entre>2,"Des visages nouveaux",z=>`${z.entre} recrues sont arrivées. L'une d'elles a demandé où était la mer.`],
-[z=>z.x.E>76&&z.x.P>70,"L'hôpital où l'on reste","Des soignants d'autres villes demandent comment font ceux de Port-Clair."],
-[z=>z.grippe,"La grippe passe par ici","Urgences chargées, lits comptés. Le pic est attendu dans quelques jours."],
-[z=>z.chaud,"Trente-six à l'ombre","Les plus âgés arrivent par ambulance. Les couloirs sentent la glace à la menthe."],
-[z=>z.conges,"L'été en pointillé","Un agent sur dix est en congé. Les autres regardent le calendrier."],
-[z=>z.dette>6000,"Des heures par milliers",z=>`L'hôpital doit ${z.dette.toLocaleString("fr")} heures à ses agents.`],
-[()=>1,z=>["Semaine calme à Port-Clair","Le héron est revenu","Un piano à l'accueil","La soupe a changé"][z.w%4],z=>["Rien à signaler. C'est rare, donc on l'écrit.","Il s'est posé sur le toit du bloc. Les malades ont trouvé ça bon signe.","Une aide-soignante en joue entre deux étages.","Moins de sel, plus de poireaux. Les avis divergent."][z.w%4]]]
+EV:[
+{id:"vitre",u:"urg",q:"ines",t:"Un homme a frappé la vitre de l'accueil, du plat de la main. Il attendait depuis onze heures.",r:N=>N.PJ.garde?.ok?0:N.q/3.2,pq:N=>`${Math.ceil(N.q)} malades attendent un lit sur un brancard`,ev:"libérer des lits en médecine, ou sécuriser l'accueil",c:[["Descendre lui parler",1,"D+2 us-2"],["Payer un agent de sécurité ce mois-ci",0,"K-6"],["Laisser l'équipe gérer",0,"us+4 E-2"]]},
+{id:"repos",u:"urg",q:"odile",t:"Le planning donne à Inès un soir, puis le matin suivant. Dix heures entre les deux. La règle en demande douze.",r:N=>N.PJ.maq?.ok?0:N.U.urg.load/1.07,pq:N=>`il manque du monde aux urgences (${Math.round(N.U.urg.pres)} présents), donc on tire sur les plannings`,ev:"renforcer les urgences, ou refaire les maquettes",c:[["Refaire le planning avec elle",1,"J+2 D+1"],["Lui demander si ça l'arrange",0,"J-3 us+2"]]},
+{id:"medecin",u:"urg",q:"roche",t:"Un médecin des urgences annonce son départ. Il tient encore la porte ouverte.",r:N=>(62-N.F.roche)/20,pq:N=>"le docteur Roche ne vous soutient plus, et les médecins le savent",ev:"rouvrir des lits, ou lancer un projet que les médecins attendent",c:[["L'écouter longuement",1,"R+5 E+1"],["Le laisser partir",0,"R-4 us+3 P-1"]]},
+{id:"h52",u:"med",q:"nadia",t:"Un agent a travaillé cinquante-deux heures en sept jours. Il ne s'est pas plaint. Moi, si.",r:N=>N.U.med.load/1.05,pq:N=>`il manque du monde en médecine (${Math.round(N.U.med.pres)} présents), et ceux qui restent font les heures`,ev:"renforcer la médecine",c:[["Le mettre au repos dès aujourd'hui",0,"J+2 us+2 D+1"],["Lui payer les heures",0,"K-1 J-3"]]},
+{id:"cadre",u:"med",q:"odile",t:"Une cadre dort dans son bureau depuis lundi. Elle dit que c'est plus simple.",r:N=>N.U.med.us/62,pq:N=>`la fatigue atteint ${Math.round(N.U.med.us)} % en médecine`,ev:"faire baisser la fatigue en médecine",c:[["La renvoyer chez elle et tenir le service",1,"E+3 O+3 us-3"],["Lui trouver une chambre de garde",0,"E-2 o-1"]]},
+{id:"plainte",u:"ger",q:"marthe",t:"Une famille veut porter plainte. Le dîner de leur mère est resté sur la table, hors de portée.",r:N=>N.U.ger.load/1.06,pq:N=>`il manque du monde en gériatrie (${Math.round(N.U.ger.pres)} présents)`,ev:"renforcer la gériatrie",c:[["Recevoir la famille",1,"P+2 D+1"],["Envoyer une lettre d'excuses",0,"P-2"]]},
+{id:"bus",u:"ger",q:"samira",t:"On a retrouvé un résident à l'arrêt de bus, en pantoufles. Il allait travailler.",r:N=>N.U.ger.load/1.15,pq:N=>"personne n'était libre pour surveiller le couloir",ev:"renforcer la gériatrie, ou fermer une aile",c:[["Réunir l'équipe pour comprendre",1,"E+1 P+2"],["Sécuriser la porte ce soir",0,"K-4"]]},
+{id:"toilettes",u:"ger",q:"ines",t:"Trois arrêts ce matin. Il reste une personne pour dix-huit toilettes.",r:N=>N.U.ger.a/.175,pq:N=>`${Math.round(N.U.ger.a*100)} % des agents de gériatrie sont absents. Les absences suivent la fatigue des dernières semaines`,ev:"faire baisser la fatigue, ou lancer les entretiens de retour",c:[["Venir et prendre un étage de courses",1,"us-4 D+2"],["Appeler une agence",0,"K-5 us-2"],["Faire sans",0,"P-3 us+3"]]},
+{id:"froid",u:"ger",q:"nadia",t:"Les vestiaires sont à quatre degrés. On se change en manteau.",r:(N,s)=>s=="hiver"&&!N.PJ.repos?56/N.x.D-.02:0,pq:N=>"c'est l'hiver, et rien n'a été fait pour les conditions de travail",ev:"ouvrir une salle de repos, ou améliorer le dialogue",c:[["Faire réparer ce soir",0,"K-4 D+3"],["Prêter des radiateurs",0,"D-2"]]},
+{id:"chaleur",u:"ger",q:"samira",t:"Trente-six degrés dans les chambres du sud. On passe avec des brumisateurs et des glaces.",r:N=>A1M.chaud(N.w-1)?1.2:0,pq:N=>"la canicule annoncée est là",ev:"garder de l'argent et du monde en gériatrie pour l'été",c:[["Acheter vingt climatiseurs",0,"K-12 P+3 us-3"],["Déplacer les résidents au nord",1,"P+2"],["Attendre l'orage",0,"P-4 us+5"]]},
+{id:"pince",u:"blo",q:"roche",t:"Le chirurgien a jeté une pince. Elle a touché le mur, à vingt centimètres d'une infirmière.",r:N=>N.U.blo.us/62,pq:N=>`la fatigue atteint ${Math.round(N.U.blo.us)} % au bloc. Les gestes et les mots dérapent`,ev:"faire baisser la fatigue au bloc",c:[["Recueillir le signalement et protéger l'infirmière",1,"J+3 E+2 R-3"],["Demander des excuses en privé",0,"E-3 J-2"]]},
+{id:"clinique",u:"blo",q:"roche",t:"La clinique appelle vos deux meilleures infirmières de bloc, pendant leur pause.",r:N=>N.PJ.prime?.ok||N.PJ.loge?.ok?0:N.U.blo.us/55,pq:N=>"elles sont fatiguées, et rien ne les retient",ev:"lancer la prime de nuit ou les logements, ou soulager le bloc",c:[["Leur parler de la suite de leur carrière",1,"E+2 us-3"],["Accorder une prime",0,"K-9"],["Ne rien faire",0,"o-2"]]},
+{id:"retard",u:"blo",q:"victor",t:"Une opération sur six commence en retard. Je sais combien ça coûte.",r:N=>N.U.blo.load/1.06,pq:N=>`il manque du monde au bloc (${Math.round(N.U.blo.pres)} présents)`,ev:"renforcer le bloc",c:[["Suivre une matinée au bloc",1,"V+4 R+2 K+4"],["Demander un rapport",0,"R-3 K-4"]]},
+{id:"interim",u:"med",q:"francoise",t:"Une titulaire a vu la fiche de paie de l'intérimaire. Elle l'a pliée en quatre et l'a rendue.",r:N=>(N.nint||0)/2,pq:N=>"vous prenez des intérimaires depuis deux tours, et ils sont mieux payés que les titulaires",ev:"recruter, ou monter un pool de remplacement",c:[["Réunir l'équipe et expliquer",1,"D+1 E+1"],["Ne pas en parler",0,"D-3 E-3"]]},
+{id:"demitour",u:"urg",q:"roche",t:"Une ambulance a fait demi-tour. Il restait des lits, mais fermés.",r:N=>["urg","med","ger","blo"].some(u=>N.U[u].li)?N.q/1.2:0,pq:N=>"une aile est fermée pendant que des malades attendent un lit",ev:"rouvrir l'aile fermée",c:[["Appeler le SAMU et s'expliquer",1,"R+2 D+1"],["Rédiger une procédure",0,"P-2 R-3"]]},
+{id:"recrues",u:"med",q:"francoise",t:"Deux recrues disent qu'on ne leur a rien montré. L'une cherche encore les clés de la réserve.",r:N=>N.PJ.tuteur?.ok?0:((N.entre||0)-(N.entre0||0))/3.5,pq:N=>`${(N.entre||0)-(N.entre0||0)} recrues sont arrivées d'un coup, et personne n'est chargé de les accueillir`,ev:"lancer le projet des tuteurs, ou étaler les arrivées",c:[["Les accueillir vous-même",1,"E+2 us-1"],["Leur donner le livret",0,"o-1 E-1"]]},
+{id:"tract",u:"ger",q:"nadia",t:"Un tract circule. Il ne contient qu'un nombre : celui des heures que l'hôpital doit à ses agents.",r:N=>N.dette/6200,pq:N=>`la dette sociale atteint ${Math.round(N.dette).toLocaleString("fr")} heures`,ev:"payer des heures, ou lancer le logiciel de planning",c:[["Annoncer un calendrier de paiement",1,"D+3"],["Contester le nombre",0,"D-5 J-1"]]},
+{id:"chaises",u:"med",q:"nadia",t:"« On nous déplace comme des chaises. » C'est écrit au feutre sur le tableau de service.",r:N=>(N.nbouge||0)/2,pq:N=>"vous avez déplacé des agents plusieurs fois ce tour-ci",ev:"déplacer moins, ou créer un pool de volontaires",c:[["Aller s'expliquer",1,"D+2"],["Faire effacer le tableau",0,"D-4 E-2"]]},
+{id:"journal",u:"med",q:"castaing",t:"Le journal veut venir demain. Il a déjà choisi son titre.",r:N=>45/N.x.P,pq:N=>`la qualité des soins a beaucoup baissé (${Math.round(N.x.P)} sur 100)`,ev:"remonter les soins au-dessus de 45",c:[["Ouvrir les portes et laisser parler les équipes",1,"D+2 E+2"],["Répondre par écrit",0,"D-2"]]},
+{id:"serviette",u:"blo",q:"victor",t:"Un fournisseur propose des intérimaires à moitié prix. Le contrat tient sur une serviette.",r:N=>50/Math.max(1,N.k),pq:N=>"la réserve est presque vide, et cela se sait",ev:"garder plus de 50 000 € en réserve",c:[["Refuser",0,"J+1"],["Signer",0,"K+12 J-5"]]},
+{id:"rose",u:"ger",q:"marthe",bon:1,t:"Rose a quatre-vingt-dix-neuf ans. L'équipe de gériatrie a eu le temps de faire un gâteau.",r:N=>50/N.U.ger.us-.02,pq:N=>`la fatigue est tombée à ${Math.round(N.U.ger.us)} % en gériatrie`,ev:"",c:[["Y aller, avec les mains dans la farine",1,"E+4 us-3 D+2"],["Envoyer des fleurs",0,"E+1"]]},
+{id:"spontanee",u:"med",q:"odile",bon:1,t:"Deux infirmières de la ville voisine ont envoyé leur candidature. Personne ne leur avait rien demandé.",r:N=>Math.min(N.x.E/70,N.x.P/72),pq:N=>"vos équipes vont bien, et cela se dit dehors",ev:"",c:[["Les engager en médecine",0,"o+2"],["Garder leur dossier",0,"V+2"]]}]
 };
 /* les mots du métier, dits simplement. [mot, sens, où cela agit dans le jeu] */
 A1F.LX={
@@ -3534,8 +3561,8 @@ const HUM={};
 let N=null,ecr="",saute=null,minut=0;
 const calmeA=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,bn=(x,a=0,b=100)=>Math.max(a,Math.min(b,x)),h=t=>esc(t);
 const garde=()=>{try{N?localStorage.setItem(CLEA,JSON.stringify(N)):localStorage.removeItem(CLEA)}catch{}};
-const lit1=()=>{try{const n=JSON.parse(localStorage.getItem(CLEA));return n?.v==2?n:null}catch{return null}};
-const neuf=libre=>({v:2,w:1,vue:"titre",m:[],sc:null,nd:"a",i:0,car:[],ech:[],hist:[],vit:1,...M.etat(libre)});
+const lit1=()=>{try{const n=JSON.parse(localStorage.getItem(CLEA));return n?.v==3?n:null}catch{return null}};
+const neuf=libre=>({v:3,w:1,vue:"titre",m:[],sc:null,nd:"a",i:0,car:[],ech:[],hist:[],vit:1,...M.etat(libre)});
 const a1m=f=>N.m.includes(f),cond=c=>!c||(c[0]=="!"?!a1m(c.slice(1)):a1m(c));
 const niv=k=>k=="K"?bn(N.k/3.5):N.x[k];
 let bouge={};
@@ -3578,13 +3605,13 @@ function decorA(sc,q,parle){
 }
 const nd=()=>S[N.sc].n[N.nd],lignes=()=>nd().q.filter(q=>q[3]?cond(q[3]):1);
 /* ---------- barres du haut */
-const barreH=()=>`<div class="a1haut"><div class="a1sem"><span>Semaine</span>${N.w}</div><div class="a1jg">${Object.keys(JG).map(k=>`<div role="img" aria-label="${JG[k][0]} : ${Math.round(niv(k))} sur 100" class="${bouge[k]?bouge[k]>0?"plus":"moins":""}"><i style="height:${niv(k)}%;background:${JG[k][1]}"></i><span>${JG[k][0]}</span></div>`).join("")}</div><button data-a="menu" aria-label="Quitter la partie">✕</button></div>`;
+const barreH=()=>`<div class="a1haut"><div class="a1sem">${N.libre?`<span>${N.mo>12?"Fin":"Mois"}</span>${Math.min(12,N.mo)}`:`<span>Semaine</span>${Math.min(12,N.w)}`}</div><div class="a1jg">${Object.keys(JG).map(k=>`<div role="img" aria-label="${JG[k][0]} : ${Math.round(niv(k))} sur 100" class="${bouge[k]?bouge[k]>0?"plus":"moins":""}"><i style="height:${niv(k)}%;background:${JG[k][1]}"></i><span>${JG[k][0]}</span></div>`).join("")}</div><button data-a="menu" aria-label="Quitter la partie">✕</button></div>`;
 const P0=()=>$("a1"),pose=(t,cl)=>{P0().className="a1 "+cl;P0().innerHTML=t};
 /* ---------- écrans */
 function accueil(){
   ecr="accueil";N=N||lit1();musStop();const f=E.z_an;
   pose(`<div class="a1titre">${`<svg class="a1affiche" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${dr(0,0,360,300,"#23479a")}${dc(276,86,64,"#f0b91e",'class="a1sol"')}${dp("M-20 300V190H60V120H150V160H210V84H300V200H380V300z","#c22d25")}${rep(20,i=>dr([72,96,120,222,246,270][i%6],[134,158,182,206][i/6|0]||230,12,14,"#f0b91e",`class="led" style="animation-delay:${i*.31}s;animation-duration:3s"`))}${fig("josiane",92,300,1,0,"neutre")}${fig("nadia",150,306,1.12,0,"dur")}${fig("samira",212,304,1.08,0,"las")}${fig("marthe",270,300,1,0,"gai")}</svg>`}<div class="a1txt"><h1>Année 1</h1><p>Vous prenez votre premier poste aux ressources humaines de l'hôpital de Port-Clair. Tout le monde se souviendra de ce que vous avez fait.</p>
-  ${N?`<button class="bt a1go" data-a="reprend">Reprendre, semaine ${N.w}</button>`:""}<div class="a1modes"><button data-a="neuf"><strong>Le trimestre</strong><span>Douze semaines, une histoire</span></button><button data-a="libre"><strong>L'année entière</strong><span>52 semaines, sans histoire, à vous de tenir</span></button></div>
+  ${N?`<button class="bt a1go" data-a="reprend">Reprendre, ${N.libre?MOIS[Math.min(11,N.mo-1)].toLowerCase():`semaine ${Math.min(12,N.w)}`}</button>`:""}<div class="a1modes"><button data-a="neuf"><strong>Le trimestre</strong><span>Douze tours, un par semaine. Gestion et histoire</span></button><button data-a="libre"><strong>L'année entière</strong><span>Douze tours, un par mois. Gestion seule</span></button></div>
   ${f?`<p class="a1rec">Dernier trimestre : ${f.s} sur 100, ${f.fins.length} issue${f.fins.length>1?"s":""} découverte${f.fins.length>1?"s":""} sur ${NBFIN}</p>`:""}${E.z_al?`<p class="a1rec">Meilleure année : ${E.z_al.mx} sur 100, ${E.z_al.w} semaines tenues</p>`:""}
   <p class="a1pt">Hôpital, personnages et événements inventés. Règles de droit vérifiées en décembre 2026.</p></div></div>`,"nu");
 }
@@ -3623,7 +3650,7 @@ const tensionA=()=>bn((S[N.sc].u||.12)+(48-Math.min(N.x.D,N.x.E,N.x.P))/140,0,1)
 const va1=v=>{N.nd=v;N.i=0;N.fx=0;joue()};
 function carnet(){ // ce que la scène apprend
   const k=S[N.sc].k;if(!N.car.includes(N.sc))N.car.push(N.sc);N.hist.push(N.sc+"."+N.nd);N.vue="carnet";ecr="carnet";garde();bruit("page");
-  pose(`<div class="a1page"><div class="a1feuille"><svg viewBox="0 0 120 120" aria-hidden="true">${[dr(10,10,100,100,"#c22d25"),dc(60,60,52,"#23479a"),dp("M60 8L114 110H6z","#f0b91e")][N.w%3]}<text x="60" y="${N.w%3==2?88:76}" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="46" fill="${N.w%3==2?"#262624":"#fff"}">${N.car.length}</text></svg><h2>${h(k[0])}</h2><p>${h(k[1])}</p><p class="a1ref">${h(k[2])}</p></div><button class="bt a1go" data-a="suite">Vivre la semaine</button></div>`,"nu");
+  pose(`<div class="a1page"><div class="a1feuille"><svg viewBox="0 0 120 120" aria-hidden="true">${[dr(10,10,100,100,"#c22d25"),dc(60,60,52,"#23479a"),dp("M60 8L114 110H6z","#f0b91e")][N.w%3]}<text x="60" y="${N.w%3==2?88:76}" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="46" fill="${N.w%3==2?"#262624":"#fff"}">${N.car.length}</text></svg><h2>${h(k[0])}</h2><p>${h(k[1])}</p><p class="a1ref">${h(k[2])}</p></div><button class="bt a1go" data-a="suite">Organiser la semaine</button></div>`,"nu");
 }
 /* ---------- le détail de la carte : port, rues, toits, saisons */
 const omb=(c,k)=>ombre(c.length==4?"#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c,k);
@@ -3642,7 +3669,7 @@ const porteB=(x,y,c)=>{const p=(a,z)=>[x+a,y+7,z];return po([p(2.7,0),p(4.3,0),p
 const ombreB=(x,y,w,l)=>po([[x+w,y],[x+w+l,y+l*.45],[x+w+l,y+w+l*.45],[x+l*.4,y+w+l*.45],[x,y+w],[x+w,y+w]],"#262624",'opacity=".13"');
 /* rangée de fenêtres pour les bâtiments du joueur */
 const vitres=(x,y,w,z,n,c)=>rep(n,i=>{const e=w/n,a=i*e+.18,b=(i+1)*e-.18;return po([[x+a,y+w,z],[x+b,y+w,z],[x+b,y+w,z+.55],[x+a,y+w,z+.55]],c,'class="vit"')+po([[x+w,y+w-a,z],[x+w,y+w-b,z],[x+w,y+w-b,z+.55],[x+w,y+w-a,z+.55]],omb(c,.88),'class="vit"')});
-const autourP={repos:(x,y)=>{const[a,b]=I(x+.2,y+5.3);return dr(a-10,b-7,20,4,"#8a4b12")+dr(a-8,b-3,3,5,"#6b3a0d")+dr(a+5,b-3,3,5,"#6b3a0d")},self:(x,y)=>rep(2,i=>{const[a,b]=I(x+1+i*2.2,y+5.4);return dl(`M${a} ${b}v-14`,"#55554f",2)+ovale(a,b-4,7,3.4,"#fff")+dp(`M${a-11} ${b-13}L${a} ${b-22} ${a+11} ${b-13}z`,i?"#f0b91e":"#e0752d")}),creche:(x,y)=>{const[a,b]=I(x+1,y+5.4),[c,d]=I(x+3.4,y+5.4);return dl(`M${a-9} ${b}l6-20h12l6 20`,"#c22d25",3)+dl(`M${a} ${b-20}v13`,"#262624",1.5)+dr(a-4,b-7,8,3,"#23479a",'class="a1vent"')+dp(`M${c-14} ${d}L${c-2} ${d-16}h5v16z`,"#f0b91e")},loge:(x,y)=>rep(2,i=>{const[a,b]=I(x+1+i*2.4,y+5.3);return dc(a-5,b-3,4,"none",'stroke="#262624" stroke-width="2"')+dc(a+6,b-3,4,"none",'stroke="#262624" stroke-width="2"')+dl(`M${a-5} ${b-3}l4-7h6l1 7`,"#c22d25",2)}),sortie:(x,y)=>{const[a,b]=I(x+2,y+5.6);return voiture(a,b,"#f0b91e",1)},garde:(x,y)=>{const[a,b]=I(x+1,y+5.3);return dr(a-2,b-16,4,16,"#55554f")+`<g class="a1barr" style="transform-origin:${a}px ${b-13}px">${dr(a,b-15,34,4,"#fff")}${rep(3,i=>dr(a+6+i*10,b-15,5,4,"#c22d25"))}</g>`},jour:(x,y)=>rep(3,i=>{const[a,b]=I(x+.7+i*1.5,y+5.3);return dc(a,b-5,6,neigeS()?"#fff":"#4fae88")})};
+const autourP={repos:(x,y)=>{const[a,b]=I(x+.2,y+5.3);return dr(a-10,b-7,20,4,"#8a4b12")+dr(a-8,b-3,3,5,"#6b3a0d")+dr(a+5,b-3,3,5,"#6b3a0d")},self:(x,y)=>rep(2,i=>{const[a,b]=I(x+1+i*2.2,y+5.4);return dl(`M${a} ${b}v-14`,"#55554f",2)+ovale(a,b-4,7,3.4,"#fff")+dp(`M${a-11} ${b-13}L${a} ${b-22} ${a+11} ${b-13}z`,i?"#f0b91e":"#e0752d")}),creche:(x,y)=>{const[a,b]=I(x+1,y+5.4),[c,d]=I(x+3.4,y+5.4);return dl(`M${a-9} ${b}l6-20h12l6 20`,"#c22d25",3)+dl(`M${a} ${b-20}v13`,"#262624",1.5)+dr(a-4,b-7,8,3,"#23479a",'class="a1vent"')+dp(`M${c-14} ${d}L${c-2} ${d-16}h5v16z`,"#f0b91e")},loge:(x,y)=>rep(2,i=>{const[a,b]=I(x+1+i*2.4,y+5.3);return dc(a-5,b-3,4,"none",'stroke="#262624" stroke-width="2"')+dc(a+6,b-3,4,"none",'stroke="#262624" stroke-width="2"')+dl(`M${a-5} ${b-3}l4-7h6l1 7`,"#c22d25",2)}),sortie:(x,y)=>{const[a,b]=I(x+2,y+5.6);return rep(3,i=>dr(a-22+i*15,b-2,10,3,"#f6f6f3"))},garde:(x,y)=>{const[a,b]=I(x+1,y+5.3);return dr(a-2,b-16,4,16,"#55554f")+`<g class="a1barr" style="transform-origin:${a}px ${b-13}px">${dr(a,b-15,34,4,"#fff")}${rep(3,i=>dr(a+6+i*10,b-15,5,4,"#c22d25"))}</g>`},jour:(x,y)=>rep(3,i=>{const[a,b]=I(x+.7+i*1.5,y+5.3);return dc(a,b-5,6,neigeS()?"#fff":"#4fae88")})};
 const voiture=(a,b,c,s=1)=>`<g transform="translate(${a} ${b}) scale(${s} 1)">${ovale(0,1,17,5,"#262624",'opacity=".18"')}${dp("M-15-2L-13-8 3-12 15-7 15-1 0 4z",c)}${dp("M-9-9L-6-14 4-16 9-11 3-8z",omb(c,.72))}${dp("M-7-9L-5-13 2-14.5 2-9z","#dfe9f2")}${dc(-8,1,2.8,"#262624")}${dc(8,1,2.8,"#262624")}</g>`;
 const lampad=(x,y)=>{const[a,b]=I(x,y);return dl(`M${a} ${b}v-30h8`,"#55554f",2.5)+dc(a+8,b-28,15,"#f0b91e",'class="halo"')+dc(a+8,b-28,3.2,"#fff",'class="amp"')};
 const arbreS=(x,y,g=1)=>{const[a,b]=I(x,y),s=M.saison(N.w),k=Math.abs(Math.round(x*7+y*3))%3,C={hiver:["#8fa0b4","#fff"],printemps:["#4fae88",["#f2a7c0","#fff","#f2a7c0"][k]],ete:["#1b7350","#4fae88"],automne:["#b5651d",["#e0752d","#f0b91e","#c22d25"][k]]}[s];
@@ -3680,22 +3707,90 @@ function majInt(sv){const u=sv.dataset.int,q=N.U[u],P=places(u),oc=Math.min(Math
   const e=sv.querySelector("[data-eq]"),cle=n+(q.us>74?"l":"");if(e.dataset.k!==cle){e.dataset.k=cle;e.innerHTML=rep(n,i=>{const co=i%3==0,x=1.6+(i*5.3)%20,y=co?6.1+(i%2)*1.5:[2.75,5.2,8.5,11.1][i%4],l=co?4.5+(i%3)*1.5:3+(i%4),[p,r]=J2(x,y),[s,t]=J2(Math.min(23,x+l),y);return`<g class="a1va" style="--a:${p.toFixed(0)}px;--b:${r.toFixed(0)}px;--c:${s.toFixed(0)}px;--d:${t.toFixed(0)}px;animation-duration:${((q.load>1?5:8)+(i%4)*1.3).toFixed(1)}s;animation-delay:${-i*1.9}s"><g transform="scale(1.12)">${soignant(i,UN[u][1],q.us)}</g></g>`})}
   const t=sv.querySelector("[data-att]"),w=u=="urg"?Math.min(8,Math.ceil(N.q)):0;if(+t.dataset.k!==w){t.dataset.k=w;t.innerHTML=rep(w,i=>c2(1+i*2.7,8.05,2,.8,.6,"#fff",.2)+c2(1.7+i*2.7,8.08,1.2,.72,.2,"#7fb2d9",.8)+(()=>{const[a,b]=J2(1.35+i*2.7,8.4,1);return dc(a,b,5,"#c98d63")})())}}
 
+let lent=0;
+/* ---------- la vie autour des projets */
+const NSV="http://www.w3.org/2000/svg",PEAU=["#c98d63","#f0c9a8","#8a5a3c","#e8b28c"],au=l=>l[Math.random()*l.length|0];
+/* un passant : t tenue, s ce qu'il porte, e enfant, c chapeau, v gilet */
+const passant=(o={})=>{const k=o.e?.62:1;return`<g transform="scale(${k})">${ovale(0,0,7,3,"#262624",'opacity=".2"')}<g class="j1">${dr(-4,-7,3.4,7,"#17264f")}</g><g class="j2">${dr(.8,-7,3.4,7,"#17264f")}</g>${dp("M-5.5-6V-13Q0-17 5.5-13V-6z",o.t||au(["#c22d25","#23479a","#f0b91e","#6a3f9c","#fff"]))}${o.v?dr(-5.5,-11,11,3.4,o.v):""}${dc(0,-19,5,au(PEAU))}${dp("M-5.2-19C-5.6-26 5.6-26 5.2-19 2-22-2-22-5.2-19z",o.h||au(["#1e1512","#6b3f22","#9b9b95","#b5651d"]))}${o.c?dp("M-6.4-20.5Q0-29 6.4-20.5z",o.c):""}${o.s?dr(6,-8,8,7,o.s):""}</g>`};
+const velo=()=>`${ovale(0,1,11,3,"#262624",'opacity=".2"')}${dc(-7,-3,4.4,"none",'stroke="#262624" stroke-width="1.8"')}${dc(7,-3,4.4,"none",'stroke="#262624" stroke-width="1.8"')}${dl("M-7-3L-2-10H5L7-3M-2-10L1-3","#c22d25",1.8)}${dp("M-5-10V-18Q0-22 5-17L7-11H3z",au(["#197754","#23479a","#fff"]))}${dc(1,-23,4.6,au(PEAU))}${dp("M-4-24Q1-32 6-24z","#f0b91e")}`;
+/* par où l'on passe pour rejoindre chaque terrain : u depuis le service voisin, g depuis la rue, c le calque qui garde l'ordre des plans */
+const CHE=[{c:"mi",u:[[3.5,7.7],[-3.3,7.1]],g:[[-6.8,8.7],[-3.3,7.1]]},{c:"ar",u:[[7.4,7.2],[7.4,-.4],[4.2,-.4]],g:[[8.7,-6.8],[8.7,-.4],[4.2,-.4]]},{c:"ar",u:[[10.1,7.2],[10.1,-.4],[14,-.4]],g:[[8.7,-6.8],[8.7,-.4],[14,-.4]]},{c:"mi",u:[[14,7.8],[20.9,7.4]],g:[[24.4,8.8],[20.9,7.3]]},{c:"rue",u:[[3.5,18.2],[-3.3,17.8]],g:[[-6.7,10],[-6.4,17.8],[-3.3,17.8]]},{c:"ev",u:[[7.2,18.3],[7.2,24],[4,24]],g:[[8.8,24.4],[4,24]]},{c:"ev",u:[[14,18.2],[20.9,18]],g:[[24.4,9],[24.1,18],[20.9,18]]},{c:"ev",u:[[11.2,18.3],[11.2,24],[14,24]],g:[[8.8,24.4],[14,24]]}];
+const PORTE={med:[3.5,7.8],urg:[14,7.8],ger:[3.5,18.3],blo:[14,18.3]};
+/* fait suivre un chemin à un dessin, à vitesse constante */
+function suit(html,pts,o={}){const g=q1(`[data-${o.c||"rue"}]`);if(!g||calmeA()||g.childElementCount>(lent?7:16))return;const P=pts.map(p=>I(...p)),D=P.map((p,i)=>i?Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0),L=D.reduce((a,b)=>a+b,0)||1;let s=0;const e=document.createElementNS(NSV,"g");e.innerHTML=html;e.style.opacity=0;g.append(e);
+  const a=e.animate(P.map((p,i)=>{s+=D[i];return{transform:`translate(${p[0]}px,${p[1]}px)`,opacity:1,offset:s/L}}),{duration:L*(o.v||24)/(vit>1?2:1),delay:o.d||0,easing:"linear"});a.onfinish=()=>e.remove()}
+const terr=id=>N.PJ[id]?.pl,actif=id=>M.on(N,id),envers=a=>[...a].reverse();
+const TENUE={urg:"#fff",med:"#fff",ger:"#fff",blo:"#4fae88"};
+const vers=(id,qui,sens,n=1)=>{const t=CHE[terr(id)],p=t[qui];for(let i=0;i<n;i++)suit(passant(qui=="u"?{t:"#fff"}:{}),sens>0?p:envers(p),{c:t.c,d:i*520})};
+/* chaque huit heures, ce que les projets changent se voit */
+function vieP(h=0){const j=N.t/3|0,sem=1;let k;
+  if(actif("self")&&h==2)vers("self","u",1,3);if(actif("self")&&h==0)vers("self","u",-1,2);
+  if(actif("repos"))vers("repos","u",Math.random()<.5?1:-1,h==2?2:1);
+  if(actif("creche")&&sem&&h<2){const t=CHE[terr("creche")],p=h?envers(t.g):t.g;for(let i=0;i<2;i++)suit(passant()+`<g transform="translate(11 3)">${passant({e:1,s:"#f0b91e"})}</g>`,p,{c:t.c,d:i*750,v:30})}
+  if(actif("sortie")&&h<2){const t=CHE[terr("sortie")];suit(passant({s:"#8a4b12"}),t.u,{c:t.c});suit(voiture(0,0,"#f0b91e",1),envers(t.g),{c:t.c,d:1300,v:15})}
+  if(actif("loge")&&h!=1){const t=CHE[terr("loge")];for(let i=0;i<2;i++)suit(velo(),h==0?envers(t.u):t.u,{c:t.c,d:i*600,v:15})}
+  if(actif("garde")){const t=CHE[terr("garde")];suit(passant({t:"#17264f",v:"#f0b91e",c:"#17264f"}),[...t.u,...envers(t.u)],{c:t.c,v:30})}
+  if(actif("jour")&&sem&&h<2){const t=CHE[terr("jour")];for(let i=0;i<3;i++)suit(passant({s:h?"#4fae88":""}),h?envers(t.g):t.g,{c:t.c,d:i*560})}
+  // la relève : trois par jour, deux seulement avec les journées de 12 heures
+  if(!actif("douze")||h!=1){const u=UK[Math.random()*4|0],n=actif("douze")?3:2,g=[8.8,24.4],p=PORTE[u],m=u=="ger"?[[7.6,18.3]]:u=="blo"?[[9.9,18.3]]:u=="med"?[[8.4,8.6]]:[[9.2,8.6]];for(let i=0;i<n;i++){suit(passant({t:TENUE[u]}),[g,...m,p],{d:i*380});suit(passant({t:TENUE[u]}),[p,...m,g],{d:900+i*380,v:actif("douze")?40:24})}}
+  // le pool, en orange, va où il manque du monde
+  if(actif("pool")){M.presents(N);const c=JSON.stringify(N.poolou);if(c!=poolC){const av=poolC?JSON.parse(poolC):{};poolC=c;const de=UK.filter(u=>(av[u]||0)>(N.poolou[u]||0)),a=UK.filter(u=>(N.poolou[u]||0)>(av[u]||0));a.forEach((u,i)=>{const d=de[i%Math.max(1,de.length)];for(let z=0;z<2;z++)suit(passant({t:"#e0752d",c:"#e0752d"}),[d?PORTE[d]:[8.8,24.4],[8.75,8.75],PORTE[u]],{d:z*420,v:17})})}}
+  if(actif("tuteur")&&h==0){const u=au(UK),p=PORTE[u];suit(passant({t:"#fff",v:"#197754"})+`<g transform="translate(13 5)">${passant({t:"#7fb2d9",s:"#f0b91e"})}</g>`,[[8.8,24.4],[8.75,8.75],p],{v:32})}
+  if(actif("ecole")&&h==1&&sem){const p=PORTE[au(UK)];for(let i=0;i<4;i++)suit(passant(i?{t:"#7fb2d9",s:"#fff"}:{t:"#197754"}),[[8.8,24.4],[8.75,8.75],p],{d:i*330})}
+  if(actif("retour")&&h==0){const u=[...UK].sort((a,b)=>N.U[b].a-N.U[a].a)[0],p=PORTE[u];suit(passant({t:"#9c9b95",s:"#c22d25"}),[[8.8,24.4],[8.75,8.75],p],{v:28});setTimeout(()=>ecr=="passe"&&flotte(u,"Bon retour","#197754"),2600)}
+  if(actif("prime")&&h==2)UK.forEach((u,i)=>setTimeout(()=>ecr=="passe"&&piece1(u),i*230));
+  if(actif("codage")&&h==0&&sem)["med","ger","blo"].forEach((u,i)=>dossier1(u,i*260));
+  if(actif("plan")&&h==0)for(let i=0;i<2;i++)suit(passant({t:"#fff"}),[PORTE[au(UK)],[10.9,9.4],[10.9,9.4]],{d:i*500})}
+let poolC="";
+const tombe=(html,u,z0,z1,d,dur)=>{const g=q1("[data-ev]");if(!g||calmeA())return;const[a,b]=I(POS[u][0]+3.5,POS[u][1]+5.2,HAU(u)),e=document.createElementNS(NSV,"g");e.innerHTML=html;e.style.opacity=0;g.append(e);e.animate([{transform:`translate(${a}px,${b+z0}px)`,opacity:0},{opacity:1,offset:.2},{transform:`translate(${a}px,${b+z1}px)`,opacity:1,offset:.85},{transform:`translate(${a}px,${b+z1}px)`,opacity:0}],{duration:dur,delay:d,easing:"ease-in"}).onfinish=()=>e.remove()};
+const piece1=u=>tombe(dc(0,0,10,"#f0b91e",'stroke="#262624" stroke-width="2.4"')+dl("M3-4Q-5-7-5 0T3 4M-7-1.4H1M-7 1.6H1","#262624",1.6),u,-70,-8,0,1100);
+function dossier1(u,d){const g=q1("[data-ev]");if(!g||calmeA())return;const A=I(POS[u][0]+3.5,POS[u][1]+3.5,HAU(u)),B=I(6.3,.8,HAU("med")+2),e=document.createElementNS(NSV,"g");e.innerHTML=dr(-9,-7,18,14,"#fff",'stroke="#262624" stroke-width="2"')+dr(-9,-10,9,4,"#f0b91e")+dl("M-5-2H5M-5 2H3","#23479a",2);e.style.opacity=0;g.append(e);e.animate([{transform:`translate(${A[0]}px,${A[1]}px) scale(.4)`,opacity:1},{transform:`translate(${(A[0]+B[0])/2}px,${Math.min(A[1],B[1])-60}px) rotate(-14deg)`,opacity:1},{transform:`translate(${B[0]}px,${B[1]}px) scale(.35)`,opacity:1}],{duration:1500/(vit>1?1.6:1),delay:d,easing:"ease-in-out"}).onfinish=()=>e.remove()}
+/* les projets sans bâtiment laissent aussi une trace fixe */
+function traces(){let s="";
+  if(actif("plan")){const[a,b]=I(10.7,9.1);s+=dl(`M${a-15} ${b}v-34M${a+15} ${b}v-34`,"#6b3a0d",3)+dr(a-20,b-38,40,24,"#fff",'stroke="#262624" stroke-width="2"')+rep(15,i=>dr(a-17+(i%5)*7,b-35+(i/5|0)*6.6,5.6,5,["#23479a","#f0b91e","#d2d1cc","#197754","#d2d1cc"][(i*3)%5]))}
+  if(actif("maq"))UK.forEach(u=>{const[x,y]=PORTE[u],[a,b]=I(x+2.2,y+.1);s+=dl(`M${a} ${b}v-14`,"#262624",2.4)+dr(a-13,b-31,26,18,"#23479a",'stroke="#fff" stroke-width="2"')+`<text data-mq="${u}" x="${a}" y="${b-17}" text-anchor="middle" fill="#fff" class="mq">${Math.ceil(M.besoin(N,u))}</text>`});
+  return s}
+const ondes=u=>{if(!actif("logi"))return"";const[a,b]=I(POS[u][0]+.6,POS[u][1]+5.6,HAU(u));return dl(`M${a} ${b}v-13`,"#262624",2.4)+dc(a,b-14,3,"#3566cc")+rep(3,i=>`<path d="M${a-5-i*5} ${b-18-i*4}Q${a} ${b-25-i*7} ${a+5+i*5} ${b-18-i*4}" fill="none" stroke="#3566cc" stroke-width="2.4" class="a1ond" style="animation-delay:${i*.3}s"/>`)};
+/* ce qui bouge en permanence devant les bâtiments */
+const animP={repos:(x,y)=>{const[a,b]=I(x+3.3,y+5.3);return dl(`M${a-20} ${b}v-20M${a+20} ${b}v-20`,"#6b3a0d",3)+`<g class="a1ham" style="transform-origin:${a}px ${b-20}px"><path d="M${a-20} ${b-19}Q${a} ${b+3} ${a+20} ${b-19}Q${a} ${b-5} ${a-20} ${b-19}z" fill="#c22d25"/>${dc(a-9,b-14,4.4,"#c98d63")}${dr(a-5,b-14,14,4,"#fff")}</g>`+rep(3,i=>`<text x="${a-8}" y="${b-22}" class="a1zz" style="animation-delay:${-i*.9}s">z</text>`)},
+self:(x,y)=>{const[a,b]=I(x+3.9,y+.8,2.1);return rep(3,i=>dc(a,b,4+i*2,"#fff",`class="a1fumT" style="animation-delay:${-i*1.1}s"`))+(()=>{const[c,d]=I(x+1,y+5.4);return`<g transform="translate(${c+13} ${d+3})">${passant({t:"#fff",c:"#fff"})}</g>`})()},
+sortie:(x,y)=>{const[a,b]=I(x+4.6,y+5.1);return dl(`M${a} ${b}v-30`,"#55554f",2.6)+dr(a-9,b-38,18,13,"#f0b91e")+dl(`M${a-4} ${b-31.5}h8`,"#262624",2.4)+`<g class="a1att" transform="translate(${a-13} ${b+4})">${passant({t:"#6a3f9c",s:"#8a4b12",h:"#d2d1cc"})}</g>`}};
+/* le chantier monte jour après jour */
+function chantier(){for(const id in N.PJ){const p=N.PJ[id];if(p.ok||p.pl==null)continue;const g=q1(`[data-ch="${id}"]`);if(g){const[,x,y]=M.TER[p.pl];g.innerHTML=murs(id,x,y)}}}
+const avance=id=>bn((N.w-N.PJ[id].w+N.t/21)/M.PJ[id][3],.08,1),murs=(id,x,y)=>{const f=avance(id),H=(id=="loge"?3.2:1.7)*f;return boite(x,y,4.6,4.6,H,"#9c9b95")+rep(3,i=>dl("M"+I(x+.8+i*1.5,y+4.6,0).map(v=>v.toFixed(1)).join(" ")+"L"+I(x+.8+i*1.5,y+4.6,H+.7).map(v=>v.toFixed(1)).join(" "),"#f0b91e",2.4))+dl("M"+I(x,y+4.6,H*.6).map(v=>v.toFixed(1)).join(" ")+"L"+I(x+4.6,y+4.6,H*.6).map(v=>v.toFixed(1)).join(" "),"#f0b91e",2.4)};
+const ouvriers=(x,y)=>rep(2,i=>{const[a,b]=I(x+1.2+i*2.1,y+5.3);return`<g transform="translate(${a} ${b})">${passant({t:"#e0752d",c:"#f0b91e",v:"#f0b91e"})}<g class="a1mar" style="animation-delay:${-i*.3}s"><path d="M5-11L12-17" stroke="#6b3a0d" stroke-width="2.4"/><path d="M9-20l6 5" stroke="#262624" stroke-width="4"/></g></g>`});
+/* ---------- l'inauguration : foule, ruban, confettis, puis le service voisin réagit */
+const SIGNE={repos:"Le service voisin récupère plus vite.",self:"La nuit, les équipes traversent pour manger chaud.",creche:"Regardez les parents, à 6 heures.",loge:"Les nouveaux habitent sur place et viennent à vélo.",sortie:"Les malades attendent leur taxi ici. Les lits se libèrent.",garde:"Un agent de sécurité fait sa ronde.",jour:"On arrive le matin, on repart le soir.",pool:"Les agents en orange vont où il manque du monde. Leurs fenêtres aussi.",plan:"Le tableau est au carrefour. On vient y lire son mois.",douze:"Deux relèves par jour au lieu de trois. Elles repartent lentement.",maq:"Devant chaque service, un panneau dit combien d'agents il faut.",ecole:"Les élèves en bleu clair suivent leur formatrice.",tuteur:"Un gilet vert accompagne chaque recrue.",retour:"Quelqu'un attend ceux qui reviennent d'arrêt.",logi:"Les ondes bleues : les plannings et la paie se parlent.",prime:"Une pièce tombe sur chaque toit, la nuit.",codage:"Les dossiers partent chaque matin vers le DIM, en médecine."};
+let ina=null,vise=null;
+function finIna(){if(!ina)return;clearTimeout(ina.m);const s=ina.suite;ina=null;q1(".a1ina")?.remove();q1("[data-fete]")?.remove();vise=null;zo=1;if(ecr!="passe")return;taille();s?.()}
+let file=[];
+function inaugure(id,suite){
+  if(ecr!="passe"||!N.PJ[id])return suite?.();carte1();
+  const pl=N.PJ[id].pl,lieu=pl!=null,t=lieu?M.TER[pl]:null,che=lieu?CHE[pl]:null,P=lieu?che.u[che.u.length-1]:[8.75,19.4],vo=lieu?t[0]:null;
+  ina={suite,m:0};if(!calmeA()){{const[m,n]=I(...P);vise=[lieu?(m+I(t[1]+2.3,t[2]+2.3)[0])/2:m,n+(innerWidth>999?-10:26)]}zo=1.7;taille()}
+  const[a,b]=I(...P),top=q1("[data-ev]"),fond=q1(`[data-${lieu?che.c:"ev"}]`),e=document.createElementNS(NSV,"g");e.setAttribute("data-fete","");
+  const C=["#c22d25","#23479a","#f0b91e","#197754","#f2a7c0"],[x,y]=lieu?I(t[1]+2.3,t[2]+2.3,2.6):[a,b-40];
+  e.innerHTML=`<g transform="translate(${a} ${b})">${rep(7,i=>`<g class="a1fou" style="--x:${(i-3)*17}px;--y:${10+(i%2)*8}px;animation-delay:${i*.09}s">${passant(i==3?{t:"#262624",s:"#c22d25"}:{t:i%3?undefined:"#fff"})}</g>`)}${dl("M-32 0v-19M32 0v-19","#f0b91e",4)}<path class="a1ru1" d="M-32-15H0" stroke="#c22d25" stroke-width="6"/><path class="a1ru2" d="M32-15H0" stroke="#c22d25" stroke-width="6"/></g>${rep(26,i=>`<g transform="translate(${x} ${y})"><rect class="a1con" x="-3" y="-4" width="6" height="8" fill="${C[i%5]}" style="--x:${((i*37)%170)-85}px;--h:${-46-(i*23)%60}px;animation-delay:${1.25+(i%6)*.06}s"/></g>`)}`;
+  if(!calmeA())(lieu&&che.c!="ar"?top:top||fond).append(e);
+  const d=document.createElement("button");d.className="a1ina";d.dataset.g="fete";d.innerHTML=`<strong>${M.PJ[id][0]}</strong><span>${h(SIGNE[id])}</span>`;q1(".a1vue").append(d);bruit("bien");
+  setTimeout(()=>{if(!ina)return;bruit("fin");(vo?[vo]:UK).forEach(u=>{q1(`[data-v="${u}"]`)?.animate([{translate:"0 0"},{translate:"0 -18px"},{translate:"0 0"},{translate:"0 -9px"},{translate:"0 0"}],{duration:900});if(vo)flotte(u,"Merci","#197754")})},1500);
+  ina.m=setTimeout(()=>finIna(),calmeA()?3500:4800)}
+
 /* ---------- l'hôpital en direct */
-const F=A1F,CLEL=CLEA+"-lundi",FS=[20,-6];
-let sel="ger",ong="eq",cal=0,vit=0,avant=1,horl=0,dit="",pose1=null,deplace=0,incO=null,aide=null,mot=null,zo=1,dedans=0,nd1=null;
-const ONG={eq:["Équipes",1],ca:["Recruter",1],bu:["Budget",2],pj:["Projets",2],bo:["Pourquoi",3],al:["Alliés",4]},ouv=k=>N.libre||N.w>=ONG[k][1];
+const F=A1F,CLEL=CLEA+"-lundi";
+let sel="urg",ong="si",cal=0,vit=0,horl=0,dit="",pose1=null,deplace=0,aide=null,mot=null,zo=1,dedans=0,nd1=null;
 const CAL=["Services","Fatigue","Lits","Effectifs"],col=v=>v<.45?"#197754":v<.62?"#f0b91e":v<.8?"#e0752d":"#c22d25",tx=c=>c=="#f0b91e"||c=="#e0752d"||c=="#7fb2d9"?"#262624":"#fff";
 const nF=k=>k=="nadia"?N.x.D:N.F[k],hum=v=>v>64?"gai":v>42?"neutre":v>25?"las":"dur",ALL=["nadia","odile","roche","victor"];
-const nb=(n,s)=>`${n} ${s}${n>1?"s":""}`,ke=n=>`${n} 000 €`,dj=n=>`<span class="a1dj" role="img" aria-label="${nb(n,"demi-journée")}">${"<i></i>".repeat(n)}</span>`;
+const nb=(n,s)=>`${n} ${s}${n>1?"s":""}`,ke=n=>`${n} 000 €`,dj=n=>`<span class="a1dj" role="img" aria-label="${nb(n,"action")}">${"<i></i>".repeat(n)}</span>`;
 const I=(x,y,z=0)=>[435+(x-y)*13.5,150+(x+y)*6.9-z*15],PT=a=>"M"+a.map(q=>I(...q).map(v=>v.toFixed(1)).join(" ")).join("L")+"Z";
 const POS={med:[0,0],urg:[10.5,0],ger:[0,10.5],blo:[10.5,10.5]},HAU=u=>Math.ceil(M.D0[u][0]/14)+.95;
 const boite=(x,y,w,d,H,toit,c1="var(--m1)",c2="var(--m2)",z=0)=>`<path class="m" d="${PT([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,H],[x,y+d,H]])}" style="fill:${c1}"/><path class="m" d="${PT([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,H],[x+w,y,H]])}" style="fill:${c2}"/><path d="${PT([[x,y,H],[x+w,y,H],[x+w,y+d,H],[x,y+d,H]])}" fill="${toit}"/>`;
 const PC={repos:"#7fb2d9",self:"#e0752d",creche:"#f2a7c0",loge:"#c22d25",sortie:"#197754",garde:"#23479a",jour:"#6a3f9c"};
 function batP(id,x,y,p){ // un bâtiment du joueur : chantier puis bâtiment
   const c=PC[id],w=4.6,f=N.PJ[id].ok?1:bn((N.w-N.PJ[id].w+N.t/21)/M.PJ[id][3],.08,1),H=(id=="loge"?3.2:1.7)*f,[a,b]=I(x+w/2,y+w/2,H);let s="";
-  if(f<1){const[g,k]=I(x+w,y+w/2,0);return boite(x,y,w,w,H,"#9c9b95")+`<path d="M${g} ${k}V${k-96}" stroke="#f0b91e" stroke-width="6"/><g class="a1grue" style="transform-origin:${g}px ${k-92}px"><path d="M${g-62} ${k-92}H${g+22}" stroke="#f0b91e" stroke-width="6"/><path d="M${g-50} ${k-92}v34" stroke="#262624" stroke-width="2"/><path d="M${g-57} ${k-58}h14v11h-14z" fill="#c22d25"/></g>`}
+  if(!N.PJ[id].ok){const[g,k]=I(x+w,y+w/2,0);return `<g data-ch="${id}">${murs(id,x,y)}</g>`+ouvriers(x,y)+`<path d="M${g} ${k}V${k-96}" stroke="#f0b91e" stroke-width="6"/><g class="a1grue" style="transform-origin:${g}px ${k-92}px"><path d="M${g-62} ${k-92}H${g+22}" stroke="#f0b91e" stroke-width="6"/><path d="M${g-50} ${k-92}v34" stroke="#262624" stroke-width="2"/><path d="M${g-57} ${k-58}h14v11h-14z" fill="#c22d25"/></g>`}
   s=ombreB(x,y,w,1.6)+boite(x,y,w,w,H,"#e9e8e4")+sol4(x+.25,y+.25,w-.5,w-.5,c,H+.01)+(id=="loge"?rep(3,i=>vitres(x,y,w,.2+i,4,"#f0b91e")):vitres(x,y,w,.75,id=="garde"?3:4,"#a9c1c9"))+(autourP[id]?.(x,y)||"");const e={repos:dc(a,b,11,"#fff")+dc(a+6,b-3,9,c),self:dc(a,b,12,"#fff")+dc(a,b,6,c),creche:dr(a-14,b-5,11,11,"#c22d25")+dr(a+2,b-5,11,11,"#23479a")+dp(`M${a-7} ${b-6}l7-13 7 13z`,"#f0b91e"),loge:rep(3,i=>dr(a-17+i*13,b-6,8,10,"#f0b91e",'class="led"')),sortie:dp(`M${a-14} ${b-5}h14v-7l14 12-14 12v-7h-14z`,"#fff"),garde:dp(`M${a-11} ${b-11}h22v9q0 11-11 15-11-4-11-15z`,"#fff"),jour:dc(a,b,9,"#f0b91e",'class="a1sol"')+rep(8,i=>dl(`M${a+12*Math.cos(i*.785)} ${b+12*Math.sin(i*.785)}L${a+17*Math.cos(i*.785)} ${b+17*Math.sin(i*.785)}`,"#f0b91e",3))}[id];
-  return s+e;
+  return s+e+(animP[id]?.(x,y)||"");
 }
 function terrain(i){const[u,x,y]=M.TER[i],id=Object.keys(N.PJ).find(k=>N.PJ[k].pl===i);
   if(id)return`<g data-g="bati:${id}" role="button" tabindex="0" aria-label="${M.PJ[id][0]}" class="a1bat">${batP(id,x,y)}</g>`;
@@ -3704,52 +3799,170 @@ function bati(u){const[x,y]=POS[u],n=M.D0[u][0],H=HAU(u),w=7;let f="",k=0;
   for(let e=0;e<Math.ceil(n/14);e++)for(let i=0;i<14&&k<n;i++,k++){const z=.9+e,a=(i%7)*.96+.25,b=a+.62;
     f+=`<path data-w="${u}${k}" d="${i<7?PT([[x+a,y+w,z],[x+b,y+w,z],[x+b,y+w,z+.6],[x+a,y+w,z+.6]]):PT([[x+w,y+w-a,z],[x+w,y+w-b,z],[x+w,y+w-b,z+.6],[x+w,y+w-a,z+.6]])}"/>${k%4==1?(()=>{const[m,n]=i<7?I(x+a+.3,y+w,z+.02):I(x+w,y+w-a-.3,z+.02);return`<path class="sil" d="M${(m-2.6).toFixed(1)} ${n.toFixed(1)}v-4.4a2.6 2.6 0 0 1 5.2 0v4.4z"/>`})():""}`}
   const[l,m]=I(x+3.5,y+3.9,H),[g,o]=I(x+3.5,y+3.5,H+3),et=rep(Math.ceil(n/14),e=>`<path d="M${[[x,y+w,.82+e],[x+w,y+w,.82+e],[x+w,y,.82+e]].map(q=>I(...q).map(v=>v.toFixed(1)).join(" ")).join("L")}" class="etg"/>`);
-  return`<g class="a1bat${sel==u?" sel":""}" data-g="u:${u}" data-b="${u}" tabindex="0" role="button" aria-label="${UN[u][0]}">${boite(x,y,w,w,H,"#e9e8e4")}${sol4(x+.32,y+.32,w-.64,w-.64,UN[u][1],H+.01,`data-t="${u}"`)}${neigeT(x,y,H)}${et}${f}${porteB(x,y,UN[u][1])}${TOIT[u](x,y,H)}<text data-n="${u}" stroke="${UN[u][1]}" fill="${UN[u][2]}" x="${l}" y="${m+9}" text-anchor="middle">${UN[u][0]}</text><g data-v="${u}" transform="translate(${g} ${o})"></g></g>`}
+  return`<g class="a1bat${sel==u?" sel":""}" data-g="u:${u}" data-b="${u}" tabindex="0" role="button" aria-label="${UN[u][0]}">${boite(x,y,w,w,H,"#e9e8e4")}${sol4(x+.32,y+.32,w-.64,w-.64,UN[u][1],H+.01,`data-t="${u}"`)}${neigeT(x,y,H)}${et}${f}${porteB(x,y,UN[u][1])}${ondes(u)}${TOIT[u](x,y,H)}<text data-n="${u}" stroke="${UN[u][1]}" fill="${UN[u][2]}" x="${l}" y="${m+9}" text-anchor="middle">${UN[u][0]}</text><g data-v="${u}" transform="translate(${g} ${o})"></g></g>`}
 const visage=v=>{const c=v<42?"#4fae88":v<60?"#f0b91e":v<74?"#e0752d":"#c22d25",b=v<42?"M-7 3Q0 11 7 3":v<60?"M-6 6H6":v<74?"M-6 8Q0 2 6 8":"M-7 9Q0-1 7 9";return`<circle r="15" fill="${c}" stroke="#262624" stroke-width="3"/><circle cx="-5" cy="-4" r="2.2" fill="#262624"/><circle cx="5" cy="-4" r="2.2" fill="#262624"/><path d="${b}" fill="none" stroke="#262624" stroke-width="3" stroke-linecap="round"/>`};
 function carteS(){const s=M.saison(N.w),sol={hiver:"#e6ebf2",printemps:"#b7cfa6",ete:"#cbbf84",automne:"#c3a878"}[s],tr={hiver:"#cfd6e2",printemps:"#d9dcd0",ete:"#e2dcc4",automne:"#dccbb0"}[s],ar=arbreS;
   return`<svg class="a1hop" viewBox="0 -28 870 530" role="group" aria-label="L'hôpital de Port-Clair, une fenêtre allumée par agent présent" style="--sol:${sol};--tr:${tr}"><rect class="ciel" x="-900" y="-900" width="2700" height="2400"/><g class="etoiles">${rep(18,i=>dc((i*97)%860,-22+((i*53)%120),1.7,"#fff"))}</g>${dc(120,66,30,"#f0b91e",'class="astre"')}${nuages()}${port()}${oiseaux()}${bordQ()}<path class="sol" d="${PT([[-7,-7],[24.7,-7],[24.7,24.7],[-7,24.7]])}"/>${trottoirs()}<path class="rue" d="${PT([[7.6,-7],[9.9,-7],[9.9,24.7],[7.6,24.7]])}"/><path class="rue" d="${PT([[-7,7.6],[24.7,7.6],[24.7,9.9],[-7,9.9]])}"/><g class="marq">${rues()}</g>
-  ${ar(-5,-5)}${ar(-2.4,-4.4)}${ar(-5.8,-1.5,.8)}${terrain(1)}${terrain(0)}${ar(6.9,-3,.8)}${terrain(2)}${bati("med")}${lampad(7.3,-1)}${terrain(3)}${bati("urg")}${ar(22,-5)}${ar(23.6,-2,.8)}${terrain(4)}${lampad(-1.5,7.3)}${bati("ger")}${ar(-5,21)}${ar(-6,18.6,.8)}${garees()}<g data-q></g><g data-rue></g>${lampad(18.6,7.4)}${lampad(7.4,18.6)}${bati("blo")}${terrain(6)}${terrain(5)}${terrain(7)}${ar(21,21)}${ar(23.4,18.8,.8)}${ar(18.9,23.5,.8)}${ar(6.2,23.2)}${ar(23.2,6.3)}<g data-ev></g>${s=="hiver"?rep(34,i=>dc(12+(i*83)%850,-30,2.5+i%3,"#fff",`class="a1chute" style="animation-delay:${-i*.31}s;animation-duration:${7+i%5}s"`)):s=="automne"&&N.w%3==0?rep(30,i=>`<path d="M${(i*71)%860}-30l-5 16" stroke="#cfe0ee" stroke-width="2.4" class="a1pluie" style="animation-delay:${-i*.11}s"/>`):s=="automne"?rep(12,i=>dr((i*83)%850,-30,7,5,["#e0752d","#c22d25","#f0b91e"][i%3],`class="a1chute" style="animation-delay:${-i*.7}s;animation-duration:${8+i%4}s"`)):""}<g data-bul></g></svg>`}
-/* ---------- l'écran */
+  ${ar(-5,-5)}${ar(-2.4,-4.4)}${ar(-5.8,-1.5,.8)}${terrain(1)}${terrain(0)}${ar(6.9,-3,.8)}${terrain(2)}<g data-ar></g>${bati("med")}${lampad(7.3,-1)}${terrain(3)}${bati("urg")}${ar(22,-5)}${ar(23.6,-2,.8)}${terrain(4)}${lampad(-1.5,7.3)}<g data-mi></g>${bati("ger")}${ar(-5,21)}${ar(-6,18.6,.8)}${garees()}${traces()}<g data-q></g><g data-rue></g>${lampad(18.6,7.4)}${lampad(7.4,18.6)}${bati("blo")}${terrain(6)}${terrain(5)}${terrain(7)}${ar(21,21)}${ar(23.4,18.8,.8)}${ar(18.9,23.5,.8)}${ar(6.2,23.2)}${ar(23.2,6.3)}<g data-ev></g>${s=="hiver"?rep(34,i=>dc(12+(i*83)%850,-30,2.5+i%3,"#fff",`class="a1chute" style="animation-delay:${-i*.31}s;animation-duration:${7+i%5}s"`)):s=="automne"&&N.w%3==0?rep(30,i=>`<path d="M${(i*71)%860}-30l-5 16" stroke="#cfe0ee" stroke-width="2.4" class="a1pluie" style="animation-delay:${-i*.11}s"/>`):s=="automne"?rep(12,i=>dr((i*83)%850,-30,7,5,["#e0752d","#c22d25","#f0b91e"][i%3],`class="a1chute" style="animation-delay:${-i*.7}s;animation-duration:${8+i%4}s"`)):""}<g data-bul></g></svg>`}
+
+/* ---------- un tour : lire la situation, décider, valider, voir les conséquences */
+const MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],nomT=(m=N.mo)=>N.libre?MOIS[(m-1)%12]:`Semaine ${m}`,unT=()=>N.libre?"mois":"semaine",ceT=()=>N.libre?"ce mois-ci":"cette semaine",finT=()=>N.libre?"à la fin du mois":"à la fin de la semaine",moisDe=w=>{let m=1,f=1;while(m<12&&w>=f+[4,4,5][(m-1)%3]){f+=[4,4,5][(m-1)%3];m++}return m};
+const du=w=>w<=0?"maintenant":N.libre?(()=>{const m=moisDe(N.w+w)-N.mo;return m<=0?ceT():`en ${MOIS[Math.min(11,N.mo+m-1)].toLowerCase()}`})():`dans ${nb(w,"semaine")}`,copie=o=>JSON.parse(JSON.stringify(o));
+let PV=null,SV=null,pq1=0,phase=0,pas1=null;
+const refait=()=>{PV=M.prevoit(N)};
+const art=u=>ART[u][2],aux={urg:"aux urgences",med:"en médecine",ger:"en gériatrie",blo:"au bloc"},maj1=s=>s[0].toUpperCase()+s.slice(1);
+const cf=v=>v<46?"ok":v<60?"mo":v<74?"fo":"gr",ce=(p,b)=>p>=b?"ok":p>=b*.93?"mo":p>=b*.85?"fo":"gr",cl=v=>v<.9?"ok":v<.98?"mo":"gr";
+/* z : moyenne de la dernière semaine. Sinon, les présents d'aujourd'hui face au besoin moyen */
+const vals=(S,u,z)=>{const m=S.mm[u],p=Math.round(z?m[0]:M.presents(S)[u]),b=Math.round(m[1]),o=M.ouverts(S,u);return{p,b,us:Math.round(S.U[u].us),l:Math.min(Math.round(m[2]),u=="urg"?99:o),o,sj:Math.round((S.sej||M.REF)[u]),a:Math.round(S.U[u].a*100)}};
+/* les événements que la situation prépare */
+const menaces=S=>{const s=M.saison(S.w-1);return F.EV.filter(e=>!(N.vus||[]).slice(-3).includes(e.id)).map(e=>({e,r:e.r(S,s)})).filter(z=>z.r>=.82).sort((a,b)=>(a.e.bon||0)-(b.e.bon||0)||b.r-a.r)};
+function debut(){ // le joueur a la main
+  if(N.vue!="plan"){N.jet+=N.bonus||0;N.bonus=0;N.av0=null;N.entre0=N.entre;N.log=[]}
+  N.vue="plan";N.av0??=copie({...N,av0:null});garde();try{localStorage.setItem(CLEL,JSON.stringify(N))}catch{}
+  ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1?"libre":null;vit=0;semaine()}
+const ONG={si:["Situation",1],ag:["Agir",1],pj:["Projets",2],bu:["Budget",2],al:["Alliés",3]},ouv=k=>N.libre||N.mo>=ONG[k][1];
 function semaine(){
-  ecr="plan";N.vue="plan";const P=P0();
-  pose(`${barreH()}<div class="a1vif"><div class="a1vue"><div class="a1def">${vueS()}</div><div class="a1jet" data-jet></div><button class="a1voir" data-g="cal">Voir : <b>${CAL[cal]}</b></button><div class="a1zo"><button data-g="zoom:1" aria-label="Agrandir">+</button><button data-g="zoom:-1" aria-label="Réduire">−</button></div><button class="a1ent" data-g="entre"></button><div class="a1al" data-al></div></div>
-  <div class="a1tps"><div class="a1sm">${["Lu","Ma","Me","Je","Ve","Sa","Di"].map(j=>`<b><i></i><span>${j}</span></b>`).join("")}</div>${[["0","Pause",`<path d="M4 3h5v14H4zM11 3h5v14h-5z"/>`],["1","Vitesse normale",`<path d="M5 3l11 7-11 7z"/>`],["3","Vitesse rapide",`<path d="M2 3l8 7-8 7zM10 3l8 7-8 7z"/>`]].map(([v,l,p])=>`<button data-g="vit:${v}" aria-label="${l}"><svg viewBox="0 0 20 20" aria-hidden="true">${p}</svg></button>`).join("")}</div>
-  <p class="a1fil" role="status" data-fil></p></div><div class="a1cote"><nav class="a1ong" aria-label="Gestion">${Object.keys(ONG).filter(ouv).map(k=>`<button data-g="ong:${k}">${ONG[k][0]}</button>`).join("")}</nav><div class="a1pan" id="a1pan"></div></div>`,"gest");
-  taille();panneau();maj();allure(vit);musique("calme",tensionP());fluide();
-}
-let lent=0;
-/* si le téléphone peine, on arrête vagues, nuages et flocons */
-function fluide(){if(lent)return P0().classList.add("leger");let n=0,t0=0;const f=t=>{if(ecr!="plan"||document.hidden)return;t0||=t;n++;if(t-t0<2500)return requestAnimationFrame(f);if(n/(t-t0)*1000<42){lent=1;P0().classList.add("leger")}};requestAnimationFrame(f)}
+  ecr="plan";N.vue="plan";refait();
+  pose(`${barreH()}<div class="a1vif"><div class="a1vue"><div class="a1def">${vueS()}</div><button class="a1voir" data-g="cal">Voir : <b>${CAL[cal]}</b></button><div class="a1zo"><button data-g="zoom:1" aria-label="Agrandir">+</button><button data-g="zoom:-1" aria-label="Réduire">−</button></div><button class="a1ent" data-g="entre"></button></div></div>
+  <div class="a1cote"><nav class="a1ong" aria-label="Gestion">${Object.keys(ONG).filter(ouv).map(k=>`<button data-g="ong:${k}">${ONG[k][0]}</button>`).join("")}<button class="a1bc" data-g="ong:ca">Carte</button></nav><div class="a1pan" id="a1pan"></div><p class="a1fil" role="status" data-fil hidden></p><div class="a1val"><div data-jet></div><button data-g="valide">Valider ${N.libre?nomT().toLowerCase():"la semaine"}</button></div></div>`,"gest tour");
+  panneau();taille();maj();musique("calme",tensionP())}
 const tensionP=()=>bn(.08+(52-Math.min(N.x.E,N.x.P,N.x.D))/90+N.q/60,0,.9);
-const q1=s=>P0().querySelector(s),qn=s=>P0().querySelectorAll(s);
-const vueS=()=>dedans?interieur(sel):carteS();
+const q1=s=>P0().querySelector(s),qn=s=>P0().querySelectorAll(s),vueS=()=>dedans?interieur(sel):carteS();
 function carte1(){const d=q1(".a1def");if(!d)return;const x=d.scrollLeft,y=d.scrollTop;d.innerHTML=vueS();taille(1);d.scrollLeft=x;d.scrollTop=y;maj()}
-function taille(garde){ // le zoom agrandit le dessin, la fenêtre ne bouge pas
-  const d=q1(".a1def"),s=d?.firstElementChild;if(!s)return;const large=innerWidth>999;if(!d.dataset.h){d.dataset.h=d.clientHeight||s.getBoundingClientRect().height}
-  const H=large?d.parentNode.clientHeight:+d.dataset.h,W=large?d.parentNode.clientWidth:H*870/530;d.style.height=H+"px";d.style.width=large?W+"px":"";s.style.height=H*zo+"px";s.style.width=W*zo+"px";
-  if(!garde){const[a,b]=zo>1&&!dedans?I(POS[sel][0]+3.5,POS[sel][1]+3.5,2):[435,237],e=Math.min(W/870,H/530)*zo,ox=(W*zo-870*e)/2,oy=(H*zo-530*e)/2;if(dedans){d.scrollLeft=(d.scrollWidth-d.clientWidth)/2;d.scrollTop=(d.scrollHeight-d.clientHeight)/2}else{d.scrollLeft=ox+a*e-d.clientWidth/2;d.scrollTop=oy+(b+28)*e-H/2}}
-  const b=q1(".a1ent");b.textContent=dedans?"Sortir":`Entrer : ${UN[sel][0]}`;qn(".a1zo button")[0].disabled=zo>=3;qn(".a1zo button")[1].disabled=zo<=1;qn(".a1voir")[0].hidden=!!dedans}
-function jauges(){Object.keys(JG).forEach((k,i)=>{const d=qn(".a1haut .a1jg>div")[i];if(d){d.firstChild.style.height=niv(k)+"%";d.setAttribute("aria-label",`${JG[k][0]} : ${Math.round(niv(k))} sur 100`)}})}
+function taille(garde){const d=q1(".a1def"),s=d?.firstElementChild;if(!s)return;const large=innerWidth>999,v=d.parentNode,H=v.clientHeight,W=v.clientWidth*(large?1:1.5);if(!H)return;d.style.height=H+"px";d.style.width=v.clientWidth+"px";s.style.height=H*zo+"px";s.style.width=W*zo+"px";
+  if(!garde){const[a,b]=vise&&!dedans?vise:zo>1&&!dedans?I(POS[sel][0]+3.5,POS[sel][1]+3.5,2):[435,237],e=Math.min(W/870,H/530)*zo;if(dedans){d.scrollLeft=(d.scrollWidth-d.clientWidth)/2;d.scrollTop=(d.scrollHeight-d.clientHeight)/2}else{d.scrollLeft=(W*zo-870*e)/2+a*e-d.clientWidth/2;d.scrollTop=(H*zo-530*e)/2+(b+28)*e-H/2}}
+  const b=q1(".a1ent");b.textContent=dedans?"Sortir":`Entrer : ${UN[sel][0]}`;qn(".a1zo button")[0].disabled=zo>=3;qn(".a1zo button")[1].disabled=zo<=1;q1(".a1voir").hidden=!!dedans}
 function maj(){
-  if(ecr!="plan")return;const p=M.presents(N),nuit=N.t%3==2,sv=q1(".a1hop");if(!sv)return;
-  sv.classList.toggle("noc",nuit);sv.classList.toggle("soir",N.t%3==1);jauges();if(dedans)majInt(sv);else{
-  UK.forEach(u=>{const q=N.U[u],v=Math.round(p[u]-q.renf),l=p[u];
-    for(let k=0;k<M.D0[u][0];k++){const w=sv.querySelector(`[data-w="${u}${k}"]`),c=k<v?"l":k<l?"r":"";if(w.dataset.c!==c){w.dataset.c=c}}
-    const val=[0,q.us/92,q.p/M.ouverts(N,u)*.78,bn((M.besoin(N,u)/l-.7)/.55,0,1)][cal],c=cal?col(val):UN[u][1];sv.querySelector(`[data-t="${u}"]`).setAttribute("fill",c);
-    const t=sv.querySelector(`[data-n="${u}"]`);t.textContent=cal?[0,`${Math.round(q.us)} %`,`${Math.round(q.p)} / ${M.ouverts(N,u)}`,`${Math.round(l)} / ${Math.ceil(M.besoin(N,u))}`][cal]:UN[u][0];t.setAttribute("fill",cal?tx(c):UN[u][2]);t.setAttribute("stroke",c);
+  if(ecr!="plan"&&ecr!="passe")return;const sv=q1(".a1hop");jauges();
+  if(sv){const p=M.presents(N);sv.classList.toggle("noc",phase==2);sv.classList.toggle("soir",phase==1);
+  if(dedans)majInt(sv);else UK.forEach(u=>{const q=N.U[u],l=p[u],v=Math.round(l-q.renf),po1=(N.poolou||{})[u]||0;
+    for(let k=0;k<M.D0[u][0];k++){const w=sv.querySelector(`[data-w="${u}${k}"]`),c=k<v-po1?"l":k<v?"p":k<l?"r":"";if(w.dataset.c!==c)w.dataset.c=c}
+    const z=vals(N,u),val=[0,q.us/92,q.p/M.ouverts(N,u)*.78,bn((M.besoin(N,u)/l-.7)/.55,0,1)][cal],c=cal?col(val):UN[u][1];sv.querySelector(`[data-t="${u}"]`).setAttribute("fill",c);
+    const t=sv.querySelector(`[data-n="${u}"]`);t.textContent=cal?[0,`${z.us} %`,`${z.l} / ${z.o}`,`${z.p} / ${z.b}`][cal]:UN[u][0];t.setAttribute("fill",cal?tx(c):UN[u][2]);t.setAttribute("stroke",c);
     sv.querySelector(`[data-v="${u}"]`).innerHTML=visage(q.us)});
-  sv.querySelector("[data-q]").innerHTML=rep(Math.min(10,Math.ceil(N.q)),i=>{const[a,b]=I(12+(i%5)*1.6,8.2+(i/5|0)*1.1);return`<g class="a1branc">${dr(a-9,b-9,18,5,"#fff")}${dc(a-6,b-11,3.5,"#c98d63")}${dr(a-2,b-12,11,4,"#7fb2d9")}${dc(a-6,b-2,2,"#262624")}${dc(a+6,b-2,2,"#262624")}</g>`});
-  }
-  const j=q1("[data-jet]");if(+j.dataset.n!==N.jet){j.dataset.n=N.jet;j.innerHTML=rep(Math.max(0,N.jet),i=>"<i></i>");j.setAttribute("aria-label",nb(N.jet,"demi-journée"));j.setAttribute("role","img")}
-  qn(".a1sm b").forEach((b,i)=>{b.firstChild.style.width=bn((N.t-i*3)/3*100)+"%"});
-  const fil=q1("[data-fil]");if(fil.textContent!==dit)fil.textContent=dit;
-  bulles();jaugesU();
-}
-function jaugesU(){if(ong!="eq"||incO!=null)return;const q=N.U[sel],p=M.presents(N)[sel],b=M.besoin(N,sel),o=M.ouverts(N,sel);[[p/b*76,`${Math.round(p)} présents, il en faut ${Math.ceil(b)}`,p<b*.93?"#c22d25":p<b?"#e0752d":"#197754"],[q.us,`${q.us<42?"Ils tiennent":q.us<60?"Ça tire":q.us<74?"À bout":"Ils craquent"}, ${Math.round(q.a*100)} % d'absents`,col(q.us/92)],[q.p/o*100,`${Math.round(q.p)} malades, ${o} lits${sel=="urg"&&N.q>.5?`, ${Math.ceil(N.q)} en attente`:""}`,q.p/o>.97?"#c22d25":"#23479a"]].forEach(([v,t,c],i)=>{const d=q1(`[data-ju="${i}"]`);if(!d)return;d.firstChild.style.width=bn(v)+"%";d.firstChild.style.background=c;d.querySelector("span").textContent=t})}
-function bulles(){const A=N.inc.filter(i=>i.o),al=q1("[data-al]"),z=(dedans||zo>1)&&incO==null?A.map(i=>i.i).join():"";if(al.dataset.k!==z){al.dataset.k=z;al.innerHTML=z?A.map(i=>`<button data-g="inc:${i.i}">${UN[F.INC[i.i].u][0]} : on vous appelle</button>`).join(""):""}
-  const g=q1("[data-bul]");if(!g)return;const k=A.map(i=>i.i+":"+(incO==i.i)).join();
-  if(g.dataset.k!==k){g.dataset.k=k;g.innerHTML=A.map(i=>{const u=F.INC[i.i].u,[a,b]=I(POS[u][0]+3.5,POS[u][1]+3.5,HAU(u)+6.2);return`<g data-g="inc:${i.i}" role="button" tabindex="0" aria-label="Un problème : ${UN[u][0]}" class="a1bul"><path d="M${a-24} ${b-24}h48v42h-16l-8 13-8-13h-16z" fill="#c22d25"/><rect x="${a-4}" y="${b-17}" width="8" height="18" fill="#fff"/><rect x="${a-4}" y="${b+5}" width="8" height="8" fill="#fff"/></g>`}).join("")}}
-/* petits événements animés sur la carte */
+  if(!dedans)sv.querySelector("[data-q]").innerHTML=rep(Math.min(10,Math.ceil(N.q-.3)),i=>{const[a,b]=I(12+(i%5)*1.6,8.2+(i/5|0)*1.1);return`<g>${dr(a-9,b-9,18,5,"#fff")}${dc(a-6,b-11,3.5,"#c98d63")}${dr(a-2,b-12,11,4,"#7fb2d9")}${dc(a-6,b-2,2,"#262624")}${dc(a+6,b-2,2,"#262624")}</g>`})}
+  const j=q1("[data-jet]");if(j&&j.dataset.n!=N.jet){j.dataset.n=N.jet;j.innerHTML=`${dj(Math.max(0,N.jet))}<span>${N.jet?`${nb(N.jet,"action")} à jouer`:"Plus d'action"}</span>`}
+  const f=q1("[data-fil]");if(f){f.hidden=!dit;if(f.textContent!==dit)f.textContent=dit}}
+/* ---------- la situation */
+const cel=(v,s,c,pv,ps,cp)=>`<td class="${c}"><b>${v}</b>${s?`<small>${s}</small>`:""}${pv!=null?`<em class="${cp}"><i>${pv}</i></em>`:""}</td>`;
+function verdict(){ // le problème qui pèse le plus, d'après la prévision
+  const L=[];UK.forEach(u=>{const a=vals(N,u),b=vals(PV,u,1),m=b.b-b.p;if(m>1)L.push([m*3+Math.max(0,b.us-55),`${a.p>=a.b?`${N.libre?`Fin ${nomT().toLowerCase()}`:"À la fin de la semaine"}, il manquera`:"Il manque"} ${m} agents ${aux[u]}${M.grippe(PV.w-1)&&!M.grippe(N.w)?", à cause de la grippe":M.conges(PV.w-1)&&!M.conges(N.w)?", à cause des congés d'été":M.chaud(PV.w-1)?", à cause de la canicule":""}. La fatigue ${b.us>a.us+1?`va passer de ${a.us} à ${b.us} %`:`y est de ${a.us} %`}.`,"ag",u,`Agir ${aux[u]}`]);else if(b.us>=60)L.push([b.us-50,`La fatigue atteint ${a.us} % ${aux[u]}, avec un effectif complet.`,"ag",u,`Agir ${aux[u]}`])});
+  if(PV.q>2)L.push([PV.q*4,`${Math.ceil(PV.q)} malades vont attendre un lit sur un brancard. La médecine et la gériatrie sont pleines.`,"ag","med","Agir en médecine"]);
+  if(PV.k<40)L.push([60-PV.k*.6,`La réserve tombe à ${ke(Math.round(PV.k))} ${finT()}.`,"bu",0,"Voir le budget"]);if(N.x.D<42)L.push([42-N.x.D+8,`Le dialogue est à ${Math.round(N.x.D)}. ${N.x.D<34?"La grève approche.":"Vos décisions passent mal."}`,"al",0,"Voir vos alliés"]);
+  return L.sort((a,b)=>b[0]-a[0])[0]||[0,"Rien d'urgent. C'est le moment de lancer un projet.","pj",0,"Voir les projets"]}
+function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z=vals(S,u,S==PV);s.p+=z.p;s.b+=z.b;s.us+=z.us/4;s.l+=z.l;s.o+=z.o;s.sj+=u=="urg"?0:z.sj;return s},{p:0,b:0,us:0,l:0,o:0,sj:0}),T=tot(N),P=tot(PV),bN=M.budget(N),pr=N.pro!=null?M.DEM[N.pro]:null;
+  const av=[...N.att.map(([w,u,n])=>[w,`${nb(n,"recrue")} ${aux[u]}`]),...Object.keys(N.PJ).filter(i=>!N.PJ[i].ok).map(i=>[N.PJ[i].f,`${M.PJ[i][0]} : ouverture`]),...N.dem.map(d=>[d.f,`${PERS[M.DEM[d.i].q][0]} : ${M.DEM[d.i].t}`]),...(N.firA>N.w?[[N.firA,"Réponse de l'ARS sur le FIR"]]:[]),...(N.libre?[[4,"Grippe : plus de malades, plus d'absents"],[14,"La clinique de la ville ferme ses urgences la nuit : 13 % de passages en plus"],...(N.F.roche<62?[[24,"Un chirurgien veut partir. Le docteur Roche peut le retenir s'il vous soutient (62)"]]:[]),[27,"Congés d'été : un agent sur dix absent, jusqu'en septembre"],[29,"Canicule attendue : urgences et gériatrie chargées"],[37,"Rentrée : les absences remontent"],[43,"Visite de certification : il faut 72 en Soins et 45 en Dialogue"],[50,"Retour de la grippe"]].filter(z=>z[0]>=N.w&&z[0]<N.w+14):[])].filter(z=>z[0]>=N.w).sort((a,b)=>a[0]-b[0]).slice(0,6);
+  return`<div class="a1ver"><p>${h(v[1])}</p><button data-g="aller:${v[2]}:${v[3]}">${v[4]}</button></div>
+  <table class="a1tab"><caption>Les effectifs et l'activité</caption><thead><tr><th></th><th>Agents</th><th>Fatigue</th><th>Lits</th><th>Séjours</th></tr></thead><tbody>${UK.map(u=>{const a=vals(N,u),b=vals(PV,u,1);return`<tr data-g="aller:ag:${u}"><th><button data-g="aller:ag:${u}" style="--c:${UN[u][1]}">${UN[u][0]}</button></th>${cel(a.p,`/ ${a.b}`,ce(a.p,a.b),`${b.p} / ${b.b}`,0,ce(b.p,b.b))}${cel(a.us+" %","",cf(a.us),b.us+" %",0,cf(b.us))}${cel(a.l,`/ ${a.o}`,cl(a.l/a.o),`${b.l} / ${b.o}`,0,cl(b.l/b.o))}${cel(a.sj,"","nu",b.sj,0,"nu")}</tr>`}).join("")}<tr class="to"><th>Total</th>${cel(T.p,`/ ${T.b}`,"nu",`${P.p} / ${P.b}`,0,"nu")}${cel(Math.round(T.us)+" %","","nu",Math.round(P.us)+" %",0,"nu")}${cel(T.l,`/ ${T.o}`,"nu",`${P.l} / ${P.o}`,0,"nu")}${cel(T.sj,"","nu",P.sj,0,"nu")}</tr></tbody></table>
+  <p class="a1det">En grand : aujourd'hui. En dessous : ${finT()}, si vous validez maintenant. Agents présents sur agents nécessaires. Séjours par semaine, passages pour les urgences.</p>
+  <div class="a1cinq">${Object.keys(JG).filter(k=>k!="J").map(k=>{const a=Math.round(niv(k)),b=Math.round(k=="K"?bn(PV.k/3.5):PV.x[k]);return`<div><span>${JG[k][0]}</span><b>${a}</b><em class="${b>a?"ha":b<a?"ba":""}">${b>a?"▲":b<a?"▼":"="} ${b}</em></div>`}).join("")}</div>
+  ${me.length?`<h3>Ce qui se prépare</h3><div class="a1men">${me.slice(0,4).map(({e,r:x})=>`<div class="${e.bon?"bo":x>=1?"va":"ri"}"><strong>${e.bon?(x>=1?"Bonne nouvelle":"Bientôt"):x>=1?"Va arriver":"Risque"} : ${h(TIT[e.id])}</strong><span>${pcq(e.pq(PV))}.${e.ev?` Pour l'éviter : ${h(e.ev)}.`:""}</span></div>`).join("")}</div>`:""}
+  ${pr&&ouv("al")?`<h3>On vous demande</h3><div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,"#23479a")}${fig(pr.q,0,0,1.05,0,hum(nF(pr.q)))}</svg><div><strong>${PERS[pr.q][0]}</strong><p>${h(pr.t)} Avant ${echeance(N.pro)}.</p></div></div><div class="a1choix deux"><button data-g="oui"><span>Je le promets</span></button><button data-g="non"><span>Je ne peux pas</span></button></div>`:""}
+  ${av.length?`<h3>À venir</h3><ul class="a1ave">${av.map(([w,t])=>`<li><b>${maj1(du(w-N.w))}</b><span>${h(t)}</span></li>`).join("")}</ul>`:""}`}
+const pcq=s=>h((/^[aeiouéèê]/i.test(s)?"Parce qu'":"Parce que ")+s),nbs=s=>s.replace(/ ([%€»:;?!])/g,"\u00a0$1");
+const TIT={vitre:"un malade s'énerve aux urgences",repos:"un planning illégal",medecin:"un médecin veut partir",h52:"52 heures en une semaine",cadre:"une cadre s'épuise",plainte:"une plainte de famille",bus:"un résident se perd",toilettes:"trois arrêts le même matin",froid:"les vestiaires gelés",chaleur:"la canicule",pince:"un geste violent au bloc",clinique:"la clinique débauche",retard:"les opérations prennent du retard",interim:"les titulaires se comparent aux intérimaires",demitour:"une ambulance fait demi-tour",recrues:"des recrues livrées à elles-mêmes",tract:"un tract sur la dette sociale",chaises:"des agents déplacés de trop",journal:"la presse s'en mêle",serviette:"une offre douteuse",rose:"l'anniversaire de Rose",spontanee:"des candidatures spontanées"};
+const echeance=i=>{let m=N.mo;for(let k=0;k<(N.libre?M.DEM[i].s>=6?3:2:M.DEM[i].s);k++)m++;return N.libre?`le début ${/^[AO]/.test(MOIS[(m-1)%12])?"d'":"de "}${MOIS[(m-1)%12].toLowerCase()}`:`la semaine ${m}`};
+/* ---------- agir sur un service : chaque action montre son effet avant d'être jouée */
+function effets(C,u){const P=M.prevoit(C),d=[["Fatigue",P.U[u].us-PV.U[u].us," %",-1],["Agents",Math.round(P.mm[u][0])-Math.round(PV.mm[u][0]),"",1],["Soins",P.x.P-PV.x.P,"",1],["Dialogue",P.x.D-PV.x.D,"",1],["Réserve",P.k-PV.k," 000 €",1],["En attente",P.q-PV.q,"",-1]].map(([n,v,s,b])=>[n,Math.round(v),s,b]).filter(z=>Math.abs(z[1])>=1);return d}
+const etq=d=>d.length?d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join(""):`<i>Effet faible ${ceT()}</i>`;
+const essai=(k,v,w)=>{const C=copie({...N,av0:null});return M.fait(C,k,v,w)?effets(C,k=="bouge"||k=="recrute"?w:v):null};
+const act=(k,t,c,x="")=>{const p=M.peut(N,k,sel,UK.find(u=>u!=sel)),e=p&&k!="bouge"&&essai(k,sel);return`<button data-g="act:${k}" ${p?"":"disabled"}><strong>${t}</strong><span class="a1px">${c}${x?`<em>${x}</em>`:""}</span>${e?`<span class="a1et">${etq(e)}</span>`:""}</button>`};
+function pAg(){const q=N.U[sel],a=vals(N,sel),b=vals(PV,sel,1),me=menaces(PV).filter(z=>z.e.u==sel&&!z.e.bon);
+  if(deplace)return quatre()+`<h3>Où envoyer deux agents ?</h3><div class="a1act">${UK.filter(u=>u!=sel).map(u=>`<button data-g="vers:${u}"><strong>${UN[u][0]}</strong><span class="a1et">${etq(essai("bouge",sel,u)||[])}</span></button>`).join("")}<button data-g="annule"><strong>Laisser tout le monde en place</strong></button></div>`;
+  const J=(n,v,p,t,c)=>`<div><b>${n}</b><span>${t}</span><i class="${c}" style="width:${bn(v)}%"></i><u style="left:${bn(p)}%"></u></div>`;
+  return quatre()+`<div class="a1ju">${J("Agents",a.p/a.b*76,b.p/b.b*76,`${a.p} présents, il en faut ${a.b}. Puis ${b.p} pour ${b.b}.`,ce(a.p,a.b))}${J("Fatigue",a.us,b.us,`${a.us} %, puis ${b.us} %. ${a.a} % d'absents.`,cf(a.us))}${J("Lits",a.l/a.o*100,b.l/b.o*100,`${a.l} malades, ${a.o} lits.${sel=="urg"&&N.q>.5?` ${Math.ceil(N.q)} attendent.`:""}`,cl(a.l/a.o))}</div>
+  <button class="a1pq" data-g="pourquoi" aria-expanded="${!!pq1}">${pq1?"Fermer le schéma":"Pourquoi en est-on là ?"}</button>${pq1?pBo():""}
+  ${me.map(({e,r:x})=>`<p class="a1av1 ${x>=1?"va":"ri"}"><b>${x>=1?"Va arriver":"Risque"} : ${h(TIT[e.id])}.</b> Pour l'éviter : ${h(e.ev)}.</p>`).join("")}
+  <h3>Tout de suite</h3><div class="a1act">${act("interim",`3 intérimaires, ${N.libre?"tout le mois":"deux semaines"}`,"",`${ke(Math.round(7.2*(N.libre?M.tl(N):2)))} au total`)}${q.li?act("ouvre",`Rouvrir les ${q.li} lits`,""):act("ferme",`Fermer une aile, ${M.AILE[sel]} lits`,"")}${act("visite","Y passer une demi-journée",dj(M.prixJ(N,"visite")))}${act("bouge","Prendre deux agents ici",dj(M.prixJ(N,"bouge")),"pour un autre service")}</div>
+  <h3>Recruter ${aux[sel]}</h3>${pCa()}<h3>Pour tout l'hôpital</h3><div class="a1act">${act("heures","Payer 800 heures de dette sociale",dj(1),ke(18))}</div>`}
+const tete=(i,c)=>{const k="cd"+i;QUI[k]=[["#e8b28c","#8a5a3c","#f0c9a8","#c98d63"][i%4],["carre","court","queue","afro","ras","long"][i%6],["#1e1512","#b5651d","#3a2418","#9b9b95"][(i*3)%4],["#c22d25","#23479a","#197754","#e0752d","#6a3f9c"][i%5],"#fff",i%3?"":"lunettes","neutre"];return perso(k,c,0,1,0)};
+function pCa(){const gel=N.F.victor<25||N.gel>N.w;
+  return(gel?`<p class="a1dit">${N.gel>N.w?"L'ARS a gelé les embauches pour quelques semaines. C'était dans le contrat.":"Victor Salins a gelé les embauches. Voyez-le dans Alliés."}</p>`:"")+`<div class="a1cds">${N.cand.map(i=>{const c=M.CD[i],at=Math.max(1,c[3]-M.on(N,"tuteur"));return`<div class="a1cd"><svg viewBox="-70 -142 140 78" aria-hidden="true">${dr(-70,-142,140,78,UN[c[5]]?UN[c[5]][1]:"#cfe0ee")}${rep(Math.min(c[1],4),k=>tete(i*3+k,(k-(c[1]-1)/2)*34))}</svg><div><strong>${h(c[0])}</strong><p>${h(c[6])}</p><p class="a1det">${maj1(du(at))}. ${ke(Math.max(1,Math.round(c[1]*.95)))} par semaine.${c[4]<.7?" Risque de repartir vite.":c[4]>1.2?" Pensent rester.":""}${c[5]==sel?" Métier de ce service.":""}</p></div><button data-g="rec:${i}" ${M.peut(N,"recrute",i,sel)?"":"disabled"}>Engager ${aux[sel]} ${dj(1)}</button></div>`}).join("")||`<p class="a1dit">Plus de candidats ${ceT()}.</p>`}</div>`}
+/* ---------- panneau et aides */
+const AIDE={si:"Lisez le tableau : en rouge, ce qui va mal. En petit, ce qui se passera si vous ne faites rien. Puis allez dans Agir. Quand vous êtes prêt, validez la semaine.",pj:"Deux nouveaux onglets. Un projet prend des semaines et change l'hôpital pour longtemps. Le budget montre d'où vient l'argent.",al:"Quatre personnes peuvent vous aider ou vous bloquer. Une promesse tenue rapporte une action. Une promesse oubliée en coûte une.",libre:"Douze mois, un tour par mois. Lisez la situation, jouez vos actions, validez. Objectif : finir décembre avec les cinq jauges au-dessus de 50. La réserve ne doit pas passer sous −100 000 €."};
+function panneau(){const p=$("a1pan");if(!p)return;P0().classList.toggle("vcarte",ong=="ca");qn(".a1ong button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g=="ong:"+ong));
+  if(ong=="ca"){maj();return taille()}
+  const a=aide?`<button class="a1aide" data-g="aide"><svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><span>${h(AIDE[aide])}</span></button>`:"",m=mot&&F.LX[mot]?`<button class="a1mot" data-g="mot:"><strong>${F.LX[mot][0]}</strong><span>${h(F.LX[mot][1])}</span><em>${h(F.LX[mot][2])}</em></button>`:"";
+  p.innerHTML=nbs((ong=="si"||aide!="si"&&aide!="libre"?a:"")+m+{si:pSi,ag:pAg,bu:pBu,pj:pPj,al:pAl}[ong]())}
+const quatre=()=>`<div class="a1qu">${UK.map(u=>`<button data-g="u:${u}" aria-pressed="${sel==u}" style="--c:${UN[u][1]};--t:${UN[u][2]}">${UN[u][0]}</button>`).join("")}</div>`;
+/* ---------- valider : le temps passe sur la carte, puis on lit les conséquences */
+function stopG(){clearInterval(horl);horl=0;if(ina){clearTimeout(ina.m);ina=null;vise=null}file=[]}
+const etatR=(S,z)=>({x:{...S.x},k:S.k,q:S.q,dette:S.dette,part:S.part,entre:S.entre,ifaq:S.ifaq,F:{...S.F},V:Object.fromEntries(UK.map(u=>[u,vals(S,u,z)])),t2a:M.budget(S).R.t2a});
+function valide(){
+  stopG();aide=null;mot=null;pose1=null;deplace=0;dedans=0;zo=1;
+  N.sans=etatR(M.prevoit(N.av0),1);N.avant1=etatR(N);N.sem=M.tl(N);const tot=N.sem*21;let n=0;const evs=[];N.vue="passe";ecr="passe";
+  P0().className="a1 gest passe";const v=q1(".a1vue");v.insertAdjacentHTML("beforeend",`<div class="a1cap"><strong>${nomT()}</strong><p data-cap></p><div class="a1bar"><i></i></div><button data-g="saute">Passer</button></div>`);q1(".a1def").innerHTML=vueS();taille();vit=3;
+  const un=()=>{const S0=N.w,ev=M.avance(N);n++;evs.push(...ev);for(const e of ev){if(e[0]=="part"){flotte(e[1],"−1","#c22d25");marche(e[1],1,"part")}if(e[0]=="arrive"){for(let i=0;i<e[2];i++)setTimeout(()=>marche(e[1],0,"val"),i*200);flotte(e[1],"+"+e[2],"#197754")}}return ev};
+  const fin=()=>{stopG();vit=0;while(N.sem>0)evs.push(...M.avance(N));conseq(evs)};pas1=fin;
+  if(calmeA())return fin();
+  const T=()=>{horl=setInterval(()=>{if(document.hidden)return;const ev=un();const ph=Math.floor(n/tot*(N.libre?6:7))%3;if(ph!=phase){phase=ph;vieP(ph);if(ph==1)marche("urg",0,"amb")}if(n%(N.libre?5:2)==0){maj();chantier()}
+    q1(".a1bar i").style.width=n/tot*100+"%";const L=ev.map(texteE).filter(Boolean);if(L.length)q1("[data-cap]").textContent=L[L.length-1];
+    if(n%9==0)marche("urg",0,"amb");
+    const pr=ev.filter(e=>e[0]=="pret").map(e=>e[1]);if(pr.length&&N.sem>0){clearInterval(horl);maj();inaugure(pr[0],()=>{const s=pr[1];s?inaugure(s,T):T()});return}
+    if(N.sem<=0){const p2=pr;clearInterval(horl);phase=0;p2.length?(carte1(),inaugure(p2[0],()=>p2[1]?inaugure(p2[1],fin):fin())):setTimeout(()=>ecr=="passe"&&fin(),500)}},N.libre?52:150)};T()}
+const texteE=e=>({part:([,u])=>`Un départ ${aux[u]}.`,arrive:([,u,n])=>`${nb(n,"recrue")} ${aux[u]}.`,pret:([,i])=>`${M.PJ[i][0]} : c'est ouvert.`,ecole:([,u])=>`L'institut envoie trois recrues ${aux[u]}.`,tenu:([,i])=>`${PERS[M.DEM[i].q][0]} : promesse tenue.`,rate:([,i])=>`${PERS[M.DEM[i].q][0]} : promesse oubliée.`,greve:()=>"Le dialogue est tombé sous 26. Grève de trois jours, un quart des agents absents.",fir:([,ok])=>ok?"L'ARS retient votre dossier : 30 000 € du FIR.":"Dossier FIR refusé : les soins et le dialogue sont trop bas.",tarif:([,v])=>v>0?`Tarifs de l'année : +${(v*100).toFixed(1).replace(".",",")} %. Chaque séjour rapporte un peu plus.`:v<0?"Tarifs de l'année : −0,4 %. Chaque séjour rapporte un peu moins.":"Tarifs de l'année : zéro évolution, alors que les charges montent.",indice:()=>"L'État relève le point d'indice. Le titre 1 augmente de 1,2 %, sans recette en face.",eco:()=>"Plan d'économies national : 5 000 € de MIGAC en moins chaque semaine.",cliniq:()=>"La clinique ferme ses urgences la nuit : 13 % de passages en plus chez vous.",chir:([,ok])=>ok?"Un chirurgien voulait partir. Le docteur Roche l'a retenu, parce qu'il vous soutient.":"Un chirurgien part, le docteur Roche n'a rien fait pour le retenir. Le bloc tourne au ralenti neuf semaines.",rentree:()=>"Rentrée des classes : 5 % d'absents en plus partout.",cert:([,ok])=>ok?"Hôpital certifié, grâce au niveau des soins et du dialogue. L'IFAQ monte.":"Certification différée : les soins ou le dialogue étaient trop bas. L'IFAQ s'effondre.",degel:([,ok,n])=>ok?`L'ONDAM est tenu. Le coefficient prudentiel est rendu : ${n} 000 €.`:"L'ONDAM est dépassé. Le coefficient prudentiel n'est pas rendu."}[e[0]]?.(e));
+function conseq(evs){
+  phase=0;ecr="compte";const a=N.avant1,b=etatR(N,1),s=N.sans,C=[];
+  {const pr=M.presents(N),bu=M.budget(N);N.courbe.push(["P","E","D","K"].map(k=>Math.round(niv(k))));(N.hu??=[]).push(Object.fromEntries(UK.map(u=>[u,[b.V[u].us,b.V[u].p,b.V[u].b,b.V[u].a]])));(N.hb??=[]).push([Math.round(bu.res),Math.round(bu.R.t2a),Math.round(bu.C.t1)])}
+  // ce que vos décisions ont changé, mesuré contre le même tour joué sans elles
+  const dc1=[];UK.forEach(u=>{const d=b.V[u].us-s.V[u].us;if(Math.abs(d)>=2)dc1.push([Math.abs(d),`Fatigue ${aux[u]} : ${b.V[u].us} % au lieu de ${s.V[u].us} %`,d<0]);const e=b.V[u].p-s.V[u].p;if(Math.abs(e)>=2)dc1.push([Math.abs(e)*1.2,`Agents ${aux[u]} : ${b.V[u].p} au lieu de ${s.V[u].p}`,e>0])});
+  for(const[k,n]of[["P","Soins"],["E","Équipes"],["D","Dialogue"]]){const d=Math.round(b.x[k])-Math.round(s.x[k]);if(Math.abs(d)>=2)dc1.push([Math.abs(d)*1.5,`${n} : ${Math.round(b.x[k])} au lieu de ${Math.round(s.x[k])}`,d>0])}{const d=Math.round(b.k-s.k);if(Math.abs(d)>=4)dc1.push([Math.abs(d)/4,`Réserve : ${d>0?"+":"−"}${ke(Math.abs(d))}`,d>0])}
+  // ce qui s'est passé, avec la cause
+  UK.forEach(u=>{const A=a.V[u],B=b.V[u],d=B.us-A.us,pt=evs.filter(e=>e[0]=="part"&&e[1]==u).length,ar=evs.filter(e=>(e[0]=="arrive")&&e[1]==u).reduce((x,e)=>x+e[2],0),m=B.b-B.p;
+    const f=[];if(ar)f.push(`${nb(ar,"recrue")} ${ar>1?"sont arrivées":"est arrivée"}`);if(pt)f.push(`${nb(pt,"agent")} ${pt>1?"sont partis":"est parti"}${B.us>=56?`, parce que la fatigue dépasse 55 %`:", c'est le rythme normal des départs"}`);
+    if(d>=3)f.push(`la fatigue monte de ${A.us} à ${B.us} %, ${m>0?`car il manque ${nb(m,"agent")}`:M.conges(N.w-1)?"car un agent sur dix est en congé":"car l'activité a augmenté"}`);else if(d<=-3)f.push(`la fatigue baisse de ${A.us} à ${B.us} %, ${B.p>=B.b?"car l'effectif suffit":"même s'il manque encore du monde"}`);
+    if(f.length)C.push({p:Math.abs(d)+pt*3+ar,u,g:d<0||ar&&d<3&&!pt,t:maj1(f.join(". ").replace(/\. (.)/g,(z,y)=>". "+y.toUpperCase()))+"."})});
+  if(b.q>1||a.q>1)C.push({p:12+b.q,u:"urg",g:b.q<a.q,t:b.q>1?`${Math.ceil(b.q)} malades attendent un lit sur un brancard, car la médecine et la gériatrie sont pleines.`:"Plus personne n'attend sur un brancard : des lits se sont libérés."});
+  {const r=Math.round(b.k-a.k),dt=Math.round(b.t2a-a.t2a);C.push({p:Math.abs(r)/4+3,bu:1,g:r>=0,t:`La réserve ${r>=0?"gagne":"perd"} ${ke(Math.abs(r))}${Math.abs(Math.round(b.k-s.k))>=4&&(b.k-s.k)*r>0?`, dont ${ke(Math.min(Math.abs(r),Math.abs(Math.round(b.k-s.k))))} dus à vos décisions`:""}. ${Math.abs(dt)>=3?`L'activité a ${dt>0?"augmenté":"baissé"} : ${dt>0?"+":"−"}${ke(Math.abs(dt))} de T2A par semaine${dt<0?UK.some(u=>N.U[u].load>1.02)?", car les séjours durent plus longtemps quand il manque du monde":", car moins de malades viennent":""}.`:"L'activité est stable."}`})}
+  if(b.dette-a.dette>250)C.push({p:5,al:"nadia",g:0,t:`${Math.round(b.dette-a.dette).toLocaleString("fr")} heures de plus à payer : quand il manque du monde, les autres restent plus tard.`});
+  for(const e of evs)if(!["part","arrive"].includes(e[0])){const t=texteE(e);if(t)C.push({p:20,g:!(["cliniq","rentree","eco","indice"].includes(e[0])||["chir","cert","fir","degel"].includes(e[0])&&!e[1]||e[0]=="tarif"&&e[1]<=0),ex:["pret","ecole"].includes(e[0])?"Projet":e[0]=="fir"?"Budget":"À l'extérieur",t})}
+  const p=M.perdu(N);if(p){N.fin=p;N.w=Math.min(N.w,52);return N.libre?bilanL():chute()}
+  const me=menaces(N).filter(z=>z.r>=1);N.evq=me.slice(0,N.libre?2:1).map(z=>({id:z.e.id,pq:z.e.pq(N)}));(N.vus??=[]).push(...N.evq.map(z=>z.id));if(!N.evq.length)N.vus.push("");
+  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;N.mo++;const te=der?[]:M.tour(N);for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:e[1]!=null?M.DEM[e[1]].q:"nadia",t})}
+  C.sort((x,y)=>y.p-x.p);N.cr={nom:fait1,C:C.slice(0,6),d:dc1.sort((x,y)=>y[0]-x[0]).slice(0,4).map(z=>[z[1],z[2]]),der,log:N.log||[]};N.vue="compte";garde();compte()}
+function compte(){
+  ecr="compte";N.vue="compte";const c=N.cr,ev=N.evq[0],e=ev&&F.EV.find(z=>z.id==ev.id);musique("calme",tensionP());
+  if(e){bruit(e.bon?"bien":"tel")}else bruit("page");
+  const ic=z=>z.u?`<i style="background:${UN[z.u][1]}"></i>`:z.al?`<svg viewBox="-24 -140 48 48" aria-hidden="true">${dr(-24,-140,48,48,"#dfe3ea")}${fig(z.al,0,0,1,0,z.g?"gai":"dur")}</svg>`:`<i style="background:${z.bu?JG.K[1]:"#262624"}"></i>`;
+  pose(nbs(`${barreH()}<div class="a1cr">${N.crv?"":`<h2>${c.nom}, ce qui s'est passé</h2>
+  <ul class="a1cq">${c.C.map((z,i)=>`<li class="${z.g?"g":"m"}" style="animation-delay:${i*.16}s">${ic(z)}<div>${z.u?`<b>${UN[z.u][0]}</b>`:z.bu?"<b>Budget</b>":z.ex?`<b>${z.ex}</b>`:""}<p>${h(z.t)}</p></div></li>`).join("")}</ul>
+  <h3>Ce que vos décisions ont changé</h3>${c.d.length?`<div class="a1dec">${c.d.map(([t,g])=>`<p class="${g?"g":"m"}">${h(t)}</p>`).join("")}</div>`:`<p class="a1det">${c.log.length?`Presque rien ${N.libre?"ce mois-là":"cette semaine-là"}. Les recrues et les projets agissent plus tard.`:"Vous n'avez rien décidé. L'hôpital a suivi sa pente."}</p>`}`}
+  ${e?`<h3>${e.bon?"Une bonne nouvelle":"Une conséquence"}</h3><div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,UN[e.u][1])}${fig(e.q,0,0,1.05,1,e.bon?"gai":"inquiet")}</svg><div><strong>${PERS[e.q][0]}</strong><p>${h(e.t)}</p></div></div><p class="a1pqe"><b>Pourquoi ?</b> ${h(maj1(ev.pq))}.</p><div class="a1choix">${e.c.map((x,i)=>{const k=+((x[2].match(/K-(\d+)/)||[])[1]||0);return`<button data-g="rep:${i}" ${x[1]>N.jet||c.der&&x[1]?"disabled":""}><span>${h(x[0])}</span>${x[1]?dj(x[1]):""}${k?`<em>${ke(k)}</em>`:""}</button>`}).join("")}</div>`:
+  `${c.der?"":`<h3>${nomT()} commence avec ${nb(N.jet,"action")}</h3><ul class="a1cre">${M.credits(N).map(([n,t])=>`<li><b>${n>0?"+":"−"}${Math.abs(n)}</b> ${h(t)}</li>`).join("")}${N.evc?`<li><b>−${N.evc}</b> déjà utilisée${N.evc>1?"s":""} pour répondre</li>`:""}</ul>`}<button class="bt a1go" data-g="suite">${c.der?"Lire le bilan":N.libre?`Passer à ${nomT().toLowerCase()}`:"Semaine suivante"}</button>`}</div>`),"nu cr");scrollTo(0,0)}
+function apresC(){N.crv=0;N.evc=0;if(N.cr.der)return N.libre?(N.w=52,bilanL()):bilan();if(N.libre)return debut();N.sc=null;N.fx=0;bouge={};titreS()}
+const appl=(e,u)=>{const s=[];(e||"").split(" ").filter(Boolean).forEach(z=>{const m=z.match(/^([a-zA-Z]+)([+-]\d+)$/),k=m[1],n=+m[2];if(k=="us")N.U[u].us=bn(N.U[u].us+n,5);else if(k=="o"){N.U[u].o+=n;if(n<0)N.part-=n}else if("ORV".includes(k)){const f={O:"odile",R:"roche",V:"victor"}[k];N.F[f]=bn(N.F[f]+n*2)}else s.push(z)});if(s.length)effet(s.join(" "))};
+/* ---------- gestes */
+function clicG(b,d){
+  if(!d.g)return false;const[k,v,w]=d.g.split(":");if(ina&&k=="fete"){finIna();return true}
+  if(ecr=="compte"){if(k=="suite")apresC();if(k=="rep"){const e=F.EV.find(z=>z.id==N.evq[0].id),c=e.c[+v];if(c[1]>N.jet)return true;N.jet-=c[1];N.evc=(N.evc||0)+c[1];appl(c[2],e.u);N.evq.shift();N.crv=1;garde();compte()}return true}
+  if(ecr=="passe"){if(k=="saute")pas1?.();return true}
+  const re=()=>{refait();panneau();maj();garde()},vb=()=>{const j=q1("[data-jet]"),c=innerWidth>999&&q1(`[data-b="${sel}"]`);if(j&&c)vole(j,c)},haut=()=>{$("a1pan").scrollTop=0},note=t=>{(N.log??=[]).push(t)};
+  switch(k){
+    case"valide":valide();break;
+    case"aller":if(w!="0"&&w)sel=w;ong=v;pq1=0;deplace=0;dit="";re();haut();break;
+    case"zoom":{const z=[1,1.7,3],i=z.indexOf(zo)+ +v;if(z[i]){zo=z[i];taille()}break}
+    case"entre":dedans=dedans?0:1;zo=1;q1(".a1def").innerHTML=vueS();taille();maj();bruit("page");break;
+    case"u":{const av=sel;sel=v;deplace=0;dit="";if(dedans&&av!=v)carte1();if(zo>1&&!dedans)taille();else taille(1);qn("[data-b]").forEach(e=>e.classList.toggle("sel",e.dataset.b==v));if(b.closest(".a1vue")&&innerWidth>999||ong=="si")ong="ag";if(ong!="ca"){const y=$("a1pan").scrollTop;re();$("a1pan").scrollTop=y}break}
+    case"cal":cal=(cal+1)%4;b.lastChild.textContent=CAL[cal];maj();break;
+    case"nd":nd1=nd1==v?null:v;panneau();break;case"pourquoi":pq1=!pq1;panneau();break;
+    case"mot":mot=v&&v!=mot?v:null;if(mot)apprend(mot);panneau();haut();break;
+    case"ong":ong=v;mot=null;dit="";pose1=null;deplace=0;if(aide!="si"&&aide!="libre")aide=null;if(q1(".a1ter.ici"))carte1();re();haut();break;
+    case"aide":aide=null;panneau();break;
+    case"act":if(v=="bouge"){deplace=1;panneau();haut();break}if(v=="ac"||v=="fir"){mot=v;apprend(v)}{const y=$("a1pan").scrollTop;if(M.fait(N,v,sel)){if(v=="heures")memo("heures");if(!["interim","ferme","ouvre"].includes(v))vb();N.vi=(N.vi||0)+1;note(v);
+      dit={visite:VIG[sel][(N.vi+N.w)%3],heures:"Huit cents heures payées. Josiane imprime la liste et la garde.",interim:`Trois intérimaires arrivent ${aux[sel]}.`,ferme:`${M.AILE[sel]} lits fermés ${aux[sel]}.`,ouvre:`L'aile rouvre ${aux[sel]}.`,fir:"Dossier envoyé à l'ARS. Réponse dans trois semaines.",ac:"L'ARS verse 70 000 €. En échange, aucune embauche pendant quatre semaines."}[v];bruit("page");re();$("a1pan").scrollTop=y}}break;
+    case"vers":deplace=0;if(M.fait(N,"bouge",sel,v)){note("bouge");dit=`Deux agents passent ${aux[v]}.`;bruit("page");vb()}re();break;
+    case"annule":deplace=0;if(pose1){pose1=null;carte1();if(ong=="ca")ong="pj"}re();break;
+    case"rec":{const y=$("a1pan").scrollTop;if(M.fait(N,"recrute",+v,sel)){note("recrute");dit=`${M.CD[+v][0]} : c'est signé, ${aux[sel]}.`;bruit("bien");vb();re();$("a1pan").scrollTop=y}break}
+    case"pj":if(!M.peutP(N,v))break;if(M.PJ[v][5]){pose1=v;dedans=0;zo=1;carte1();taille();panneau();haut()}else{construit(v);note(v);re();haut()}break;
+    case"pose":{const id=pose1;pose1=null;construit(id,+v);note(id);ong="pj";carte1();re();haut();break}
+    case"bati":dit=`${M.PJ[v][0]}. ${N.PJ[v].ok?M.PJ[v][8]:`Ouverture ${du(N.PJ[v].f-N.w)}.`}`;maj();break;
+    case"oui":M.promet(N);dit="C'est promis. La date est notée dans À venir.";bruit("bien");re();break;
+    case"non":M.refuse(N);dit="Un refus franc coûte moins cher qu'une promesse oubliée.";bruit("page");re();break}
+  return true}
+function remise(){stopG();mot=null;sel="urg";ong="si";cal=0;dit="";vit=0;zo=1;dedans=0;nd1=null;pose1=null;pq1=0;phase=0;poolC="";for(const k in HUM)delete HUM[k];if(!N.jet)M.tour(N)}
+
+function jauges(){Object.keys(JG).forEach((k,i)=>{const d=qn(".a1haut .a1jg>div")[i];if(d){d.firstChild.style.height=niv(k)+"%";d.setAttribute("aria-label",`${JG[k][0]} : ${Math.round(niv(k))} sur 100`)}})}
+
 function flotte(u,t,c){const g=q1("[data-ev]");if(!g||calmeA()||dedans&&u!=sel)return;const[a,b]=dedans?[400,250]:I(POS[u][0]+3.5,POS[u][1]+3.5,HAU(u)+4.5),e=document.createElementNS("http://www.w3.org/2000/svg","text");e.setAttribute("x",a+22);e.setAttribute("y",b+20);e.setAttribute("fill",c);e.setAttribute("class","a1flot");e.textContent=t;g.append(e);setTimeout(()=>e.remove(),1500)}
 function marche(u,sort,k){const g=q1("[data-rue]");if(!g||calmeA())return;const e=document.createElementNS("http://www.w3.org/2000/svg","g"),c=["#c22d25","#23479a","#f0b91e","#6a3f9c","#fff"][Math.random()*5|0];
   e.innerHTML=k=="auto"?voiture(0,0,c,1):k=="amb"?dr(-15,-16,30,14,"#fff")+dr(-15,-10,30,4,"#c22d25")+dr(-3,-20,7,4,"#3d6fe0",'class="led"')+dc(-8,-1,4,"#262624")+dc(8,-1,4,"#262624"):dc(0,-19,5,["#c98d63","#f0c9a8","#8a5a3c"][Math.random()*3|0])+ovale(0,0,7,3,"#262624",'opacity=".2"')+`<g class="j1">${dr(-4,-7,3.4,7,"#17264f")}</g><g class="j2">${dr(.8,-7,3.4,7,"#17264f")}</g>`+dp("M-5.5-6V-13Q0-17 5.5-13V-6z",k=="part"?"#262624":c)+(k?dr(6,-8,8,7,k=="part"?"#8a4b12":"#f0b91e"):"");
@@ -3757,41 +3970,7 @@ function marche(u,sort,k){const g=q1("[data-rue]");if(!g||calmeA())return;const 
   const a=e.animate(pts.map(p=>({transform:`translate(${p[0]}px,${p[1]}px)`})),{duration:(k=="amb"?1500:k=="auto"?4200:3200)/(vit>1?2.2:1),easing:"linear",fill:"both"});a.onfinish=()=>e.remove()}
 function helico(){const g=q1("[data-ev]");if(!g||calmeA()||dedans)return;const[a,b]=I(POS.urg[0]+1.7,1.7,HAU("urg")),e=document.createElementNS("http://www.w3.org/2000/svg","g");e.innerHTML=dp("M-20-12Q-20-24-4-24H8Q16-22 18-14L44-18V-13L16-6Q0-2-14-6z","#c22d25")+dp("M-17-13Q-16-21-5-21V-12z","#cfe0ee")+dr(-14,-2,28,2.5,"#262624")+`<path class="a1rot" d="M-34-28H34" stroke="#262624" stroke-width="3"/>`;g.append(e);
   e.animate([{transform:`translate(900px,-20px)`},{transform:`translate(${a}px,${b-60}px)`,offset:.4},{transform:`translate(${a}px,${b}px)`,offset:.52},{transform:`translate(${a}px,${b}px)`,offset:.7},{transform:`translate(-60px,-30px)`}],{duration:9000,easing:"ease-in-out",fill:"both"}).onfinish=()=>e.remove()}
-/* ---------- le temps qui passe */
-function stopG(){clearInterval(horl);horl=0}
-function allure(v){vit=v;stopG();qn(".a1tps button").forEach((b,i)=>b.setAttribute("aria-pressed",[0,1,3][i]==v));if(v)horl=setInterval(pasA,v>1?300:950)}
-function pasA(){
-  if(ecr!="plan"||document.hidden)return stopG();
-  M.pas(N).forEach(([k,u])=>{flotte(u,"−1","#c22d25");marche(u,1,"part");dit=`Un départ en ${UN[u][0].toLowerCase()}.`;bruit("mal")});
-  if(N.t%3!=0)marche(UK[Math.random()*4|0]);if(Math.random()<.55)marche("urg",0,"amb");if(Math.random()<.5)marche(UK[Math.random()*4|0],1);if(Math.random()<.22)marche("med",0,"auto");if(Math.random()<.02)helico();
-  for(const i of N.inc){if(!i.o&&N.t==i.t){i.o=1;bruit("tel");dit=`${UN[F.INC[i.i].u][0]} : on vous appelle.`;if(vit>1)allure(1);if(aide==null&&N.w==1&&!N.libre){aide="inc";panneau()}}
-    if(i.o&&N.t>=i.x){i.fin=1;const f=F.INC[i.i];appl(f.x,f.u);if(f.x){flotte(f.u,"Trop tard","#c22d25");dit=`${UN[f.u][0]} : personne n'est venu.`;bruit("mal")}}}
-  N.inc=N.inc.filter(i=>!i.fin);maj();
-  if(N.t%3==0){if(ong=="bo")panneau();musique("calme",tensionP());garde()}
-  if(N.t>=21)finS();
-}
-const appl=(e,u)=>{const s=[];(e||"").split(" ").filter(Boolean).forEach(z=>{const m=z.match(/^([a-zA-Z]+)([+-]\d+)$/),k=m[1],n=+m[2];if(k=="us")N.U[u].us=bn(N.U[u].us+n,5);else if(k=="o"){N.U[u].o+=n;if(n<0)N.part-=n;flotte(u,n>0?"+"+n:"−"+-n,n>0?"#197754":"#c22d25")}else if("ORV".includes(k)){const f={O:"odile",R:"roche",V:"victor"}[k];N.F[f]=bn(N.F[f]+n*2)}else s.push(z)});if(s.length)effet(s.join(" "))};
-function debut(){ // lundi matin
-  N.vue="plan";const ev=M.lundi(N),s=M.saison(N.w);dit="";incO=null;pose1=null;deplace=0;
-  let L=F.INC.map((_,i)=>i).filter(i=>!N.vus.includes(i)&&(!F.INC[i].si||F.INC[i].si(N,s)));if(L.length<4){N.vus=N.vus.slice(-8);L=F.INC.map((_,i)=>i).filter(i=>!N.vus.includes(i)&&(!F.INC[i].si||F.INC[i].si(N,s)))}
-  L=L.sort(()=>Math.random()-.5);N.inc=(N.w==1?[4]:[3+(Math.random()*4|0),12+(Math.random()*4|0)]).map((t,k)=>({i:L[k],t,x:t+6}));N.inc.forEach(i=>N.vus.push(i.i));
-  const ms={arrive:([,u,n])=>`${nb(n,"recrue")} en ${UN[u][0].toLowerCase()}.`,pret:([,i])=>`${M.PJ[i][0]} : c'est prêt.`,ecole:([,u])=>`L'école envoie deux recrues en ${UN[u][0].toLowerCase()}.`,tenu:([,i])=>`${PERS[M.DEM[i].q][0]} : promesse tenue.`,rate:([,i])=>`${PERS[M.DEM[i].q][0]} : promesse oubliée.`,fir:([,ok])=>ok?"L'ARS retient votre dossier : 30 000 € du FIR.":"L'ARS n'a pas retenu votre dossier FIR. Le dialogue et les soins n'ont pas convaincu.",tarif:([,v])=>v>0?`Les tarifs de l'année sont publiés : +${(v*100).toFixed(1).replace(".",",")} %.`:v<0?"Les tarifs de l'année baissent de 0,4 %.":"Les tarifs de l'année sont publiés : zéro évolution.",cliniq:()=>"La clinique de la ville ferme ses urgences la nuit. Les malades ont gardé l'habitude de tomber malades.",chir:([,ok])=>ok?"Un chirurgien voulait partir. Le docteur Roche l'a retenu, pour vous.":"Un chirurgien part. Le bloc tourne au ralenti pendant neuf semaines.",rentree:()=>"Rentrée des classes. Les absences remontent partout.",cert:([,ok])=>ok?"Visite de certification : l'hôpital est certifié. L'IFAQ monte.":"Visite de certification : décision différée. L'IFAQ s'effondre.",indice:()=>"Le point d'indice augmente. Personne ne dit qui paie.",eco:()=>"Mesures d'économies : 5 000 € de moins chaque semaine sur les MIGAC.",degel:([,ok,n])=>ok?`Le coefficient prudentiel est rendu : ${n} 000 €.`:"L'ONDAM est dépassé. La réserve prudentielle ne sera pas rendue.",greve:()=>"Grève trois jours. Il manque un quart des agents."};
-  N.ev=ev;mot=null;const mv={tarif:"prix",indice:"indice",degel:"prud",fir:"fir",cert:"ifaq"};ev.forEach(e=>{if(mv[e[0]]){mot=mv[e[0]];apprend(mot)}});dit=ev.map(e=>ms[e[0]](e)).join(" ");garde();try{localStorage.setItem(CLEL,JSON.stringify(N))}catch{}
-  aide=!N.libre&&{1:"eq",2:"bu",3:"bo",4:"al"}[N.w]||(N.libre&&N.w==1?"libre":null);if(aide&&ONG[aide])ong=aide;else if(!ouv(ong))ong="eq";if(N.pro!=null&&ouv("al"))ong="al";
-  vit=N.libre&&N.w>1&&N.pro==null&&!ev.some(e=>["cliniq","chir","cert","tarif","eco"].includes(e[0]))?avant:0;semaine();ev.forEach(e=>{if(e[0]=="arrive"){for(let i=0;i<e[2];i++)setTimeout(()=>marche(e[1],0,"val"),i*300);setTimeout(()=>flotte(e[1],"+"+e[2],"#197754"),900)}});if(ev.some(e=>["cliniq","rentree"].includes(e[0])||["chir","cert"].includes(e[0])&&!e[1]||e[0]=="rate"||e[0]=="greve"))bruit("mal");else if(ev.length)bruit("bien");
-}
-function finS(){stopG();avant=vit||1;{const pr=M.presents(N),b=M.budget(N);N.courbe.push(["P","E","D","K"].map(k=>Math.round(niv(k))));(N.hu??=[]).push(Object.fromEntries(UK.map(u=>[u,[Math.round(N.U[u].us),Math.round(pr[u]),Math.ceil(M.besoin(N,u)),Math.round(N.U[u].a*100)]])));(N.hb??=[]).push([Math.round(b.res),Math.round(b.R.t2a),Math.round(b.C.t1)]);}const p=M.perdu(N);
-  if(p){N.fin=p;return N.libre?bilanL():chute()}
-  if(N.libre&&N.w>=52)return bilanL();if(N.libre&&N.w%4){N.w++;return debut()}gazette()}
-/* ---------- panneaux */
-const AIDE={bu:"À gauche ce qui entre, à droite ce qui sort. Les recettes suivent les séjours, et les séjours suivent les équipes. Les projets sont ouverts aussi.",eq:"Une fenêtre allumée, un agent présent. Le visage dit comment va l'équipe. Vous avez quatre demi-journées : dépensez-les, puis lancez le temps.",inc:"Le téléphone sonne sur un toit. Touchez la bulle rouge avant qu'elle disparaisse.",pj:"Un projet prend des semaines et change l'hôpital pour longtemps. Un bâtiment aide surtout le service d'à côté.",bo:"Voilà pourquoi ça s'aggrave tout seul. Cherchez la flèche la plus épaisse.",al:"Quatre personnes peuvent vous aider ou vous bloquer. Elles demandent des choses, avec une date.",libre:"Un an à tenir. Si les soins, les équipes ou le dialogue s'effondrent, ou si la caisse passe sous −60 000 €, c'est fini."};
-function panneau(){
-  const p=$("a1pan");if(!p)return;qn(".a1ong button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g=="ong:"+ong));
-  if(incO!=null){const f=F.INC[incO];p.innerHTML=`<div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,UN[f.u][1])}${fig(f.q,0,0,1.05,1,"inquiet")}</svg><div><strong>${PERS[f.q][0]}</strong><p>${h(f.t)}</p></div></div><div class="a1choix">${f.c.map((c,i)=>{const k=+((c[2].match(/K-(\d+)/)||[])[1]||0);return`<button data-g="rep:${i}" ${c[1]>N.jet?"disabled":""}><span>${h(c[0])}</span>${c[1]?dj(c[1]):""}${k?`<em>${ke(k)}</em>`:""}</button>`}).join("")}</div>`;return}
-  const a=aide?`<button class="a1aide" data-g="aide"><svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><span>${h(AIDE[aide])}</span></button>`:"";
-  const m=mot&&F.LX[mot]?`<button class="a1mot" data-g="mot:"><strong>${F.LX[mot][0]}</strong><span>${h(F.LX[mot][1])}</span><em>${h(F.LX[mot][2])}</em></button>`:"";
-  p.innerHTML=a+m+{eq:pEq,ca:pCa,bu:pBu,pj:pPj,bo:pBo,al:pAl}[ong]();jaugesU();
-}
+
 const apprend=k=>{N.lx??=[];if(!N.lx.includes(k))N.lx.push(k)};
 /* le budget de la semaine : deux colonnes de blocs, à la même échelle */
 const RC={t2a:["T2A, l'activité","#23479a"],migac:["MIGAC","#3a5bb5"],autres:["Autres recettes","#5b6d94"],fir:["FIR","#197754"],ifaq:["IFAQ","#4fae88"]},CC={t1:["Titre 1, personnel","#c22d25"],int:["Intérim","#8f1f19"],t2:["Titre 2, médical","#e0752d"],t3:["Titre 3, hôtelier","#f0b91e"],t4:["Titre 4, structure","#9c9b95"]};
@@ -3799,19 +3978,13 @@ function pBu(){const b=M.budget(N),mx=Math.max(b.r,b.d),H=300,e=v=>v/mx*H,bl=(D,
   const hb=N.hb||[],pv=hb[hb.length-1],se=N.sej,re=Math.round(b.res),ptt=["fir","ifaq"].map(k=>`<button data-g="mot:${k}" style="--c:${RC[k][1]}"><strong>${RC[k][0]}</strong>${b.R[k].toFixed(1).replace(".",",")}</button>`).join("");
   return`<p class="a1res ${re<0?"mal":"bien"}"><b>${re?(re<0?"−":"+")+ke(Math.abs(re)):"À l'équilibre"}</b><span>cette semaine. En réserve : ${ke(Math.round(N.k))}.</span></p><svg class="a1bud" viewBox="0 0 360 308" role="group" aria-label="Recettes ${Math.round(b.r)} 000 €, charges ${Math.round(b.d)} 000 €">${bl(b.R,RC,3)}${bl(b.C,CC,183)}</svg><div class="a1leg"><b>Recettes : ${Math.round(b.r)}</b><b>Charges : ${Math.round(b.d)}</b></div><p class="a1det">En milliers d'euros, sur une semaine. Touchez un bloc pour savoir ce qu'il contient.</p>${sejT(b)}${hb.length>1?barresB(hb):""}<div class="a1ptt">${ptt}</div>${se?`<p class="a1det">La semaine dernière : ${Math.round(se.med+se.ger+se.blo)} séjours terminés, ${Math.round(se.urg)} passages aux urgences.</p>`:""}
   <div class="a1act">${act("fir","Répondre à l'appel à projets du FIR",dj(1)+`<em>${N.firA>N.w?"Réponse attendue":"30 000 € si retenu"}</em>`)}${act("ac","Demander une aide à l'ARS",dj(1)+`<em>${N.ac?"Déjà accordée":"Si la réserve passe sous 60 000 €"}</em>`)}</div>`}
-const quatre=()=>`<div class="a1qu">${UK.map(u=>`<button data-g="u:${u}" aria-pressed="${sel==u}" style="--c:${UN[u][1]};--t:${UN[u][2]}">${UN[u][0]}</button>`).join("")}</div>`;
-const act=(k,t,c,v=sel)=>`<button data-g="act:${k}" ${M.peut(N,k,v,UK.find(u=>u!=sel))?"":"disabled"}><strong>${t}</strong>${c}</button>`;
-function pEq(){const q=N.U[sel];
-  if(deplace)return quatre()+`<h3>Où envoyer deux agents ?</h3><div class="a1choix">${UK.filter(u=>u!=sel).map(u=>`<button data-g="vers:${u}"><span>${UN[u][0]}</span></button>`).join("")}<button data-g="annule"><span>Laisser tout le monde en place</span></button></div>`;
-  return quatre()+`<div class="a1ju">${["Effectif","Fatigue","Lits"].map((t,i)=>`<div data-ju="${i}"><i></i><b>${t}</b><span></span></div>`).join("")}</div>${suivi()}<div class="a1act">${act("visite","Y passer un moment",dj(M.prixJ(N,"visite")))}${act("bouge","Déplacer deux agents",dj(M.prixJ(N,"bouge")))}${act("interim","Trois intérimaires, deux semaines",`<em>${ke(14)}</em>`)}${q.li?act("ouvre",`Rouvrir les ${q.li} lits`,""):act("ferme",`Fermer une aile, ${M.AILE[sel]} lits`,"")}${act("heures","Payer 800 heures de dette sociale",dj(1)+`<em>${ke(18)}</em>`)}${N.libre?"":act("josiane","Préparer lundi avec Josiane",dj(1))}</div><p class="a1det"><button class="a1lx" data-g="mot:dette">Dette sociale</button> : ${Math.round(N.dette).toLocaleString("fr")} heures. <button class="a1lx" data-g="mot:abs">Absentéisme</button> du service : ${Math.round(q.a*100)} %.</p>`}
-const tete=(i,c)=>{const k="cd"+i;QUI[k]=[["#e8b28c","#8a5a3c","#f0c9a8","#c98d63"][i%4],["carre","court","queue","afro","ras","long"][i%6],["#1e1512","#b5651d","#3a2418","#9b9b95"][(i*3)%4],["#c22d25","#23479a","#197754","#e0752d","#6a3f9c"][i%5],"#fff",i%3?"":"lunettes","neutre"];return perso(k,c,0,1,0)};
-function pCa(){const gel=N.F.victor<25||N.gel>N.w,at=N.att.map(([w,u,n])=>`${n} en ${UN[u][0].toLowerCase()} dans ${nb(w-N.w,"semaine")}`);
-  return quatre()+(gel?`<p class="a1dit">${N.gel>N.w?"L'ARS a gelé les embauches pour quelques semaines. C'était dans le contrat.":"Victor Salins a gelé les embauches. Voyez-le dans Alliés."}</p>`:"")+`<div class="a1cds">${N.cand.map(i=>{const c=M.CD[i],bon1=c[5]==sel;return`<div class="a1cd"><svg viewBox="-70 -142 140 78" aria-hidden="true">${dr(-70,-142,140,78,UN[c[5]]?UN[c[5]][1]:"#cfe0ee")}${rep(Math.min(c[1],4),k=>tete(i*3+k,(k-(c[1]-1)/2)*34))}</svg><div><strong>${h(c[0])}</strong><p>${h(c[6])}</p><p class="a1det">${c[3]==1?"Lundi prochain":`Dans ${c[3]} semaines`}. ${ke(Math.max(1,Math.round(c[1]*.95)))} par semaine sur le titre 1.${c[4]<.7?" Risque de repartir vite.":c[4]>1.2?" Pensent rester.":""}${bon1?" Fait pour ce service.":""}</p></div><button data-g="rec:${i}" ${M.peut(N,"recrute",i,sel)?"":"disabled"}>Engager en ${UN[sel][0].toLowerCase()} ${dj(1)}</button></div>`}).join("")||`<p class="a1dit">Plus personne cette semaine.</p>`}</div>${at.length?`<p class="a1det">En route : ${at.join(", ")}.</p>`:""}`}
+
 const mini1=(k,v)=>`<svg viewBox="-24 -140 48 48" role="img" aria-label="${PERS[k][0]}">${dr(-24,-140,48,48,v?"#197754":"#c22d25")}${fig(k,0,0,1,0,v?"gai":"dur")}</svg>`;
 function pPj(){
-  if(pose1)return`<p class="a1dit">${M.PJ[pose1][0]} : touchez un terrain sur le plan.</p><div class="a1choix">${M.libreT(N).filter((i,j,L)=>L.findIndex(z=>M.TER[z][0]==M.TER[i][0])==j).map(i=>`<button data-g="pose:${i}"><span>À côté de : ${UN[M.TER[i][0]][0]}</span></button>`).join("")}<button data-g="annule"><span>Finalement, non</span></button></div>`;
+  if(pose1)return`<p class="a1dit">${M.PJ[pose1][0]} : à côté de quel service ? Le voisin en profite le plus.</p><div class="a1choix">${M.libreT(N).filter((i,j,L)=>L.findIndex(z=>M.TER[z][0]==M.TER[i][0])==j).map(i=>`<button data-g="pose:${i}"><span>À côté de : ${UN[M.TER[i][0]][0]}</span></button>`).join("")}<button data-g="annule"><span>Finalement, non</span></button></div>`;
   const K=Object.keys(M.PJ),f=K.filter(i=>N.PJ[i]),r=K.filter(i=>!N.PJ[i]);
-  return(f.length?`<div class="a1faits">${f.map(i=>`<div class="${N.PJ[i].ok?"ok":""}"><strong>${M.PJ[i][0]}</strong><span>${N.PJ[i].ok?"En service":`Prêt dans ${nb(N.PJ[i].f-N.w,"semaine")}`}</span></div>`).join("")}</div>`:"")+`<div class="a1pjs">${r.map(i=>{const p=M.PJ[i],a=M.avis(N,i);return`<button data-g="pj:${i}" ${M.peutP(N,i)?"":"disabled"}><span class="a1ic" style="background:${PC[i]||"#262624"}">${p[5]?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V7l7-5 7 5v11z" fill="#fff"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h12v16H4z" fill="#fff"/><path d="M7 6h6M7 10h6M7 14h4" stroke="#262624" stroke-width="2"/></svg>`}</span><span><strong>${p[0]}</strong>${h(p[8])}</span><span class="a1px">${dj(p[2])}<em>${p[1]?ke(p[1]):"Gratuit"}${p[4]?`, puis ${ke(p[4])} par semaine`:""}</em><em>${nb(p[3],"semaine")}</em><span class="a1av">${a.pour.map(k=>mini1(k,1)).join("")}${a.contre.map(k=>mini1(k,0)).join("")}</span></span></button>`}).join("")}</div>`}
+  return(f.length?`<div class="a1faits">${f.map(i=>`<div class="${N.PJ[i].ok?"ok":""}"><strong>${M.PJ[i][0]}</strong><span>${N.PJ[i].ok?"En service":`Ouverture ${du(N.PJ[i].f-N.w)}`}</span></div>`).join("")}</div>`:"")+`<div class="a1pjs">${r.map(i=>{const p=M.PJ[i],a=M.avis(N,i);return`<button data-g="pj:${i}" ${M.peutP(N,i)?"":"disabled"}><span class="a1ic" style="background:${PC[i]||"#262624"}">${p[5]?`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V7l7-5 7 5v11z" fill="#fff"/></svg>`:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h12v16H4z" fill="#fff"/><path d="M7 6h6M7 10h6M7 14h4" stroke="#262624" stroke-width="2"/></svg>`}</span><span><strong>${p[0]}</strong>${h(p[8])}</span><span class="a1px">${dj(p[2])}<em>${p[1]?ke(p[1]):"Gratuit"}${p[4]?`, puis ${ke(p[4])} par semaine`:""}</em><em>Ouverture ${du(p[3])}</em><span class="a1av">${a.pour.map(k=>mini1(k,1)).join("")}${a.contre.map(k=>mini1(k,0)).join("")}</span></span></button>`}).join("")}</div>`}
+
 /* le schéma des causes : chaque rond porte sa mesure, chaque flèche s'épaissit avec ce qu'elle transporte */
 const ART={urg:["Les urgences vont","des urgences","les urgences"],med:["La médecine va","de la médecine","la médecine"],ger:["La gériatrie va","de la gériatrie","la gériatrie"],blo:["Le bloc va","du bloc","le bloc"]};
 function pBo(){const q=N.U[sel],p=M.presents(N)[sel],be=Math.ceil(M.besoin(N,sel)),l=M.besoin(N,sel)/p,mq=bn((l-.9)/.4,0,1),fa=bn((q.us-30)/55,0,1),ab=bn((q.a-.05)/.2,0,1),de=bn((q.us-50)/40,0,1),at=bn(Math.max(q.p/M.ouverts(N,sel)-.8,0)*3+(sel=="urg"?N.q/15:0),0,1),hd=bn(N.dette/8000,0,1),di=bn(1-N.x.D/90,0,1);
@@ -3821,75 +3994,44 @@ function pBo(){const q=N.U[sel],p=M.presents(N)[sel],be=Math.ceil(M.besoin(N,sel
   const fr=[...UK].sort((a,b)=>(M.besoin(N,b)/M.presents(N)[b]+N.U[b].us/120)-(M.besoin(N,a)/M.presents(N)[a]+N.U[a].us/120))[0],[A0,A1x]=ART[sel];
   const S2=mq>.4&&fa>.5?[`Cercle vicieux : ${Math.round(p)} présents pour ${be} postes, donc on se fatigue. La fatigue remplit les absences, et les absences vident l'équipe.`,["repos","pool"]]:fa>.5?[`${p<be-.5?`Il manque ${nb(be-Math.round(p),"agent")}, et la fatigue`:"L'effectif suffit, mais la fatigue"} atteint ${Math.round(q.us)} %. Elle finira en absences et en départs.`,["repos","self"]]:at>.7?["Les lits sont pleins. Chaque malade qui attend sa sortie en bloque un autre à l'entrée.",["sortie","jour"]]:mq>.4?["Il manque du monde, et l'équipe tient encore. C'est le bon moment pour recruter.",["tuteur","creche"]]:hd>.55?["L'hôpital doit trop d'heures. Personne ne vous croit plus quand vous promettez.",["logi","prime"]]:[`${q.us<46?`${A0} bien : ${Math.round(p)} présents pour ${be} postes, fatigue à ${Math.round(q.us)} %.`:`Pas de cercle vicieux ici : ${Math.round(p)} présents pour ${be} postes. La fatigue, à ${Math.round(q.us)} %, reste à surveiller.`}${fr!=sel?` Le service le plus fragile : ${ART[fr][2]}.`:""}`,[],fr!=sel?fr:null];
   const pr=ouv("pj")?S2[1].filter(i=>!N.PJ[i]):[];
-  return quatre()+`<p class="a1dit">${h(S2[0])}</p>${S2[2]?`<button class="bt a1go" data-g="u:${S2[2]}">Voir ${ART[S2[2]][2]}</button>`:""}<svg class="a1boucle" viewBox="0 0 360 318" role="group" aria-label="Causes et effets">${lig}${Object.keys(nds).map(k=>{const[x,y,a,b,v]=nds[k],c=v>.55?"#c22d25":v>.3?"#f0b91e":"#197f5a",t=c=="#f0b91e"?"#262624":"#fff";return`<g data-g="nd:${k}" role="button" tabindex="0" aria-label="${a} : ${b}"><circle cx="${x}" cy="${y}" r="39" fill="${c}" ${nd1==k?'stroke="#262624" stroke-width="5"':""}/><text x="${x}" y="${y-4}" text-anchor="middle" fill="${t}">${a}</text><text x="${x}" y="${y+15}" text-anchor="middle" fill="${t}" class="gr">${b}</text></g>`}).join("")}</svg><p class="a1det">${nd1?`<b>${nds[nd1][2]}.</b> ${h(nds[nd1][5])}`:"Une flèche épaisse et rouge aggrave la situation. Touchez un rond pour comprendre."}</p>${pr.length?`<p class="a1det">Ce qui peut casser le cercle : ${pr.map(i=>M.PJ[i][0].toLowerCase()).join(", ")}.</p>`:""}`}
+  return`<p class="a1dit">${h(S2[0])}</p>${S2[2]?`<button class="bt a1go" data-g="u:${S2[2]}">Voir ${ART[S2[2]][2]}</button>`:""}<svg class="a1boucle" viewBox="0 0 360 318" role="group" aria-label="Causes et effets">${lig}${Object.keys(nds).map(k=>{const[x,y,a,b,v]=nds[k],c=v>.55?"#c22d25":v>.3?"#f0b91e":"#197f5a",t=c=="#f0b91e"?"#262624":"#fff";return`<g data-g="nd:${k}" role="button" tabindex="0" aria-label="${a} : ${b}"><circle cx="${x}" cy="${y}" r="39" fill="${c}" ${nd1==k?'stroke="#262624" stroke-width="5"':""}/><text x="${x}" y="${y-4}" text-anchor="middle" fill="${t}">${a}</text><text x="${x}" y="${y+15}" text-anchor="middle" fill="${t}" class="gr">${b}</text></g>`}).join("")}</svg><p class="a1det">${nd1?`<b>${nds[nd1][2]}.</b> ${h(nds[nd1][5])}`:"Une flèche épaisse et rouge aggrave la situation. Touchez un rond pour comprendre."}</p>${pr.length?`<p class="a1det">Ce qui peut casser le cercle : ${pr.map(i=>M.PJ[i][0].toLowerCase()).join(", ")}.</p>`:""}`}
+
 const EFA={nadia:["Elle peut lancer une grève.","Elle vous laisse du temps."],odile:["Chaque visite et chaque déplacement coûtent double.","Elle vous ouvre les services."],roche:["Il a fermé deux salles du bloc.","Il défend vos projets devant les médecins."],victor:["Il a gelé les embauches.","Il signe sans relire."]};
 function pAl(){const pr=N.pro!=null?M.DEM[N.pro]:null;
-  return(pr?`<div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,"#23479a")}${fig(pr.q,0,0,1.05,1,hum(nF(pr.q)))}</svg><div><strong>${PERS[pr.q][0]}</strong><p>${h(pr.t)} Vous avez ${pr.s} semaines.</p></div></div><div class="a1choix deux"><button data-g="oui"><span>Je le promets</span></button><button data-g="non"><span>Je ne peux pas</span></button></div>`:"")+
-  (N.dem.length?`<div class="a1faits">${N.dem.map(d=>`<div><strong>${h(M.DEM[d.i].t)}</strong><span>${PERS[M.DEM[d.i].q][0]}, encore ${nb(Math.max(1,d.f-N.w),"semaine")}</span></div>`).join("")}</div>`:"")+
+  return(pr?`<div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,"#23479a")}${fig(pr.q,0,0,1.05,1,hum(nF(pr.q)))}</svg><div><strong>${PERS[pr.q][0]}</strong><p>${h(pr.t)} Avant ${echeance(N.pro)}.</p></div></div><div class="a1choix deux"><button data-g="oui"><span>Je le promets</span></button><button data-g="non"><span>Je ne peux pas</span></button></div>`:"")+
+  (N.dem.length?`<div class="a1faits">${N.dem.map(d=>`<div><strong>${h(M.DEM[d.i].t)}</strong><span>${PERS[M.DEM[d.i].q][0]}, ${du(d.f-N.w)}</span></div>`).join("")}</div>`:"")+
   `<div class="a1als">${ALL.map(k=>{const v=nF(k);return`<div><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,v>64?"#4fae88":v>42?"#cfe0ee":v>25?"#e0752d":"#c22d25")}${fig(k,0,0,1.05,0,hum(v))}</svg><strong>${PERS[k][0]}</strong><div class="a1mo"><i style="width:${v}%;background:${v>42?"#197754":v>25?"#e0752d":"#c22d25"}"></i></div><p>${v<25?EFA[k][0]:v>64?EFA[k][1]:h(PERS[k][1])}</p></div>`}).join("")}</div>`}
-/* ---------- gestes */
-function clicG(b,d){
-  if(!d.g)return false;const[k,v]=d.g.split(":");
-  const re=()=>{panneau();maj();garde()},vb=()=>{const j=q1("[data-jet]"),c=q1(`[data-b="${sel}"]`);if(j&&c)vole(j,c)};
-  switch(k){
-    case"zoom":{const z=[1,1.7,3],k=z.indexOf(zo)+ +v;if(z[k]){zo=z[k];taille()}break}
-    case"entre":dedans=dedans?0:1;zo=1;q1(".a1def").innerHTML=vueS();taille();maj();bruit("page");break;
-    case"u":{const av=sel;sel=v;if(dedans&&av!=v)carte1();if(zo>1&&!dedans)taille();else taille(1)}deplace=0;qn("[data-b]").forEach(e=>e.classList.toggle("sel",e.dataset.b==v));if(incO==null){if(ong=="pj"||ong=="al")ong="eq";re()}break;
-    case"cal":cal=(cal+1)%4;b.lastChild.textContent=CAL[cal];maj();break;
-    case"vit":if(incO!=null)break;if(aide&&aide!="inc"&&+v){aide=null;panneau()}allure(+v);break;
-    case"nd":nd1=nd1==v?null:v;panneau();break;
-    case"mot":mot=v&&v!=mot?v:null;if(mot)apprend(mot);panneau();$("a1pan").scrollTop=0;break;
-    case"ong":ong=v;mot=null;pose1=null;deplace=0;incO=null;if(q1(".a1ter.ici"))carte1();re();$("a1pan").scrollTop=0;break;
-    case"aide":aide=null;panneau();break;
-    case"inc":if(incO==null){avant=vit||1;}allure(0);incO=+v;sel=F.INC[incO].u;aide=null;if(dedans)carte1();taille(1);re();$("a1pan").scrollIntoView({block:"nearest"});break;
-    case"rep":{const f=F.INC[incO],c=f.c[+v];if(c[1]>N.jet)break;N.jet-=c[1];appl(c[2],f.u);const m=/[A-Z]-|us\+|o-/.test(c[2].replace(/K-\d+/,""));bruit(m?"mal":"bien");dit=m?"C'est réglé. Pas pour tout le monde.":"C'est réglé.";N.inc=N.inc.filter(i=>i.i!=incO);incO=null;if(c[1])vb();re();allure(avant);break}
-    case"act":if(v=="ac"||v=="fir"){mot=v;apprend(v)}if(v=="bouge"){deplace=1;panneau();break}if(M.fait(N,v,sel)){if(v=="heures")memo("heures");if(v!="interim"&&v!="ferme"&&v!="ouvre")vb();
-      N.vi=(N.vi||0)+1;dit={visite:VIG[sel][(N.vi+N.w)%3],heures:"Huit cents heures payées. Josiane imprime la liste et la garde.",josiane:INDICE[N.w+1]||"« Reposez-vous. Ça aussi, ça se prépare. »",interim:"Trois intérimaires arrivent. L'une d'elles demande où sont les toilettes.",ferme:`${M.AILE[sel]} lits fermés, avec un drap plié sur chacun.`,ouvre:"L'aile rouvre. Les lits sont pris avant midi.",fir:"Dossier envoyé à l'ARS. Réponse dans trois semaines.",ac:"L'ARS verse 70 000 €. Elle a souligné deux fois le mot « contrepartie »."}[v];
-      bruit("page");if(v=="visite"){if(!dedans){dedans=1;zo=1;q1(".a1def").innerHTML=vueS();taille()}flotte(sel,"Merci","#197754")}if(v=="interim")for(let i=0;i<3;i++)setTimeout(()=>marche(sel,0,"val"),i*280);re()}break;
-    case"vers":deplace=0;if(M.fait(N,"bouge",sel,v)){dit=`Deux agents passent en ${UN[v][0].toLowerCase()}. ${M.on(N,"plan")?"Leur planning promis ne vaut plus rien.":"Ils n'ont pas choisi."}`;flotte(sel,"−2","#c22d25");flotte(v,"+2","#197754");marche(v,0,"val");bruit("page");vb()}re();break;
-    case"annule":deplace=0;if(pose1){pose1=null;carte1()}re();break;
-    case"rec":if(M.fait(N,"recrute",+v,sel)){dit=`${M.CD[+v][0]} : c'est signé.`;bruit("bien");vb();re()}break;
-    case"pj":if(!M.peutP(N,v))break;if(M.PJ[v][5]){allure(0);pose1=v;dedans=0;zo=1;carte1();taille();panneau();$("a1pan").scrollTop=0;q1(".a1vue").scrollIntoView({block:"nearest"})}else{construit(v);re()}break;
-    case"pose":{const id=pose1;pose1=null;construit(id,+v);carte1();re();break}
-    case"bati":dit=`${M.PJ[v][0]}. ${N.PJ[v].ok?M.PJ[v][8]:`Prêt dans ${nb(N.PJ[v].f-N.w,"semaine")}.`}`;maj();break;
-    case"oui":M.promet(N);dit="C'est promis. La date est notée.";bruit("bien");re();break;
-    case"non":M.refuse(N);dit="Un refus franc coûte moins cher qu'une promesse oubliée.";bruit("page");re();break}
-  return true}
+
 function construit(id,pl){const a=M.avis(N,id);if(!M.lance(N,id,pl))return;mot=F.TP[id];apprend(mot);dit=a.contre.length?`${M.PJ[id][0]} : lancé malgré ${a.contre.map(k=>PERS[k][0]).join(" et ")}.`:`${M.PJ[id][0]} : tout le monde est d'accord. C'est rare.`;bruit(a.contre.length?"mal":"bien")}
 function vole(j,b){if(calmeA())return;const a=j.getBoundingClientRect(),c=b.getBoundingClientRect(),d=document.createElement("i");d.className="a1vol";d.style.left=a.left+"px";d.style.top=a.top+"px";document.body.append(d);const X=c.left+c.width/2-a.left,Y=c.top+c.height/2-a.top;d.animate([{transform:"none"},{transform:`translate(${X/2}px,${Y/2-60}px) rotate(180deg)`,offset:.5},{transform:`translate(${X}px,${Y}px) rotate(360deg) scale(.3)`}],{duration:560,easing:"ease-in"}).onfinish=()=>d.remove()}
-/* ---------- le journal */
+
 /* ---------- graphiques : un axe, des repères, les valeurs au toucher */
 const CK=["P","E","D","K"];let crb=null;
 function lignesC(C,W=340,H=190){crb=C;const n=Math.max(C.length-1,1),g=26,d=W-96,h=16,b=H-24,X=i=>g+i/n*(d-g),Y=v=>h+(100-v)/100*(b-h),pas=C.length>30?13:C.length>14?4:C.length>7?2:1;
   const fin=CK.map((k,i)=>[k,C[C.length-1][i]]).sort((a,b)=>b[1]-a[1]);let y0=-99;const et={};fin.forEach(([k,v])=>{y0=Math.max(Y(v)+4,y0+15);et[k]=y0});const dep=Math.max(0,y0-b);
-  return`<figure class="a1fig"><svg class="a1crb" data-crb data-n="${n}" data-g="" data-x="${g},${d},${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution : ${CK.map((k,i)=>`${JG[k][0]} ${C[C.length-1][i]} sur 100`).join(", ")}"><rect x="${g}" y="${Y(25)}" width="${d-g}" height="${b-Y(25)}" fill="#c22d25" opacity=".1"/><text x="${g+5}" y="${b-6}" class="ax">zone de danger</text>${[0,25,50,75,100].map(v=>`<path d="M${g} ${Y(v)}H${d}" stroke="#d2d1cc" stroke-width="${v?1:2}"/><text x="${g-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`).join("")}${C.map((_,i)=>i%pas==0||i==C.length-1&&i%pas>pas/2?`<text x="${X(i)}" y="${H-7}" text-anchor="middle" class="ax">${i+1}</text>`:"").join("")}${CK.map((k,i)=>`<path d="M${C.map((c,j)=>`${X(j).toFixed(1)} ${Y(c[i]).toFixed(1)}`).join("L")}" fill="none" stroke="${JG[k][1]}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${X(C.length-1)}" cy="${Y(C[C.length-1][i])}" r="4.6" fill="${JG[k][1]}" stroke="#f6f6f3" stroke-width="2"/><circle cx="${d+13}" cy="${et[k]-dep-4}" r="4.6" fill="${JG[k][1]}"/><text x="${d+22}" y="${et[k]-dep}">${JG[k][0]} <tspan font-weight="800">${C[C.length-1][i]}</tspan></text>`).join("")}<path data-cur d="" stroke="#262624" stroke-width="1.5"/></svg><figcaption data-inf>Semaines, jauges sur 100. Touchez la courbe pour lire une semaine.</figcaption></figure>`}
-function infoB(e){const s=e.target.closest?.("[data-crb]");if(!s||!crb)return;const[g,d,W]=s.dataset.x.split(",").map(Number),r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,n=+s.dataset.n,i=Math.max(0,Math.min(crb.length-1,Math.round((x-g)/(d-g)*n))),c=crb[i],X=g+i/n*(d-g);s.querySelector("[data-cur]").setAttribute("d",`M${X} 12V${s.viewBox.baseVal.height-24}`);s.parentNode.querySelector("[data-inf]").innerHTML=`<b>Semaine ${i+1}</b> ${CK.map((k,j)=>`<span><i style="background:${JG[k][1]}"></i>${JG[k][0]} ${c[j]}</span>`).join("")}`}
+  return`<figure class="a1fig"><svg class="a1crb" data-crb data-n="${n}" data-g="" data-x="${g},${d},${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution : ${CK.map((k,i)=>`${JG[k][0]} ${C[C.length-1][i]} sur 100`).join(", ")}"><rect x="${g}" y="${Y(25)}" width="${d-g}" height="${b-Y(25)}" fill="#c22d25" opacity=".1"/><text x="${g+5}" y="${b-6}" class="ax">zone de danger</text>${[0,25,50,75,100].map(v=>`<path d="M${g} ${Y(v)}H${d}" stroke="#d2d1cc" stroke-width="${v?1:2}"/><text x="${g-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`).join("")}${C.map((_,i)=>i%pas==0||i==C.length-1&&i%pas>pas/2?`<text x="${X(i)}" y="${H-7}" text-anchor="middle" class="ax">${i+1}</text>`:"").join("")}${CK.map((k,i)=>`<path d="M${C.map((c,j)=>`${X(j).toFixed(1)} ${Y(c[i]).toFixed(1)}`).join("L")}" fill="none" stroke="${JG[k][1]}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${X(C.length-1)}" cy="${Y(C[C.length-1][i])}" r="4.6" fill="${JG[k][1]}" stroke="#f6f6f3" stroke-width="2"/><circle cx="${d+13}" cy="${et[k]-dep-4}" r="4.6" fill="${JG[k][1]}"/><text x="${d+22}" y="${et[k]-dep}">${JG[k][0]} <tspan font-weight="800">${C[C.length-1][i]}</tspan></text>`).join("")}<path data-cur d="" stroke="#262624" stroke-width="1.5"/></svg><figcaption data-inf>${N.libre?"Mois":"Semaines"}, jauges sur 100. Touchez la courbe pour lire les valeurs.</figcaption></figure>`}
+function infoB(e){const s=e.target.closest?.("[data-crb]");if(!s||!crb)return;const[g,d,W]=s.dataset.x.split(",").map(Number),r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,n=+s.dataset.n,i=Math.max(0,Math.min(crb.length-1,Math.round((x-g)/(d-g)*n))),c=crb[i],X=g+i/n*(d-g);s.querySelector("[data-cur]").setAttribute("d",`M${X} 12V${s.viewBox.baseVal.height-24}`);s.parentNode.querySelector("[data-inf]").innerHTML=`<b>${nomT(i+1)}</b> ${CK.map((k,j)=>`<span><i style="background:${JG[k][1]}"></i>${JG[k][0]} ${c[j]}</span>`).join("")}`}
 /* la fatigue des quatre services, le service choisi en évidence */
 function suivi(){const L=(N.hu||[]).slice(-12);if(L.length<2)return"";const W=340,H=132,g=26,d=254,h=10,b=H-22,d0=(N.hu.length-L.length)+1,X=i=>g+i/(L.length-1)*(d-g),Y=v=>h+(100-v)/100*(b-h),u=UK.filter(u=>u!=sel),fin=[...u,sel].map(k=>[k,L[L.length-1][k][0]]).sort((a,b)=>b[1]-a[1]);let y0=-99;const et={};fin.forEach(([k,v])=>{y0=Math.max(Y(v)+4,y0+13);et[k]=y0});const dep=Math.max(0,y0-b);
   const tr=(k,c,w)=>`<path d="M${L.map((l,i)=>`${X(i).toFixed(1)} ${Y(l[k][0]).toFixed(1)}`).join("L")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  return`<figure class="a1fig"><figcaption><b>La fatigue, semaine après semaine</b><span>Au-dessus de la ligne rouge, les absences augmentent.</span></figcaption><svg class="a1crb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fatigue : ${fin.map(([k,v])=>`${UN[k][0]} ${v}`).join(", ")}">${[0,60,100].map(v=>`<path d="M${g} ${Y(v)}H${d}" stroke="${v==60?"#c22d25":"#d2d1cc"}" stroke-width="${v==60?1.5:1}"/><text x="${g-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`).join("")}${[0,L.length-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax">s. ${d0+i}</text>`).join("")}${u.map(k=>tr(k,"#9c9b95",1.8)).join("")}${tr(sel,"#3566cc",3.4)}<circle cx="${X(L.length-1)}" cy="${Y(L[L.length-1][sel][0])}" r="4.6" fill="#3566cc"/>${fin.map(([k,v])=>`<text x="${d+9}" y="${et[k]-dep}" ${k==sel?'font-weight="800"':'class="pal"'}>${UN[k][0]} ${v}</text>`).join("")}</svg></figure>`}
+  return`<figure class="a1fig"><figcaption><b>La fatigue, ${N.libre?"mois après mois":"semaine après semaine"}</b><span>Au-dessus de la ligne rouge, les absences augmentent.</span></figcaption><svg class="a1crb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fatigue : ${fin.map(([k,v])=>`${UN[k][0]} ${v}`).join(", ")}">${[0,60,100].map(v=>`<path d="M${g} ${Y(v)}H${d}" stroke="${v==60?"#c22d25":"#d2d1cc"}" stroke-width="${v==60?1.5:1}"/><text x="${g-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`).join("")}${[0,L.length-1].map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax">${d0+i}</text>`).join("")}${u.map(k=>tr(k,"#9c9b95",1.8)).join("")}${tr(sel,"#3566cc",3.4)}<circle cx="${X(L.length-1)}" cy="${Y(L[L.length-1][sel][0])}" r="4.6" fill="#3566cc"/>${fin.map(([k,v])=>`<text x="${d+9}" y="${et[k]-dep}" ${k==sel?'font-weight="800"':'class="pal"'}>${UN[k][0]} ${v}</text>`).join("")}</svg></figure>`}
 /* d'où vient la T2A : une barre par service */
 function sejT(b){const s=N.sej;if(!s)return"";const c=N.tarif*(1+.03*M.on(N,"codage")),L=UK.map(u=>[u,s[u]*M.TF[u]*c]).sort((a,b)=>b[1]-a[1]),mx=L[0][1];return`<figure class="a1fig"><figcaption><b>D'où vient la T2A</b></figcaption><div class="a1bh">${L.map(([u,v])=>`<div><span>${UN[u][0]}</span><i style="width:${v/mx*100}%"></i><b>${Math.round(v)}</b><em>${Math.round(s[u])} ${u=="urg"?"passages":"séjours"}</em></div>`).join("")}</div></figure>`}
 /* le résultat de chaque semaine, au-dessus ou au-dessous de zéro */
-function barresB(hb){const L=hb.slice(-12),W=340,H=140,g=34,mx=Math.max(8,...L.map(l=>Math.abs(l[0]))),z=H/2-6,e=(W-g-4)/12,d0=hb.length-L.length+1,Y=v=>v/mx*(z-16);return`<figure class="a1fig"><figcaption><b>Le résultat de chaque semaine</b></figcaption><svg class="a1crb" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.map((l,i)=>`semaine ${d0+i} : ${l[0]} 000 €`).join(", ")}">${[mx,0,-mx].map(v=>`<path d="M${g} ${z-Y(v)}H${W}" stroke="${v?"#d2d1cc":"#262624"}" stroke-width="${v?1:1.6}"/><text x="${g-5}" y="${z-Y(v)+4}" text-anchor="end" class="ax">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`).join("")}${L.map((l,i)=>{const v=l[0],h=Math.max(1.5,Math.abs(Y(v)));return`<rect x="${g+i*e+3}" y="${v>=0?z-h:z}" width="${e-6}" height="${h}" fill="${v>=0?"#197f5a":"#c22d25"}"/>${i==L.length-1?`<text x="${g+i*e+e/2}" y="${v>=0?z-h-5:z+h+13}" text-anchor="middle" font-weight="800">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`:""}<text x="${g+i*e+e/2}" y="${H-3}" text-anchor="middle" class="ax">${i%2==0?d0+i:""}</text>`}).join("")}</svg></figure>`}
-function une(){const us=UK.map(u=>[N.U[u].us,u]).sort((a,b)=>b[0]-a[0])[0],an=N.gz||{part:0,entre:0},z={x:N.x,k:N.k,q:N.q,dette:Math.round(N.dette),w:N.w,ici:N.libre?"ce mois-ci":"cette semaine",greve:N.greveW>=N.w-3&&N.greveW>0,usm:us[0],usn:UN[us[1]][0],part:N.part-an.part,entre:N.entre-an.entre,grippe:M.grippe(N.w),chaud:M.chaud(N.w),conges:M.conges(N.w),pret:(N.ev||[]).filter(e=>e[0]=="pret").map(e=>M.PJ[e[1]][0])[0]},v=x=>typeof x=="function"?x(z):x,l=F.UNE.find(l=>l[0](z)&&v(l[1])!=N.dun)||F.UNE[F.UNE.length-1];return[v(l[1]),v(l[2]),z]}
-function gazette(){
-  ecr="gazette";if(N.vue!="gazette"){const[a,b]=une();N.une=[a,b];N.dun=a;N.gz={part:N.part,entre:N.entre}}N.vue="gazette";garde();musique("calme",.1);bruit("page");
-  const su=N.libre?M.saison(N.w+1):0,av=N.libre&&(M.grippe(N.w+1)||M.grippe(N.w+3)?"La grippe arrive.":M.conges(N.w+3)&&!M.conges(N.w)?"L'été approche. Un agent sur dix partira en congé.":M.chaud(N.w+3)?"Une canicule est annoncée.":"");
-  pose(`<div class="a1gaz"><div class="a1jrn"><h1>La Gazette de Port-Clair</h1><h2>${h(N.une[0])}</h2><svg class="a1phot" viewBox="190 40 490 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${carteS().replace(/^<svg[^>]*>|<\/svg>$/g,"").replace(/data-[a-z]+="[^"]*"|tabindex="0"|role="button"|aria-label="[^"]*"/g,"")}</svg><p>${h(N.une[1])}</p>${N.courbe.length>1?lignesC(N.courbe):""}${av?`<p><strong>Météo.</strong> ${av}</p>`:""}</div><button class="bt a1go" data-a="suite">${!N.libre&&N.w==FINS?"Lire le bilan":N.libre?"Mois suivant":"Semaine suivante"}</button></div>`,"nu");
-}
-function apresG(){if(N.libre){N.w++;return debut()}if(N.w==FINS)return bilan();N.w++;N.sc=null;N.fx=0;bouge={};titreS()}
+function barresB(hb){const L=hb.slice(-12),W=340,H=140,g=34,mx=Math.max(8,...L.map(l=>Math.abs(l[0]))),z=H/2-6,e=(W-g-4)/12,d0=hb.length-L.length+1,Y=v=>v/mx*(z-16);return`<figure class="a1fig"><figcaption><b>Le résultat, ${N.libre?"mois après mois":"semaine après semaine"}</b></figcaption><svg class="a1crb" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.map((l,i)=>`tour ${d0+i} : ${l[0]} 000 €`).join(", ")}">${[mx,0,-mx].map(v=>`<path d="M${g} ${z-Y(v)}H${W}" stroke="${v?"#d2d1cc":"#262624"}" stroke-width="${v?1:1.6}"/><text x="${g-5}" y="${z-Y(v)+4}" text-anchor="end" class="ax">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`).join("")}${L.map((l,i)=>{const v=l[0],h=Math.max(1.5,Math.abs(Y(v)));return`<rect x="${g+i*e+3}" y="${v>=0?z-h:z}" width="${e-6}" height="${h}" fill="${v>=0?"#197f5a":"#c22d25"}"/>${i==L.length-1?`<text x="${g+i*e+e/2}" y="${v>=0?z-h-5:z+h+13}" text-anchor="middle" font-weight="800">${v>0?"+":v<0?"−":""}${Math.abs(v)}</text>`:""}<text x="${g+i*e+e/2}" y="${H-3}" text-anchor="middle" class="ax">${i%2==0?d0+i:""}</text>`}).join("")}</svg></figure>`}
+
 const lexiqueB=()=>{const L=N.lx||[],T=Object.keys(F.LX).length;return L.length?`<h2>Les mots du métier</h2><div class="a1carnet">${L.map(k=>`<details><summary>${F.LX[k][0]}</summary><p>${h(F.LX[k][1])}</p></details>`).join("")}</div><p>${L.length} notions rencontrées sur ${T}.</p>`:""};
-function remise(){zo=1;dedans=0;nd1=null;mot=null;sel="ger";ong="eq";cal=0;dit="";vit=0;avant=1;pose1=null;incO=null;for(const k in HUM)delete HUM[k]}
+
 const CHU={P:"« Trois plaintes ce matin, et deux services sans médecin. Je reprends le dossier. »",E:"« Il n'y a plus personne à diriger. Rentrez chez vous, reposez-vous. »",D:"« Ils ne veulent plus s'asseoir dans la même pièce que vous. »",K:"« L'ARS impose un plan de redressement. Elle veut voir les comptes, et quelqu'un d'autre que vous. »"};
 function chute(){stopG();ecr="perdu";N.vue="perdu";garde();musique("serveur",.2);bruit("mal");
-  pose(`<div class="a1chu"><svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${dr(0,0,360,300,"#152a63")}${dp("M0 0H120L0 150z","#c22d25")}${fig("castaing",180,316,1.9,1,"dur")}</svg><div class="a1txt"><h1>C'est fini, semaine ${N.w}</h1><p>${CHU[N.fin]}</p><button class="bt a1go" data-a="lundi">Revenir au lundi</button><button class="bt gris" data-a="neuf">Recommencer</button></div></div>`,"nu")}
-function retourL(){try{const n=JSON.parse(localStorage.getItem(CLEL));if(n?.v==2)N=n}catch{}remise();garde();semaine()}
+  pose(`<div class="a1chu"><svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${dr(0,0,360,300,"#152a63")}${dp("M0 0H120L0 150z","#c22d25")}${fig("castaing",180,316,1.9,1,"dur")}</svg><div class="a1txt"><h1>C'est fini, semaine ${N.w-1}</h1><p>${CHU[N.fin]}</p><button class="bt a1go" data-a="lundi">Rejouer la semaine</button><button class="bt gris" data-a="neuf">Recommencer</button></div></div>`,"nu")}
+function retourL(){try{const n=JSON.parse(localStorage.getItem(CLEL));if(n?.v==3)N=n}catch{}remise();N.vue="plan";garde();semaine()}
 function bilanL(){stopG();const s=Math.round(Object.keys(JG).reduce((a,k)=>a+niv(k),0)/5),w=N.w,pl=!N.fin,an=E.z_al||{mx:0,w:0};
   if(N.vue!="annee"){N.vue="annee";N.s=pl?s:Math.round(s*w/52);ecrit("z_al",{mx:Math.max(an.mx,N.s),w:Math.max(an.w,w)})}ecr="annee";garde();musique(pl?"pediatrie":"calme",.1);bruit("fin");
   const f=Object.keys(N.PJ).filter(i=>N.PJ[i].ok);
-  pose(`<div class="a1bilan"><div class="a1tb"><h1>${pl?"Une année entière":`Vous avez tenu ${nb(w,"semaine")}`}</h1><output>${N.s}</output><p><strong>Hélène Castaing :</strong> ${pl?(N.s>70?"« On me demande votre nom dans les autres hôpitaux. Je dis que je l'ai oublié. »":"« Vous êtes encore là. Beaucoup ne peuvent pas en dire autant. »"):CHU[N.fin]}</p></div><h2>Votre année</h2>${lignesC(N.courbe,340,170)}<p>${nb(N.entre,"recrue")}, ${nb(N.part,"départ")}, ${nb(N.tenues||0,"promesse")} ${(N.tenues||0)>1?"tenues":"tenue"}.</p>${f.length?`<p>Ce qui reste après vous : ${f.map(i=>M.PJ[i][0].toLowerCase()).join(", ")}.</p>`:""}${lexiqueB()}${pl?"":`<button class="bt a1go" data-a="lundi">Revenir au dernier lundi</button>`}<button class="bt ${pl?"a1go":"gris"}" data-a="libre">Rejouer une année</button><button class="bt gris" data-a="accueil">Quitter</button></div>`,"a1fin")}
-const INDICE={2:"« Samira va vous demander trois personnes. Comptez les nuits, les repos et les congés avant de répondre. »",3:"« Quand on vous racontera quelque chose, demandez la date. »",4:"« On ne reçoit jamais seul pour un poste de cadre. Et on ne parle pas de bébés. »",5:"« Le registre des dangers graves est dans l'armoire des urgences. On enquête à deux, tout de suite. »",6:"« Donnez du temps aux nuits et aux agressions. Le reste peut attendre. »",7:"« Cinq jours francs, ce sont cinq jours entiers. Le jour du tampon ne compte pas. »",8:"« S'ils font grève : ni trop peu de monde, ni autant que d'habitude. »",9:"« Une lettre sans nom, ça se vérifie. Et ça ne se montre pas. »",10:"« Dans la lettre : les faits, le dossier, le défenseur, le silence. Quatre lignes. »",11:"« Monsieur Salins aime les chiffres. Apportez-lui les vôtres. »",12:"« Madame Castaing n'aime pas les bilans parfaits. »"};
+  pose(`<div class="a1bilan"><div class="a1tb"><h1>${pl?"Une année entière":`Vous avez tenu ${nb(N.mo-1,"mois").replace("moiss","mois")}`}</h1><output>${N.s}</output><p><strong>Hélène Castaing :</strong> ${pl?(N.s>70?"« On me demande votre nom dans les autres hôpitaux. Je dis que je l'ai oublié. »":"« Vous êtes encore là. Beaucoup ne peuvent pas en dire autant. »"):CHU[N.fin]}</p></div><h2>Votre année</h2>${lignesC(N.courbe,340,170)}<p>${nb(N.entre,"recrue")}, ${nb(N.part,"départ")}, ${nb(N.tenues||0,"promesse")} ${(N.tenues||0)>1?"tenues":"tenue"}.</p>${f.length?`<p>Ce qui reste après vous : ${f.map(i=>M.PJ[i][0].toLowerCase()).join(", ")}.</p>`:""}${lexiqueB()}${pl?"":`<button class="bt a1go" data-a="lundi">Rejouer le dernier mois</button>`}<button class="bt ${pl?"a1go":"gris"}" data-a="libre">Rejouer une année</button><button class="bt gris" data-a="accueil">Quitter</button></div>`,"a1fin")}
+
+const INDICE={};
 
 /* ---------- mini-jeux : chacun rend 0, 1 ou 2 */
 const rend=r=>{const n=nd();setTimeout(()=>va1(n.v[r]),0)};
@@ -3966,24 +4108,24 @@ function bilan(){
 }
 function vue(){ // rouvre l'écran en cours
   if(!N)return accueil();
-  ({titre:titreS,echo:echo,scene:joue,carnet:carnetR,plan:semaine,gazette,perdu:chute,bilan,annee:bilanL}[N.vue]||titreS)();
+  ({titre:titreS,echo:echo,scene:joue,carnet:carnetR,plan:semaine,passe:()=>{retourL()},compte,perdu:chute,bilan,annee:bilanL}[N.vue]||titreS)();
 }
 const carnetR=()=>{N.hist.pop();carnet()};
 function clic(e){
   const b=e.target.closest("[data-a],[data-c],[data-j],[data-qz],[data-g]");if(!b||b.disabled)return;const d=b.dataset;
   if(d.c!=null){const c=nd().c[+d.c];memo(c.m);sigA="";effet(c.e);N.nd=c.v;N.i=0;N.fx=1;sigA=c.e;const n=nd();if(n.e){effet(n.e);sigA+=" "+n.e}memo(n.m);bruit(/-/.test(c.e)?"mal":"bien");joue();return scrollTo(0,0)}
   if(d.j!=null)return clicJ(d.j);
-  if(d.qz!=null){const q=QZ[N.w],o=+d.qz==q[2];if(o)N.bonus=1;N.ech.shift();const v=()=>echo();pose(`${barreH()}<div class="a1page"><div class="a1feuille"><h2>${o?"Exact":"Pas cette fois"}</h2><p>${o?"Josiane s'occupe d'un dossier à votre place. Une demi-journée de plus cette semaine.":`La bonne réponse : ${h(q[1][q[2]])}.`}</p></div><button class="bt a1go" data-a="ech">Suite</button></div>`,"nu");return bruit(o?"bien":"mal")}
+  if(d.qz!=null){const q=QZ[N.w],o=+d.qz==q[2];if(o)N.bonus=1;N.ech.shift();const v=()=>echo();pose(`${barreH()}<div class="a1page"><div class="a1feuille"><h2>${o?"Exact":"Pas cette fois"}</h2><p>${o?"Josiane s'occupe d'un dossier à votre place. Une action de plus cette semaine.":`La bonne réponse : ${h(q[1][q[2]])}.`}</p></div><button class="bt a1go" data-a="ech">Suite</button></div>`,"nu");return bruit(o?"bien":"mal")}
   if(clicG(b,d))return;
   switch(d.a){
     case"neuf":N=neuf();remise();titreS();break;case"libre":N=neuf(1);remise();debut();break;case"lundi":retourL();break;
     case"reprend":vue();break;case"accueil":N=null;garde();accueil();break;case"menu":stopG();accueil();break;
     case"ech":echo();break;
-    case"suite":if(ecr=="titre")apresTitre();else if(ecr=="echo"){N.ech.shift();echo()}else if(ecr=="scene"){N.i++;joue()}else if(ecr=="carnet"){debut()}else if(ecr=="gazette")apresG();break}
+    case"suite":if(ecr=="titre")apresTitre();else if(ecr=="echo"){N.ech.shift();echo()}else if(ecr=="scene"){N.i++;joue()}else if(ecr=="carnet"){debut()}break}
   scrollTo(0,0);
 }
-const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";delete d.dataset.h;taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
-return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,pas:pasA,force:n=>{N=n},NBFIN,S};
+const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
+return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S};
 })();
 
 /* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
@@ -4012,7 +4154,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="0c308532";$("version").textContent="Version "+VERSION+".";
+const VERSION="86e05b7c";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
