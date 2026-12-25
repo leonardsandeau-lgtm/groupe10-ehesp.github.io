@@ -1,7 +1,7 @@
 /* ---------- le tutoriel : un mois de janvier guidé, dans les vrais écrans */
 const TU=[
 {c:".a1ver",t:"Bonjour, je suis Josiane, votre assistante. Voici l'hôpital en janvier. Le bandeau bleu dit toujours ce qui presse le plus."},
-{c:".a1jx",t:"Vos cinq jauges. En grand, leur niveau aujourd'hui. À côté, leur niveau à la fin du mois si vous ne faites rien. Si l'une d'elles tombe presque à zéro, vous perdez votre poste."},
+{c:".a1jx",t:"Vos cinq jauges, chacune sur 100. En grand, leur niveau aujourd'hui. À côté, leur niveau à la fin du mois si vous ne faites rien. Si l'une d'elles tombe presque à zéro, vous perdez votre poste."},
 {c:'[data-g="jg:D"]',ok:/^jg:D$/,t:"Le dialogue mesure la confiance des agents. Touchez-le pour voir ce qui le fait bouger."},
 {c:'.a1jd [data-g="act:heures"]',ok:/^act:heures$/,t:"L'hôpital doit des heures à ses agents. C'est ce qui fait le plus baisser le dialogue. Payez-en 800."},
 {c:".a1dep1",ok:/^ret:/,t:"Deux soignants veulent partir, et ils disent pourquoi. Répondez à leur raison. Chaque carré jaune est une action, et vous en avez quelques-unes par mois."},
