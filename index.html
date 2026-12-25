@@ -341,6 +341,7 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .a1ale{padding:0 0 12px}.a1ale svg{width:100%;height:84px;display:block;margin-bottom:9px}.a1ale b,.a1ale span{padding:0 14px}
 @media(min-width:1000px){.a1ale svg{height:110px}}
 .a1val .ok2{background:#c22d25!important;color:#fff!important}.a1enc{margin:0;background:#f0b91e;padding:12px 14px;font-weight:700;line-height:1.35}.a1ech{padding-top:12px;background:#f0b91e}
+.kos.kim{padding-top:0}.kim svg{width:calc(100% + 28px);margin:0 -14px 4px;height:150px;display:block}.kim h2{font-size:21px}
 </style>
 <section id="annee" hidden><div id="a1" class="a1"></div></section>
 
@@ -3411,6 +3412,9 @@ greffe3:{u:"blo",q:"roche",t:"Il a rappelé. La clinique ne fait que des genoux.
 rumeur1:{u:"med",q:"castaing",de:1,si:N=>N.an>1&&N.mo>=3,t:"On raconte en ville que l'hôpital va fermer. C'est faux. Mais trois infirmières ont déjà refait leur CV.",pq:"Le boulanger l'a dit à tout le monde",c:[["Réunir tout le monde dans le hall",1,"D+5 E+4",null],["Publier les comptes, ligne par ligne",0,"J+3 D+2 V+3","rumeur2",2],["Ne pas répondre",0,"E-4 o-1","rumeur3",2]]},
 rumeur2:{u:"med",q:"victor",t:"Un retraité a lu les comptes. Il a trouvé une erreur de 11 000 €. En notre faveur.",pq:"Vous aviez publié les comptes",c:[["Le remercier publiquement",0,"K+11 D+3",null]]},
 rumeur3:{u:"med",q:"nadia",t:"Puisque personne ne répond, nous avons répondu. L'affiche dit que vous fermez tout en juin. Elle est très réussie.",pq:"Vous n'aviez pas répondu à la rumeur",c:[["Afficher un démenti signé",1,"D-2",null],["Laisser passer",0,"D-6 E-4",null]]},
+promis1:{u:"med",q:"castaing",t:"L'ARS a relu votre courrier. Souligné deux fois : « ça ira ». Elle demande des chiffres pour vendredi.",pq:"Vous aviez promis que ça irait",c:[["Présenter un vrai plan",1,"J+3 V+5 K+15",null],["Écrire que ça va",0,"J-6 V-6 K-12",null]]},
+cadre1:{u:"ger",q:"odile",de:1,si:N=>N.an>1&&(N.vus||[]).includes("cadrenuit"),t:"La cadre de nuit que vous avez choisie l'an dernier demande un rendez-vous. À 6 heures, parce qu'elle finit à 7.",pq:"Un an de nuits, sans une seule plainte",c:[["Y aller à 6 heures",1,"us-6 O+5","cadre2",3],["Lui proposer 14 heures",0,"E-3 O-3",null]]},
+cadre2:{u:"ger",q:"odile",t:"Ses plannings de nuit tournent maintenant dans tout l'hôpital. Elle a refusé la photo dans le journal interne.",pq:"Vous étiez venu à 6 heures",c:[["Lui envoyer un café, la nuit",0,"E+5 o+1 P+2",null]]},
 chir1:{u:"blo",q:"roche",de:1,si:N=>N.mo>=2&&N.F.roche>=45,t:"Un chirurgien connu veut venir chez nous. Il demande une salle à lui, et de choisir ses infirmières.",pq:"Le bloc de Port-Clair commence à se faire un nom",c:[["L'engager à ses conditions",0,"R+4 z.blo+10","chir2",3],["L'engager, sans privilège",1,"R+1 J+1 z.blo+5","chir2b",4],["Refuser",0,"R-4",null]]},
 chir2:{u:"blo",q:"odile",t:"Il opère beaucoup. Il crie beaucoup aussi. Trois infirmières demandent à changer de service, le même jour.",pq:"Vous l'avez engagé à ses conditions",c:[["Le recevoir, avec les trois signalements",1,"J+4 E+4 R-3","chir3",3],["Laisser le docteur Roche s'en occuper",0,"E-5 J-3 o-2","chir4",2]]},
 chir2b:{u:"blo",q:"roche",t:"Il est arrivé avec son café et a demandé où l'on rangeait les tasses. L'équipe l'a adopté.",pq:"Vous l'avez engagé sans privilège",c:[["Le remercier devant tout le monde",0,"R+3 E+3",null]]},
@@ -3433,7 +3437,7 @@ cam1:{u:"urg",q:"victor",de:1,si:N=>N.mo>=3,t:"Quatre vols dans les vestiaires. 
 cam2:{u:"urg",q:"nadia",t:"On a trouvé la caméra. Le voleur aussi : c'était elle qui le filmait en train de se changer. Le dossier ne vaut plus rien.",pq:"Vous aviez posé une caméra dans un vestiaire",c:[["La retirer et s'excuser",1,"D-2 J+2",null],["Soutenir Victor Salins",0,"D-9 J-6 V+5",null]]}};
 /* ---------- grands dossiers : un choix qui dure. an : année où il peut tomber */
 const DOS={
-plan:{h:1,t:"Un plan, et vite",s:"La réserve est passée sous zéro. L'ARS demande un plan de redressement. Sans plan, la prochaine étape s'appelle la tutelle.",c:[["Geler les embauches","45 000 € d'avance de l'ARS. Aucune embauche pendant trois mois","K+45 gel+3 E-3"],["Fermer dix lits de médecine","6 000 € de moins par semaine, 12 000 € tout de suite. Les soins baissent","K+12 cap.med-10 z.k+6 P-4"],["Promettre que ça ira","Rien ne change, et l'ARS note la date","V-8 J-7 D-3"]]},
+plan:{h:1,t:"Un plan, et vite",s:"La réserve est passée sous zéro. L'ARS demande un plan de redressement. Sans plan, la prochaine étape s'appelle la tutelle.",c:[["Geler les embauches","45 000 € d'avance de l'ARS. Aucune embauche pendant trois mois","K+45 gel+3 E-3"],["Fermer dix lits de médecine","6 000 € de moins par semaine, 12 000 € tout de suite. Les soins baissent","K+12 cap.med-10 z.k+6 P-4"],["Promettre que ça ira","Rien ne change, et l'ARS note la date","V-8 J-7 D-3 fil.promis1+2"]]},
 irm:{t:"L'IRM ou rien",s:"L'ARS autorise une IRM à Port-Clair. Une seule, et cette année.",c:[["L'acheter","120 000 €, empruntés. 7 000 € de recettes par semaine","z.k+7 emp+120 R+6"],["La partager avec la clinique","20 000 €. 3 000 € de recettes par semaine, et des malades qui partent chez elle","K-20 z.k+3 z.blo-4 R-3"],["La laisser au CHU","Rien à payer. Le docteur Roche ne vous parle plus","R-14"]]},
 mater:{t:"La maternité d'à côté ferme",s:"À quarante minutes de route, le dernier accouchement a eu lieu hier. Les femmes appellent ici.",c:[["Ouvrir six lits","45 000 € et 5 postes. Les soins et la ville vous le rendent","K-45 cap.med+6 pos+5 P+5 D+4 z.k+2"],["Un centre de consultations","15 000 €. Les naissances se font au CHU","K-15 P+1 D+1"],["Dire non","La route fait quarante minutes de plus","P-6 D-5"]]},
 vieux:{t:"Le bâtiment de 1932",s:"Un promoteur veut le vieux pavillon. Il fait trois étages, et l'eau y coule le long des murs.",c:[["Vendre","140 000 € tout de suite. Quatorze lits de médecine en moins","K+140 cap.med-14 E-4 D-5"],["Le rénover","70 000 €. Les équipes récupèrent mieux, l'énergie coûte moins","K-70 z.k+3 E+8 P+3"],["Repeindre","8 000 €. On repeindra encore l'an prochain","K-8"]]},
@@ -3445,7 +3449,7 @@ prison:{t:"Quatre lits derrière une grille",s:"Le ministère cherche un hôpita
 eau:{t:"Le vieux réseau d'eau",s:"L'analyse est mauvaise. Pas dangereuse, pas encore. Les tuyaux ont soixante ans.",c:[["Tout refaire","90 000 €. Le problème disparaît","K-90 P+5 J+7"],["Des filtres partout","20 000 €, puis 3 000 € par semaine","K-20 z.k-3 P+2 J+2"],["Refaire une analyse","On gagne un mois. Le résultat, lui, ne change pas","J-8 P-5"]]},
 nuits:{t:"Les nuits à vingt lits",s:"Une aide-soignante a écrit au préfet : la nuit, elle est seule pour quarante résidents. Il a lu la lettre.",c:[["Doubler toutes les nuits","8 postes de plus à remplir, et 6 000 € par semaine","pos+8 z.k-6 P+8 E+6 J+6"],["Une équipe volante","3 000 € par semaine. Deux agents pour tout le bâtiment","z.k-3 P+3 E+2"],["Répondre au préfet","Une lettre de quatre pages, très bien écrite","J-6 E-6 D-4"]]}};
 /* effets qui durent : z.k (milliers d'euros par semaine), z.urg… (pour cent), cap.med (lits), pos (postes), emp (emprunt) */
-function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^gel\+(\d+)$/))N.gelm=N.mo+ +m[1]-1;else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
+function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^fil\.(\w+)\+(\d+)$/))N.fil.push({id:m[1],m:N.mo+ +m[2]-1});else if(m=z.match(/^gel\+(\d+)$/))N.gelm=N.mo+ +m[1]-1;else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
 return{STY,ADJ,adj,maxA,FIL,DOS,dure};
 })();
 
@@ -3529,7 +3533,7 @@ const mel=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l
 function tirage(N,dur){const ete=["canicule"],hiv=["bronch","tempete"],L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],au=mel(["car","chlore","cyber","feu","noir","marins","eau"].filter(i=>!(N.crv1||[]).includes(i))),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
   for(let i=0;i<n;i++)C.push({id:au[i],w:S[i][0]+(R()*(S[i][1]-S[i][0]+1)|0),vrai:1});
   mel(L).slice(0,dur?3:2).forEach(([id,[a,b]],i)=>C.push({id,w:a+(R()*(b-a+1)|0),an:1,vrai:i==0||R()<.5?1:0}));
-  C.sort((a,b)=>a.w-b.w);C.forEach((c,i)=>{c.sev=(dur?1.02:.82)+i*.045+R()*.12;c.g=1+(R()*2e9|0);while(C.some(d=>d!==c&&d.w==c.w))c.w++});return C}
+  C.sort((a,b)=>a.w-b.w);C.forEach((c,i)=>{c.sev=(dur?1.02:i&&N.an!=2?.82:N.an==2?.86:.72)+i*.045+R()*.12;c.g=1+(R()*2e9|0);while(C.some(d=>d!==c&&d.w==c.w))c.w++});return C}
 function prepare(N,id,dur){N.dep=id;N.dur=dur?1:0;N.emp=[];N.tper=188;N.pret=0;N.ach=0;N.som=78;N.avt=0;N.tut=0;N.tutf=0;N.rc=[];N.cri=tirage(N,dur);const a=mel(Object.keys(ALE));N.ale=Array(14).fill(null);let j=0;for(let m=2;m<=12;m++)if(R()<.72)N.ale[m]=a[j++];
   DEP[id][2](N);if(dur){N.k-=20;N.flux=(N.flux||1)*1.02}N.bud=null;return N}
 const etat=(libre,id="port",dur=0,sty="terrain",gr=0)=>{if(gr)graine(gr);const N=etat0(libre);if(libre){prepare(N,id,dur);N.sty=sty;N.gr=gr;N.an=1;N.adj=[];N.fil=[];N.per={};N.cap2={};N.dos=dossiers(1);N.dv=[];VN.STY[sty][3](N);N.ordre=mel(CD.map((_,i)=>i))}const E=reste(N);if(libre)E.bud=eprd(E);if(gr)R=()=>Math.random();return E};
@@ -3540,7 +3544,7 @@ function an2(N){const gr=N.gr;if(gr)graine(gr+777);const v=N.dos.map(z=>z[1]);
   N.crv1=(N.cri||[]).filter(c=>c.vrai).map(c=>c.id);Object.assign(N,{an:2,w:1,t:0,mo:1,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee","cadrenuit","arret"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.tarif*.99,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
   N.al={tarif:pio([-.008,-.004,0,.004]),indice:R()<.7,eco:R()<.8,degel:R()<.4};
   for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
-  N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);{const k=Math.round(N.k);N.k=k>90?90+(k-90)*.3:k;N.rp=k-Math.round(N.k);N.dpt=0;for(const u of UK){const n=u=="blo"?2:3;N.U[u].o-=n;N.dpt+=n}N.part=0}N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
+  N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);{const k=Math.round(N.k);N.k=k>90?90+(k-90)*.5:k;N.rp=k-Math.round(N.k);N.dpt=0;for(const u of UK){const n=u=="blo"?2:3;N.U[u].o-=n;N.dpt+=n}N.part=0}N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
 /* les seuils de l'année 2, inventés pour le jeu : malades par infirmier le matin */
 const RAT={med:12,ger:15},rat=(N,u)=>RAT[u]-Math.min(3,Math.floor((N.mo-1)/3)),ratio=(N,u,p,l)=>l/Math.max(.5,p*.24*(u=="med"?.42:.34));
 const reste=N=>{const C=JSON.parse(JSON.stringify(N));C.w=2;for(let i=0;i<63;i++){pas(C);if(C.t>=21)C.t=0}UK.forEach(u=>{N.U[u].p=C.U[u].p;N.U[u].load=C.U[u].load;N.U[u].pres=C.U[u].pres});N.sej=C.sej;N.mm=C.mm;return N};
@@ -3566,7 +3570,7 @@ const AILE={urg:6,med:10,ger:10,blo:6};
 const reprise=N=>N.libre?Math.round(bn((N.k-120)*.2,0,60)):0,EQ=60;
 function budget(N){const s=N.sej||{},n=N.nsej||1,c=N.tarif*(1+.03*on(N,"codage"));const t2a=UK.reduce((a,u)=>a+(s[u]??REF[u])*TF[u]*c,0);
   const ent=Object.keys(N.PJ).reduce((a,i)=>a+(on(N,i)?PJ[i][4]:0),0),int=UK.reduce((a,u)=>a+N.U[u].renf*(N.libre?2.9+.45*Math.min(6,N.nint||0):2.4),0);
-  const R={t2a,migac:(N.libre?((N.dur?72:85)-(N.an>1?15:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
+  const R={t2a,migac:(N.libre?((N.dur?72:85)-(N.an>1?8:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
   const r=Object.values(R).reduce((a,b)=>a+b),d=Object.values(C).reduce((a,b)=>a+b);return{R,C,r,d,res:r-d}}
 const REF={urg:213,med:61,ger:28,blo:71};
 const flux=N=>budget(N).res;
@@ -3703,7 +3707,7 @@ function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=prixP(N,id)
   const v=avis(N,id),d=(k,n)=>k=="nadia"?N.x.D=bn(N.x.D+n):N.F[k]=bn(N.F[k]+n);v.pour.forEach(k=>d(k,4));v.contre.forEach(k=>d(k,-6));return 1}
 const perdu=N=>N.k<(-100)?"K":N.libre&&N.x.J<=6?"J":N.x.P<=8?"P":N.x.E<=8?"E":N.x.D<=5?"D":null;
 /* tous les trois mois, la directrice fixe deux cibles : les deux jauges les plus basses doivent remonter */
-const jv=(N,k)=>k=="K"?bn(N.k/3.5):N.x[k],objectif=N=>({m:N.mo+2,L:["P","E","D","J","K"].map(k=>[k,jv(N,k)]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(([k,v])=>[k,Math.round(v>=60?Math.min(88,v+3):bn(Math.round(v)+(N.dur?7:4)-(N.an>1?1:0)+(N.mo==10?3:0),30,64))])});
+const jv=(N,k)=>k=="K"?bn(N.k/3.5):N.x[k],objectif=N=>({m:N.mo+2,L:["P","E","D","J","K"].map(k=>[k,jv(N,k)]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(([k,v])=>[k,Math.round(v>=60?Math.min(85,v+(N.an>1?0:3)):bn(Math.round(v)+(N.dur?7:4)-(N.an>1?1:0)+(N.mo==10?3:0),30,64))])});
 const RCP={adj:["Un secrétariat renforcé","Une action de plus chaque mois"],env:["Une enveloppe","60 000 € versés tout de suite"],bras:["Carte blanche","Trois chantiers à la fois, et 30 000 €"],rep:["Une semaine de congé","Sommeil au maximum, Équipes +5"],pos:["Six postes","Le tableau des emplois monte de six"],med:["Une cérémonie pour les équipes","Équipes +7, Dialogue +7"]};
 function recomp(N,k){N.rc.push(k);if(k=="adj")N.jet++;if(k=="env")N.k+=60;if(k=="bras")N.k+=30;if(k=="rep"){N.som=100;N.x.E=bn(N.x.E+5)}if(k=="pos")N.tper+=6;if(k=="med"){N.x.E=bn(N.x.E+7);N.x.D=bn(N.x.D+7)}}
 /* fin d'un mois de l'année, quand N.mo est déjà le mois suivant et avant tour(N). Rend la fin de partie, ou les rendez-vous à montrer */
@@ -3824,6 +3828,20 @@ lits:["Faire sortir ceux qui peuvent rentrer","Besoin en médecine : −2 à cha
 voisin:["Appeler le SAMU et les voisins","Le plus gros besoin du temps suivant est divisé par deux",0],
 veille:["Rester vous-même toute la nuit","1 équipe tout de suite. Votre sommeil : −15",0],
 dire:["Parler aux familles et à la presse","Besoin de gériatrie ou des familles : −2 à chaque temps suivant",0]};
+/* les imprévus au milieu d'une crise. Effets : T équipes, o ordres, us fatigue, k milliers d'euros, urg/med/ger/blo besoin du temps en cours, P E D J jauges */
+const IMP=[
+["maire","Le maire arrive avec une caméra. Il veut être filmé près des brancards.",[["Lui offrir un café, loin du couloir","D-2 J+2"],["Le laisser passer","urg+2 D+3"]]],
+["tongs","Deux médecins en vacances se présentent à l'accueil. Ils sont en tongs, et ils insistent.",[["Leur donner une blouse","T+1 J-2"],["Vérifier leurs papiers d'abord","J+2"]]],
+["rumeur","On annonce une deuxième vague de malades. L'information vient d'un voisin du standardiste.",[["Garder une équipe en réserve","T-1"],["Ne pas y croire","urg+2"]]],
+["ascenseur","L'ascenseur du bloc s'arrête entre deux étages. Avec Patrice dedans.",[["Monter par les escaliers","blo+2"],["Payer le dépanneur de nuit","k-9 blo+1"]]],
+["repas","Personne n'a mangé depuis quatorze heures. Odile Marchetti le dit très calmement, donc c'est grave.",[["Faire monter soixante repas","k-4 us-4"],["Plus tard","us+5 E-2"]]],
+["larmes","Une équipe entière s'est assise par terre dans la lingerie. Elle ne se relève pas.",[["La relever, avec une autre","T-1 E+4"],["Leur demander encore une heure","E-5 us+3"]]],
+["enfant","Un enfant attend seul au bout du couloir 3. Il a dessiné une ambulance.",[["Rester avec lui dix minutes","o-1 D+4 E+2"],["Le confier à la gériatrie","ger+1 E+1"]]],
+["prefet","Le préfet veut un point de situation toutes les dix minutes, en trois exemplaires.",[["Détacher quelqu'un pour ça","T-1 J+3"],["Un point par heure, pas plus","J-3"]]],
+["doses","La pharmacie compte huit doses. Il en faudrait vingt.",[["Les garder pour les plus graves","med+2 J+1"],["Les emprunter au voisin, en taxi","k-8"]]],
+["photo","Un agent a publié une photo du couloir. On y reconnaît trois malades.",[["Appeler les trois familles","ger+1 J+2 D+2"],["Faire retirer la photo, sans bruit","J-4"]]],
+["pompiers","Quatre pompiers volontaires finissent leur garde. Ils demandent où se laver les mains.",[["Leur montrer","T+1"],["Les renvoyer dormir","D+2"]]],
+["josiane","Josiane a retrouvé le vieux plan de crise, celui de 2004. Il est meilleur que le nôtre.",[["Suivre le vieux plan","o+1"],["Rester sur le nouveau","J+1"]]]];
 const alea=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 function cree(N,id,sev,g,pres){ // sev : 0,85 à 1,25
   const r=alea(g%2147483646+1),c=CR[id],T={};let tot=0;UK.forEach(u=>{T[u]=Math.max(1,Math.round((pres?pres[u]:N.U[u].o*.88)/29));tot+=T[u]});
@@ -3844,14 +3862,19 @@ function outil(C,k){if(!peutO(C,k))return 0;C.cr--;C.ou.push(k);C.ko+=OU[k][2];
   return 1}
 /* fin d'un temps : ce qui manque se reporte pour moitié, et coûte selon la gravité */
 function resout(C){const f=CR[C.id].f,R=f.map((z,i)=>{const b=besoin(C,i),c=couvre(C,i),m=Math.max(0,b-c);C.dm[i]+=m*z[3];return{b,c,m}});C.J.push(R);C.ret=R.map(z=>C.r<3?Math.ceil(z.m/2):0);C.jo.push(C.pl);C.pl=[[],[],[],[]];C.r++;C.plus+=C.plusn;C.plusn=0;C.cr=1;return R}
-function bilan(C){const d=C.dm.reduce((a,b)=>a+b,0),v=CR[C.id].v,tard=Math.min(v,Math.round(d*.85)),n=d<1.6?3:d<10?2:d<22?1:0;
+function bilan0(C){const d=C.dm.reduce((a,b)=>a+b,0),v=CR[C.id].v,tard=Math.min(v,Math.round(d*.85)),n=d<1.6?3:d<10?2:d<22?1:0;
   return{d,tard,v,n,P:n==3?4:n==2?-1:-Math.round(5+28*tard/v),E:n==3?5:n==2?1:-Math.round(3+15*tard/v),D:n==3?4:n==2?1:-Math.round(2+11*tard/v),J:n==3?2:n==0?-Math.round(3+9*tard/v):0,k:-Math.round(C.ko+8+d*.6)+(n==3?12:0),us:C.us+3+Math.round(Math.min(8,d*.25)),h:C.h+150,pire:C.dm.indexOf(Math.max(...C.dm))}}
+function bilan(C){const b=bilan0(C),x=C.xt||{};for(const k in x)b[k]=(b[k]||0)+x[k];return b}
+const FR=(C,u)=>CR[C.id].f.findIndex(f=>f[1]==u);
+/* un seul imprévu par crise, au deuxième temps */
+const imprevu=C=>C.r==1&&!C.im?IMP[C.g%IMP.length]:null;
+function repond(C,i){const m=imprevu(C);if(!m)return;C.im=[m[0],i];C.xt??={};for(const z of m[2][i][1].split(" ")){const[,k,v]=z.match(/^(\w+?)([+-]\d+)$/),n=+v;if(k=="T"){if(n>0)C.bo=(C.bo||0)+n;else{const u=UK.slice().sort((a,b)=>C.T[b]-C.T[a])[0];C.T[u]=Math.max(1,C.T[u]+n)}}else if(k=="o")C.cr=Math.max(0,C.cr+n);else if(k=="us")C.us+=n;else if(UK.includes(k)){const i=FR(C,k);C.B[i][C.r]=Math.max(0,C.B[i][C.r]+n)}else C.xt[k]=(C.xt[k]||0)+n}}
 /* un joueur automatique, pour mesurer l'équilibre. q=1 : soigneux, 0 : au hasard */
-function auto(C,q=1){const f=CR[C.id].f;while(C.r<4){
+function auto(C,q=1){const f=CR[C.id].f;while(C.r<4){repond(C,q?0:Math.random()*2|0);
   const L=q?(C.r<3?["blanc","rappel","voisin","lits","interne","dire"]:["rappel"]):[];for(const k of L)if(peutO(C,k)&&(k!="blanc"||C.sev>.95))outil(C,k);
   for(let g=0;g<40;g++){const l=libres(C);if(!l.length)break;let m=null;if(q){for(const u of new Set(l))for(let i=0;i<4;i++){const r=besoin(C,i)-couvre(C,i);if(r>0){const w=Math.min(r,vaut(C,i,u))*f[i][3]+(vaut(C,i,u)==2?.3:0);if(!m||w>m[0])m=[w,i,u]}}if(!m)break;place(C,m[1],m[2])}else place(C,Math.random()*4|0,l[0])}
   resout(C)}return bilan(C)}
-return{CR,OU,cree,equipes,libres,besoin,couvre,vaut,place,retire,peutO,outil,resout,bilan,auto,UK};
+return{IMP,imprevu,repond,CR,OU,cree,equipes,libres,besoin,couvre,vaut,place,retire,peutO,outil,resout,bilan,auto,UK};
 })();
 
 /* Année 1 : moteur. Une semaine = un écho, une scène, quatre demi-journées à placer, une semaine qui passe. */
@@ -4385,6 +4408,7 @@ function crise(){
   <div class="kg">${cel}</div>
   <div class="kbas"><div class="keq" role="group" aria-label="Équipes disponibles">${gr.map(([u,n])=>`<button data-g="ke:${u}" aria-pressed="${eqs==u}" style="--c:${eqT(u)[0]}">${jet1(u,28)}<b>${n}</b><span>${eqT(u)[1]}</span></button>`).join("")||`<p>${man?"Plus d'équipe libre. Il reste un ordre à donner, peut-être.":"Tout est couvert."}</p>`}</div>
   <div class="kva"><button class="kor" data-g="kou" aria-expanded="${!!kou}">${C.cr?`Donner un ordre (${C.cr})`:"Ordre donné"}</button><button class="kgo" data-g="kva">${fin?"Terminer":`Passer à : ${D.t[C.r+1]}`}${man?`<small>Il manque ${man}</small>`:""}</button></div></div>
+  ${A1C.imprevu(C)?(m=>`<div class="kos kim"><svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SIM[m[0]]()}</svg><h2>${h(m[1])}</h2>${m[2].map((c,i)=>`<button data-g="kim:${i}"><strong>${h(c[0])}</strong><span>${effK(c[1])}</span></button>`).join("")}</div>`)(A1C.imprevu(C)):""}
   ${kou?`<div class="kos"><h2>${C.cr?`${nb(C.cr,"ordre")} possible${C.cr>1?"s":""} maintenant`:"Prochain ordre au temps suivant"}</h2>${ord}<button class="kfe" data-g="kou">Fermer</button></div>`:""}</div>`),"nu k")}
 function finK(){const C=KR,D=A1C.CR[C.id],B=A1C.bilan(C);ecr="crisefin";const av={...N.x};M.choc(N,B);if(B.n<2)N.apn=D.n;if(C.so)N.som=bn(N.som-C.so);N.cri[C.c].ok=1;(N.crs??=[]).push({id:C.id,n:B.n,B,d:{P:N.x.P-av.P,E:N.x.E-av.E,D:N.x.D-av.D}});(N.crb??=[]).push([C.id,B.n]);
   const oub=["blanc","rappel","voisin","lits","interne","dire"].find(k=>!C.ou.includes(k)),f=D.f[B.pire],r=C.J.findIndex(R=>R[B.pire].m>0),t=["Débordés","Dépassés","Tenu, de justesse","Tenu"][B.n],co=["#c22d25","#e0752d","#f0b91e","#197754"][B.n];
@@ -4395,6 +4419,22 @@ function finK(){const C=KR,D=A1C.CR[C.id],B=A1C.bilan(C);ecr="crisefin";const av
   <h3>Retour d'expérience</h3><p>${r<0?"Aucun poste n'a manqué d'équipe. L'ARS demande votre fiche réflexe pour la montrer aux autres.":`Le point faible : ${minT(f[0])}. Il a manqué du monde dès le temps « ${D.t[r]} ».${oub?` Vous n'avez pas utilisé cet ordre : ${minT(A1C.OU[oub][0])}. ${A1C.OU[oub][1]}.`:""}`}</p>
   ${(N.pret||0)<2?`<p>Un exercice de crise, dans l'onglet Agir, donne ${N.pret?"un ordre de plus au début":"une équipe de renfort dès le début"} de la prochaine crise.</p>`:""}
   <button class="bt a1go" data-g="kfin">Reprendre le mois</button></div>`),"nu cr k");scrollTo(0,0)}
+/* dit un effet d'imprévu en clair */
+const effK=s=>s.split(" ").map(z=>{const[,k,v]=z.match(/^(\w+?)([+-]\d+)$/),n=Math.abs(v),p=+v>0,g=p?"+":"−",f=A1C.CR[KR.id].f;return k=="T"?`${n} équipe de ${p?"plus":"moins"}`:k=="o"?`${n} ordre de ${p?"plus":"moins"}`:k=="us"?`fatigue ${g}${n} %`:k=="k"?`${n} 000 € ${p?"gagnés":"dépensés"}`:UN[k]?`besoin ${g}${n} : ${minT(f.find(x=>x[1]==k)[0])}`:`${{P:"Soins",E:"Équipes",D:"Dialogue",J:"Droit"}[k]} ${g}${n}`}).join(", ").replace(/^./,c=>c.toUpperCase());
+const murK=(c,s="#1b2547")=>dr(0,0,360,120,c)+dr(0,96,360,24,s),pK=(k,x,s=.62,e="neutre")=>fig(k,x,130,s,0,e);
+const SIM={
+maire:()=>murK("#c22d25")+pK("bernard",190,.7,"gai")+dp("M90 60L172 26v68z","#f0b91e",'opacity=".5"')+dr(44,42,48,32,"#262624")+dc(92,58,10,"#7fb2d9")+blesse(296,110,"#7fb2d9"),
+tongs:()=>murK("#7fb2d9","#f0b91e")+pK("kevin",140,.7,"gai")+pK("ines",210,.7,"gai")+dc(306,34,20,"#fff",'class="a1sol"')+ovale(270,110,16,6,"#c22d25")+ovale(304,110,16,6,"#c22d25"),
+rumeur:()=>murK("#55608a")+pK("josiane",90,.7,"inquiet")+dp("M150 20h170v56H190l-22 18v-18h-18z","#fff")+dt(206,62,"???","#c22d25",40),
+ascenseur:()=>murK("#9c9b95")+dr(120,0,120,120,"#262624")+`<g class="a1vent">${dr(130,22,100,70,"#f0b91e")}${fig("patrice",180,96,.42,0,"inquiet")}</g>`+dl("M180 0V22","#fff",3),
+repas:()=>murK("#f0b91e","#8a4b12")+rep(6,i=>dr(24+i*54,78,42,16,"#fff")+dc(45+i*54,76,12,["#c22d25","#197754","#e0752d"][i%3])+dl(`M${45+i*54} 58q-5-8 0-16`,"#fff",3,'class="a1vapeur"')),
+larmes:()=>murK("#33436f")+rep(5,i=>dr(20+i*68,14,52,20,"#fff")+dr(20+i*68,38,52,20,"#cfe0ee"))+["samira","kevin","marthe"].map((k,i)=>pK(k,110+i*68,.52,"las")).join(""),
+enfant:()=>murK("#8fa3c4","#5b6d94")+dr(150,92,60,8,"#8a4b12")+fig("yanis",180,112,.36,0,"neutre")+dr(226,56,54,38,"#fff",'transform="rotate(8 250 74)"')+dr(236,70,24,12,"#c22d25",'transform="rotate(8 250 74)"')+dc(242,86,4,"#262624")+dc(256,88,4,"#262624"),
+prefet:()=>murK("#152a63")+dr(64,24,78,66,"#262624")+dr(72,32,62,40,"#4fae88",'class="neon"')+rep(3,i=>dr(200+i*20,30+i*8,70,56,"#fff",`transform="rotate(${-6+i*6} 230 60)"`))+dr(226,58,46,6,"#c22d25"),
+doses:()=>murK("#dfe3ea","#9c9b95")+dr(20,88,320,8,"#8a4b12")+rep(20,i=>dr(30+(i%10)*31,(i<10?52:12),14,34,i<8?"#c22d25":"none",i<8?"":'stroke="#9c9b95" stroke-width="2"')),
+photo:()=>murK("#6a3f9c")+dr(140,8,80,108,"#262624")+dr(148,18,64,80,"#7fb2d9")+blesse(180,72,"#f0b91e")+rep(4,i=>dc(256+i*24,70-i*14,9,"#c22d25",'class="neon"')),
+pompiers:()=>murK("#c22d25")+rep(4,i=>`<g transform="translate(${66+i*76} 128)">${dc(0,-70,14,["#c98d63","#f0c9a8","#8a5a3c","#c98d63"][i])}${dp("M-19-74a19 19 0 0 1 38 0z","#f0b91e")}${dp("M-24 0V-34C-24-58 24-58 24-34V0z","#262624")}${dr(-24,-24,48,7,"#f0b91e")}</g>`),
+josiane:()=>murK("#f0b91e","#8a4b12")+pK("josiane",120,.72,"gai")+dr(188,26,104,74,"#a35a18")+dr(198,20,86,70,"#fff")+dt(210,66,"2004","#c22d25",28)};
 const minT=s=>/^(Nadia|Victor|Hélène)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
 function clicK(k,v,w){const C=KR;
   if(k=="kouvre")crise(),scrollTo(0,0);
@@ -4403,6 +4443,7 @@ function clicK(k,v,w){const C=KR;
   else if(k=="kx"){A1C.retire(C,+v,w);eqs=w;crise()}
   else if(k=="kou"){kou=!kou;crise()}
   else if(k=="ko"){if(A1C.outil(C,v)){kou=0;bruit("tel");kmsg=`${A1C.OU[v][0]} : ordre donné. ${A1C.OU[v][1]}.`;crise()}}
+  else if(k=="kim"){A1C.repond(C,+v);bruit("page");kmsg=`${A1C.IMP.find(z=>z[0]==C.im[0])[2][+v][0]}. ${effK(A1C.IMP.find(z=>z[0]==C.im[0])[2][+v][1])}.`;crise();scrollTo(0,0)}
   else if(k=="kva"){const D=A1C.CR[C.id],R=A1C.resout(C),m=R.map((z,i)=>[z.m,i]).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]);kou=0;bruit(m.length?"mal":"bien");if(C.r>3)return finK();
     kmsg=m.length?`Il a manqué du monde ici : ${m.map(z=>minT(D.f[z[1]][0])).join(", ")}. La moitié du travail en retard s'ajoute maintenant.`:"Tout le monde a été pris en charge. On continue.";musique("crise",bn(.45+C.dm.reduce((a,b)=>a+b,0)/30,0,1));crise();if(!calmeA())q1(".kg")?.animate([{transform:"translateX(-7px)"},{transform:"translateX(6px)"},{transform:"translateX(-4px)"},{transform:"none"}],{duration:m.length?320:1});scrollTo(0,0)}
   else if(k=="kfin"){const f=kfin;kfin=null;KR=null;f?.()}
@@ -4622,7 +4663,7 @@ function clic(e){
   scrollTo(0,0);
 }
 const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
-return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,scenes:SCK,fins:SCF,alea:SAL,special,bilan2:bilanL};
+return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,scenes:SCK,fins:SCF,alea:SAL,imp:SIM,special,bilan2:bilanL};
 })();
 
 /* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
@@ -4651,7 +4692,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="d785514f";$("version").textContent="Version "+VERSION+".";
+const VERSION="fdfbd3dd";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
