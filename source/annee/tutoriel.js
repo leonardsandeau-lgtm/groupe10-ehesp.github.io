@@ -18,7 +18,7 @@ const TU=[
 {c:".a1tab",t:"Vos quatre services. En grand, aujourd'hui. En petit, la fin du mois si vous validez maintenant."},
 {c:".a1vs",t:"Et vous. Rester tard donne des actions, mais dormez assez : la route de nuit est dangereuse."},
 {c:".a1ob",t:"Vos objectifs restent ici jusqu'au rendez-vous."},
-{c:".a1ver",t:"Le bandeau bleu dit ce qui presse. Payez les heures, gardez de l'argent pour les crises. À vous."}];
+{c:".a1ver",t:"L'encart bleu foncé dit ce qui presse. Payez les heures, gardez de l'argent pour les crises. À vous."}];
 const CLET=CLEA+"-avant";
 const avantT=()=>{try{return JSON.parse(localStorage.getItem(CLET))}catch{return null}};
 function lanceT(){ // la partie en cours est mise de côté
