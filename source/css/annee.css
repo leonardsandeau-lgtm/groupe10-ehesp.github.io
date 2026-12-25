@@ -217,3 +217,8 @@ body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
 .a1brume{animation:a1brume 14s ease-in-out infinite alternate}
 @keyframes a1brume{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
 @media (prefers-reduced-motion:reduce){.a1brume,.fneige{animation:none}}
+.a1fen{animation:a1fen 3.6s linear infinite}
+@keyframes a1fen{to{transform:translate(-.2px,2.2px)}}
+.a1int.soir .jourI rect{fill:#f0b98a}
+.a1int.noc .jourI{filter:brightness(.25)}
+@media (prefers-reduced-motion:reduce){.a1fen{animation:none}}
