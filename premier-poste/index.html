@@ -337,7 +337,7 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 @media(min-width:1000px){.ksp{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ksp>svg,.a1fin .ksp svg{height:50vh;width:calc(50vh*1.8);max-width:100%;margin:0 auto}.ksp .ktx{justify-content:flex-start;padding:26px 24px 34px;width:min(860px,100%);margin:0 auto}.ksp .ktx h1{font-size:56px}.krc{grid-template-columns:repeat(3,1fr);margin-top:8px}}
 .a1def1{border:0;background:#6a3f9c;color:#fff;text-align:left;padding:15px 16px;display:grid;gap:4px;line-height:1.35;font-size:15px}.a1def1 strong{font:800 21px/1 Jost,sans-serif}.a1sty button{min-height:138px}
 .a1adj{display:grid;gap:5px}.a1adj>div{background:var(--clair);display:grid;grid-template-columns:92px 1fr}.a1adj>.o{background:#cfe6da}.a1adj svg{width:92px;height:100%;min-height:100px}.a1adj>div>div{padding:10px 12px}.a1adj strong{font:800 19px/1.1 Jost,sans-serif}.a1adj p{margin:5px 0 0;line-height:1.3;font-size:14.5px}.a1adj .de{color:#a8241d;font-weight:700}.a1adj button{grid-column:1/-1;border:0;background:#262624;color:#fff;min-height:48px;font-weight:800;font-size:16px;display:flex;gap:9px;align-items:center;justify-content:center}.a1adj button em{font-style:normal;font-size:13px;font-weight:600}.a1adj button:disabled{background:#d2d1cc;color:#55554f}
-.kdo button{background:#fff}.kdo button:disabled{opacity:.45}.ksp .a1et i{font-size:15px}
+.kch{background:#fff;color:#262624;padding:16px;display:grid;gap:9px;font-size:18px;line-height:1.4;animation:a1monte .3s both}.kch strong{font:800 23px/1.1 Jost,sans-serif}.kdo button{background:#fff}.kdo button:disabled{opacity:.45}.ksp .a1et i{font-size:15px}
 .a1suite{border:0;background:#23479a;color:#fff;text-align:left;padding:0 0 16px;display:grid;gap:4px;font-size:16px}.a1suite svg{width:100%;height:150px;margin-bottom:8px}.a1suite strong{font:800 26px/1.1 Jost,sans-serif;padding:0 16px}.a1suite span{padding:0 16px}
 .a1sty button{padding-right:128px}.a1sty svg{inset:auto 6px auto auto;top:50%;translate:0 -50%;width:112px;height:88px}.a1adj button em{color:inherit;opacity:.85}
 .a1ale{padding:0 0 12px}.a1ale svg{width:100%;height:84px;display:block;margin-bottom:9px}.a1ale b,.a1ale span{padding:0 14px}
@@ -3778,7 +3778,7 @@ edmond4:{t:"Edmond part à la retraite. En trente ans, pas un mot plus haut que 
 const qui=id=>id.replace(/\d$/,"");
 /* l'épisode du mois : d'abord une suite attendue, sinon un nouvel agent */
 function mois(N){N.agf??=[];N.agv??=[];if(N.mo<2||N.mo>12)return null;const d=N.agf.find(f=>f.m<=N.mo);if(d){N.agf.splice(N.agf.indexOf(d),1);return d.id}
-  const L=Object.keys(AG).filter(k=>!N.agv.includes(k));if(!L.length||N.agf.length>3)return null;const k=L[(N.cri[0].g*7+N.mo*13+N.agv.length*5)%L.length];N.agv.push(k);return k+"1"}
+  const L=Object.keys(AG).filter(k=>!N.agv.includes(k));if(!L.length||N.agf.length>1)return null;const k=L[(N.cri[0].g*7+N.mo*13+N.agv.length*5)%L.length];N.agv.push(k);return k+"1"}
 function choix(N,id,i){const c=EP[id].c[i];if(c[4])(N.agf??=[]).push({id:c[4],m:N.mo+c[5]});else(N.age??={})[qui(id)]=c[6];return c}
 /* ---------- le règlement : une règle signée par trimestre, qui reste jusqu'à la fin */
 const RG={
@@ -3811,8 +3811,10 @@ silence:{t:"Le silence la nuit",s:"À 3 heures du matin, on a mesuré 92 décibe
  ["Chaussons obligatoires","4 000 €. On n'entend plus venir personne. Cardiologie se plaint","K-4 m.P+2"],
  ["Supprimer les alarmes en trop","Il en reste quatre utiles sur soixante. On espère les bonnes","m.E+2 J-2"],
  ["Distribuer des bouchons d'oreilles","Aux malades. Puis aux équipes. Puis plus personne ne répond","K-1 m.E+1 m.P-2"]]}};
-const regle=N=>{if(![2,5,8,11].includes(N.mo))return null;const L=Object.keys(RG).filter(k=>!(N.reg||[]).some(r=>r[0]==k));return L.length?L[(N.cri[0].g*3+N.mo*17)%L.length]:null};
-return{AG,EP,qui,mois,choix,RG,regle}})();
+const regle=N=>{const L=Object.keys(RG).filter(k=>!(N.reg||[]).some(r=>r[0]==k));return L.length?L[(N.cri[0].g*3+N.mo*17)%L.length]:null};
+/* une seule grande scène par mois. L : ce qui est déjà prévu ; un dossier ou un vote prend la place, le rendez-vous du trimestre non. Une règle attend son tour, un épisode aussi */
+function scene(N,L){const pris=L.some(z=>!["etape","ratio"].includes(z[0]));if([2,5,8,11].includes(N.mo))N.rdu=1;if(pris)return null;if(N.mo>11)N.rdu=0;const r=N.rdu&&regle(N);if(r){N.rdu=0;return["reg",r]}const a=mois(N);return a?["ag",a]:null}
+return{AG,EP,qui,choix,RG,scene}})();
 /* Tous les agents, un par un : identité, caractère, grade, poste, camp. Règles, sans dessin.
    Un agent ordinaire est un numéro : tout ce qui le décrit se recalcule à partir de lui. Seuls les changements sont gardés (N.gx). */
 const A1P=(()=>{
@@ -4137,7 +4139,7 @@ motards:["Un rassemblement de motards","12 % d'opérations en plus, surtout des 
 goelands:["Les goélands ont adopté le parking","8 000 € de pare-brise et de nettoyage",{k:-8}]};
 const mel=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 /* les crises de l'année : les semaines ne se chevauchent pas, une seule peut être une fausse alerte */
-function tirage(N,dur){const L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],au=mel(["car","chlore","cyber","feu","noir","marins","eau"].filter(i=>!(N.crv1||[]).includes(i))),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
+function tirage(N,dur){const L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],deja=i=>(N.crv1||[]).includes(i)?1:0,au=mel(["car","chlore","cyber","feu","noir","marins","eau"]).sort((a,b)=>deja(a)-deja(b)),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
   for(let i=0;i<n;i++)C.push({id:au[i],w:S[i][0]+(R()*(S[i][1]-S[i][0]+1)|0),vrai:1});
   mel(L).slice(0,dur?3:2).forEach(([id,[a,b]],i)=>C.push({id,w:a+(R()*(b-a+1)|0),an:1,vrai:i==0||R()<.5?1:0}));
   C.sort((a,b)=>a.w-b.w);C.forEach((c,i)=>{c.sev=(dur?1.02:N.an>1?.86:i?.82:.72)+i*.045+R()*.12;c.g=1+(R()*2e9|0);while(C.some(d=>d!==c&&d.w==c.w))c.w++});return C}
@@ -4970,7 +4972,7 @@ function conseq(evs){
   for(const e of evs)if(!["part","arrive"].includes(e[0])){const t=texteE(e);if(t)C.push({p:20,g:!(["cliniq","rentree","eco","indice","voisin","four","ech"].includes(e[0])||["chir","cert","fir","degel"].includes(e[0])&&!e[1]||e[0]=="tarif"&&e[1]<=0),ex:["pret","ecole"].includes(e[0])?"Projet":e[0]=="fir"?"Budget":"À l'extérieur",t})}
   const p=!N.libre&&M.perdu(N);if(p){N.fin=p;N.w=Math.min(N.w,52);return chute()}
   const me=menaces(N).filter(z=>z.r>=1);N.rep=null;N.evq=me.slice(0,N.libre?2:1).map(z=>({id:z.e.id,pq:z.e.pq(N)}));(N.vus??=[]).push(...N.evq.map(z=>z.id));if(!N.evq.length)N.vus.push("");if(N.libre&&N.fil&&N.mo<12){const f=M.filM(N);if(f)N.evq=[{id:"f:"+f,pq:A1N.FIL[f].pq+(N.apn&&/^(enq1|apres1)$/.test(f)?` (${minT(N.apn)})`:"")},...N.evq.slice(0,1)]}
-  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;if(N.libre)sansRep(C);N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L.filter(z=>!["allie","surnb"].includes(z[0]));if(N.libre&&N.mo<=12&&ouv("eq")){const r=G.regle(N),a=N.sp.length+(r?1:0)<2?G.mois(N):null;if(a)N.sp.push(["ag",a]);if(r)N.sp.push(["reg",r])}if(N.sp.length>1||N.mt&&N.nv<2)N.evq=N.evq.slice(0,1);for(const z of c.L)if(z[0]=="surnb")C.push({p:45,g:0,al:"victor",t:`${maj1(aux[z[1]])}, ${z[2]} soignants pour ${z[3]} nécessaires. Victor Salins ne renouvelle pas deux contrats. Dialogue −1.`});else if(z[0]=="allie")C.push({p:40,g:z[2],al:z[1],t:GST[z[1]][z[2]](aux[z[3]])})}const te=der?[]:M.tour(N);if(der)N.jet=Math.max(N.jet,2);{const z=C.find(c=>c.bg),d=Math.round(N.k)-(z?.bg[3]||0);if(N.libre&&z&&d){z.bg[5]=d;z.bg[3]=Math.round(N.k);const r=z.bg[3]-z.bg[0];z.g=r>=0;z.t=z.t.replace(/^La réserve [^.]*\./,`La réserve ${r?`${r>0?"gagne":"perd"} ${ke(Math.abs(r))}`:"ne bouge pas"}.`)}}for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
+  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;if(N.libre)sansRep(C);N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L.filter(z=>!["allie","surnb"].includes(z[0]));if(N.libre&&N.mo<=12&&ouv("eq")){const g=G.scene(N,N.sp);if(g)N.sp.push(g)}if(N.sp.length||N.mt&&N.nv<2)N.evq=N.evq.slice(0,1);for(const z of c.L)if(z[0]=="surnb")C.push({p:45,g:0,al:"victor",t:`${maj1(aux[z[1]])}, ${z[2]} soignants pour ${z[3]} nécessaires. Victor Salins ne renouvelle pas deux contrats. Dialogue −1.`});else if(z[0]=="allie")C.push({p:40,g:z[2],al:z[1],t:GST[z[1]][z[2]](aux[z[3]])})}const te=der?[]:M.tour(N);if(der)N.jet=Math.max(N.jet,2);{const z=C.find(c=>c.bg),d=Math.round(N.k)-(z?.bg[3]||0);if(N.libre&&z&&d){z.bg[5]=d;z.bg[3]=Math.round(N.k);const r=z.bg[3]-z.bg[0];z.g=r>=0;z.t=z.t.replace(/^La réserve [^.]*\./,`La réserve ${r?`${r>0?"gagne":"perd"} ${ke(Math.abs(r))}`:"ne bouge pas"}.`)}}for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
   C.sort((x,y)=>y.p-x.p);N.cr={nom:fait1,C:C.slice(0,6),d:dc1.sort((x,y)=>y[0]-x[0]).slice(0,4).map(z=>[z[1],z[2]]),der,log:N.log||[]};N.vue="compte";garde();compte()}
 function compte(){
   ecr="compte";N.vue="compte";const c=N.cr,ev=N.evq[0],e=ev&&evT(ev.id);musique(themeS(),tensionP());
@@ -5167,17 +5169,20 @@ pot:()=>salleS("#f2a7c0","#c2738e")+table(152,"#8a4b12")+rep(5,i=>dr(100+i*36,11
 tenue:()=>dr(0,0,360,200,"#cfe0ee")+dr(0,164,360,36,"#8fa9c0")+dl("M20 30H340","#262624",5)+rep(6,i=>`<g class="a1vent" style="animation-delay:${-i*.4}s">${dl(`M${50+i*52} 30v14`,"#262624",3)}${dp(`M${50+i*52} 42l24 12-6 14-6-3v44h-24V65l-6 3-6-14z`,["#fff","#7fb2d9","#4fae88","#f0b91e","#e0752d","#c22d25"][i])}</g>`)+fig("bernard",96,204,.72,0,"gai")+dr(120,162,28,22,"#fff")+fig("yanis",236,204,.72,0,"inquiet"),
 silence:()=>nuitK()+lit(30,186,"#7fb2d9",1,"#f0c9a8",120)+dc(52,122,3,"#fff")+dl("M50 128h8","#262624",2)+entre(.3,150,dr(196,138,70,26,"#c22d25")+dr(210,122,30,18,"#262624")+dc(206,168,12,"#262624")+dc(256,168,12,"#262624")+dl("M262 140L306 96","#9c9b95",6)+fig("yanis",316,196,.85,0,"gai"),1.6)+rep(3,i=>dl(`M${176-i*14} ${130-i*6}q-10 18 0 36`,"#f0b91e",5,'class="led"'))+saute2(1.7,dr(130,24,104,38,"#262624")+dt(140,51,"92 dB","#f0b91e",26))};
 const cadreG=(sv,h1,tx,x,c="#152a63",cl="")=>{pose(nbs(`<div class="kal ksp ${cl}" style="--c:${c};--t:#fff"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sv}</svg><div class="ktx"><h1>${h1}</h1><p class="kgr">${tx}</p>${x}</div></div>`),"nu k");scrollTo(0,0)};
+/* la réponse choisie prend la place des autres, et ce qui arrive s'écrit dessous, sur la même page */
+function suiteG(titre,texte,x){const d=$("a1").querySelector(".ksp .kdo"),t=d.parentNode;let e=d.nextSibling;while(e){const s=e.nextSibling;e.remove();e=s}d.insertAdjacentHTML("beforebegin",nbs(`<div class="kch"><strong>${titre}</strong><p>${texte}</p>${x}</div>`));d.remove();const b=t.querySelector(".kgo");t.insertAdjacentElement("beforeend",b);const c=t.querySelector(".kch");b.focus({preventScroll:true});const r=c.getBoundingClientRect(),q=b.getBoundingClientRect();if(q.bottom>innerHeight)c.scrollIntoView({block:r.height+q.height<innerHeight?"end":"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 const cherT=e=>+((e.match(/(?:^| )K-(\d+)/)||[])[1]||0),etR=r=>`<span class="a1et">${r.d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join("")}</span>`;
 /* un épisode : la scène et les réponses, puis ce qui arrive */
 function episodeS(id){const k=G.qui(id),p=P1.fiche(N,k),e=G.EP[id];bruit("tel");musique("nuit",.05);
   cadreG(SCA[id](),`${p.pn} ${p.nm}`,h(e.t),`<div class="krc kdo">${e.c.map((c,i)=>{const kk=cherT(c[2]);return`<button data-g="spa:${i}" ${c[1]>N.jet||kk>10&&kk>N.k+60?"disabled":""}><strong>${h(c[0])}</strong>${c[1]||kk?`<span class="a1px">${c[1]?dj(c[1]):""}${kk?`<em>${ke(kk)}</em>`:""}</span>`:""}</button>`}).join("")}</div>`,"#262624","kfi")}
 function repA(i){const id=N.sp[0][1],k=G.qui(id),p=P1.fiche(N,k),c=G.EP[id].c[i];if(!c||c[1]>N.jet)return;N.jet-=c[1];mesure(c[0],()=>appl(A1N.dure(N,c[2]),p.u),p.u);G.choix(N,id,i);P1.suite(N,id,i);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("page");ecr="sp";
-  cadreG(SCA[id](),h(c[0]),h(c[3]),etR(r)+vraiL(id)+`<button class="kgo" data-g="spn">Continuer</button>`)}
+  suiteG(h(c[0]),h(c[3]),etR(r)+vraiL(id)+`<button class="kgo" data-g="spn">Continuer</button>`)}
 /* une règle à signer */
 const quoiR=e=>{const L=(e||"").split(" ").filter(z=>/^(m|z)\./.test(z)).map(z=>{const m=z.match(/^(m|z)\.(\w+?)([+-]\d+)$/),v=+m[3];return m[1]=="m"?[`${JG[m[2]][0]} ${v>0?"+":"−"}${Math.abs(v)} par mois`,v>0]:[`${v>0?"+":"−"}${Math.abs(v)} 000 € par semaine`,v>0]});return L.map(([t,b])=>`<i class="${b?"bien":"mal"}">${t}</i>`).join("")};
 function regleS(id){const R=G.RG[id];bruit("page");musique("serveur",.05);cadreG(SCR[id](),R.t,`${h(R.s)} Votre signature vaudra jusqu'à la fin.`,`<div class="krc kdo">${R.c.map((c,i)=>{const kk=cherT(c[2]);return`<button data-g="spg:${i}" ${kk>10&&kk>N.k+60?"disabled":""}><strong>${h(c[0])}</strong><span>${h(c[1])}</span><span class="a1et">${quoiR(c[2])}</span></button>`}).join("")}</div>`,"#23479a","kfi")}
 function signe(i){const id=N.sp[0][1],R=G.RG[id],c=R.c[i];if(!c)return;mesure(c[0],()=>appl(A1N.dure(N,c[2]),"med"),"med");(N.reg??=[]).push([id,i]);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("bien");ecr="sp";
-  cadreG(dr(0,0,360,200,"#23479a")+`<g transform="rotate(-3 180 100)">${dr(76,14,208,178,"#fff")}${dt(94,42,"Règlement intérieur","#262624",17)}${rep(5,k=>dr(94,58+k*13,[168,150,172,120,160][k],6,"#d2d1cc"))}</g>`+`<path d="M112 156q14-30 22-8t18-10 12 14 20-22 10 20 30-14 26 6" pathLength="1" fill="none" stroke="#23479a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" style="animation:ftrace 1.1s .3s both"/>`+`<g style="animation:ftampon .4s 1.5s both;transform-origin:262px 126px"><g transform="rotate(-12 262 126)">${dr(216,108,92,36,"#c22d25")}${dt(227,133,"SIGNÉ","#fff",24)}</g></g>`,h(c[0]),h(c[1])+".",etR({d:r.d.filter(z=>z[0]!="Chaque semaine")})+`<span class="a1et">${quoiR(c[2])}</span>${vraiL(id)}<button class="kgo" data-g="spn">Afficher dans le hall</button>`,"#152a63","kfi")}
+  $("a1").querySelector(".ksp>svg").insertAdjacentHTML("beforeend",`<g style="animation:ftampon .4s .1s both;transform-origin:262px 142px"><g transform="rotate(-12 262 142)">${dr(208,120,108,42,"#c22d25",'stroke="#fff" stroke-width="4"')}${dt(224,150,"SIGNÉ","#fff",26)}</g></g>`);
+  suiteG(h(c[0]),h(c[1])+".",etR({d:r.d.filter(z=>z[0]!="Chaque semaine")})+`<span class="a1et">${quoiR(c[2])}</span>${vraiL(id)}<button class="kgo" data-g="spn">Afficher dans le hall</button>`)}
 /* ---------- l'onglet Agents */
 let gSel=null,gU="urg",gRet=0;
 const minois=(p,hu,c)=>`<svg viewBox="-34 -142 68 64" aria-hidden="true">${dr(-34,-142,68,64,c)}${perso(visG(p,hu),0,0,1.05,0)}</svg>`,humA=v=>v>62?"gai":v>44?"neutre":v>28?"las":"dur",coulH=v=>v>62?"#4fae88":v>44?"#cfe0ee":v>28?"#e0752d":"#c22d25",grade=p=>P1.GR[p.g][p.f],pense=(p,v)=>typeof p.id=="string"?G.AG[p.id][v>44?3:4]:P1.TR[p.t][v>44?3:4];
@@ -5240,7 +5245,7 @@ function casS(k){const c=Q.CP[k];casQ=k;ecr="cas";bruit("page");
   cadreG(SCP[k](),c[0],h(c[5]),`<p>${c[1]} ans, ${aux[c[2]]}. ${h(c[3])}.</p><div class="krc kdo">${c[6].map((r,i)=>{const kk=cherT(r[2]);return`<button data-g="pch:${i}" ${r[1]>N.jet||kk>10&&kk>N.k+60?"disabled":""}><strong>${h(r[0])}</strong>${r[1]||kk?`<span class="a1px">${r[1]?dj(r[1]):""}${kk?`<em>${ke(kk)}</em>`:""}</span>`:""}</button>`}).join("")}</div><button class="a1ps" data-g="pcx">Répondre plus tard</button>`,"#262624","kfi")}
 const noteR=(a,b)=>Math.round(b)-Math.round(a)?`<i class="${b>a?"bien":"mal"}">Note des patients ${b>a?"+":"−"}${Math.abs(Math.round(b)-Math.round(a))}</i>`:"";
 function repQ(i){const k=casQ,c=Q.CP[k],r=c[6][i];if(!r||r[1]>N.jet||!N.pt.cas.includes(k))return;const n0=N.pt.n;N.jet-=r[1];mesure(r[0],()=>appl(A1N.dure(N,r[2]),c[2]),c[2]);N.pt.cas=N.pt.cas.filter(z=>z!=k);(N.log??=[]).push("patient");const R=N.rep;N.rep=null;garde();bruit("page");
-  cadreG(SCP[k](),h(r[0]),h(r[3]),`<span class="a1et">${noteR(n0,N.pt.n)}</span>${etR(R)}${vraiL(k)}<button class="kgo" data-g="pcx">Retour</button>`)}
+  suiteG(h(r[0]),h(r[3]),`<span class="a1et">${noteR(n0,N.pt.n)}</span>${etR(R)}${vraiL(k)}<button class="kgo" data-g="pcx">Retour</button>`)}
 /* ce qui arrive aux demandes restées sans réponse */
 function sansRep(C){for(const[k,i]of Q.ferme(N)){const c=Q.CP[k],r=c[6][i],m=ouv("pa");appl(A1N.dure(N,r[2]),c[2]);C.push({p:m?28:6,g:0,al:m?null:"odile",ex:m?"Sans réponse":null,t:`${c[0]} : ${minT(r[0])}. ${r[3]}`})}}
 const etoile=n=>`<span class="a1etl" role="img" aria-label="${n} sur 5">${"★".repeat(n)}<s>${"★".repeat(5-n)}</s></span>`;
@@ -5596,7 +5601,7 @@ goelands:()=>dr(0,0,360,90,"#8fc0e4")+dr(0,72,360,18,"#55554f")+rep(3,i=>`<g tra
 reportage:()=>dr(0,0,360,90,"#152a63")+dr(60,28,54,34,"#262624")+dc(126,45,13,"#7fb2d9",'stroke="#262624" stroke-width="6"')+dc(70,20,10,"#262624")+dc(96,20,10,"#262624")+dc(66,36,4,"#c22d25",'class="led"')+dp("M140 45L300 6v80z","#f0b91e",'opacity=".3"')+pt("samira",250,.52)};
 /* un grand dossier est tranché : on applique, puis on dit ce que ça change */
 function tranche(i){const id=N.sp[0][1],D=A1N.DOS[id],c=D.c[i];mesure(c[0],()=>appl(A1N.dure(N,c[2]),"med"),"med");(N.dch??=[]).push([id,i]);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("page");ecr="sp";
-  pose(nbs(`<div class="kal ksp" style="--c:#152a63;--t:#fff"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCF[id]()}</svg><div class="ktx"><h1>${c[0]}</h1><p class="kgr">${c[1]}.</p><span class="a1et">${r.d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join("")||"<i>Les effets viendront avec le temps</i>"}</span><button class="kgo" data-g="spn">Continuer</button></div></div>`),"nu k");scrollTo(0,0);return true}
+  suiteG(c[0],`${c[1]}.`,`${r.d.length?etR(r):'<span class="a1et"><i>Les effets viendront avec le temps</i></span>'}<button class="kgo" data-g="spn">Continuer</button>`);return true}
 const VISA={solange:["#f0c9a8","chignon","#9b9b95","#262624","#fff","lunettes"],maxence:["#e8b28c","court","#b5651d","#e9e8e4","#c22d25",""],fatou:["#8a5a3c","afro","#1e1512","#f0b91e","#fff","badge"],paul:["#f0c9a8","barbe","#3a2418","#e0752d","#fff",""]},teteA=k=>{QUI["ad_"+k]=[...VISA[k],"neutre"];return perso("ad_"+k,0,0,1.05,0)};
 /* les adjoints */
 function adjB(){const A=A1N.ADJ,L=N.adj||[],mx=A1N.maxA(N),R=Object.keys(A).filter(k=>!L.includes(k));
@@ -5742,7 +5747,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="c7a40e46";$("version").textContent="Version "+VERSION+".";
+const VERSION="472c39ff";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();

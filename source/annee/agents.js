@@ -124,7 +124,7 @@ edmond4:{t:"Edmond part à la retraite. En trente ans, pas un mot plus haut que 
 const qui=id=>id.replace(/\d$/,"");
 /* l'épisode du mois : d'abord une suite attendue, sinon un nouvel agent */
 function mois(N){N.agf??=[];N.agv??=[];if(N.mo<2||N.mo>12)return null;const d=N.agf.find(f=>f.m<=N.mo);if(d){N.agf.splice(N.agf.indexOf(d),1);return d.id}
-  const L=Object.keys(AG).filter(k=>!N.agv.includes(k));if(!L.length||N.agf.length>3)return null;const k=L[(N.cri[0].g*7+N.mo*13+N.agv.length*5)%L.length];N.agv.push(k);return k+"1"}
+  const L=Object.keys(AG).filter(k=>!N.agv.includes(k));if(!L.length||N.agf.length>1)return null;const k=L[(N.cri[0].g*7+N.mo*13+N.agv.length*5)%L.length];N.agv.push(k);return k+"1"}
 function choix(N,id,i){const c=EP[id].c[i];if(c[4])(N.agf??=[]).push({id:c[4],m:N.mo+c[5]});else(N.age??={})[qui(id)]=c[6];return c}
 /* ---------- le règlement : une règle signée par trimestre, qui reste jusqu'à la fin */
 const RG={
@@ -157,5 +157,7 @@ silence:{t:"Le silence la nuit",s:"À 3 heures du matin, on a mesuré 92 décibe
  ["Chaussons obligatoires","4 000 €. On n'entend plus venir personne. Cardiologie se plaint","K-4 m.P+2"],
  ["Supprimer les alarmes en trop","Il en reste quatre utiles sur soixante. On espère les bonnes","m.E+2 J-2"],
  ["Distribuer des bouchons d'oreilles","Aux malades. Puis aux équipes. Puis plus personne ne répond","K-1 m.E+1 m.P-2"]]}};
-const regle=N=>{if(![2,5,8,11].includes(N.mo))return null;const L=Object.keys(RG).filter(k=>!(N.reg||[]).some(r=>r[0]==k));return L.length?L[(N.cri[0].g*3+N.mo*17)%L.length]:null};
-return{AG,EP,qui,mois,choix,RG,regle}})();
+const regle=N=>{const L=Object.keys(RG).filter(k=>!(N.reg||[]).some(r=>r[0]==k));return L.length?L[(N.cri[0].g*3+N.mo*17)%L.length]:null};
+/* une seule grande scène par mois. L : ce qui est déjà prévu ; un dossier ou un vote prend la place, le rendez-vous du trimestre non. Une règle attend son tour, un épisode aussi */
+function scene(N,L){const pris=L.some(z=>!["etape","ratio"].includes(z[0]));if([2,5,8,11].includes(N.mo))N.rdu=1;if(pris)return null;if(N.mo>11)N.rdu=0;const r=N.rdu&&regle(N);if(r){N.rdu=0;return["reg",r]}const a=mois(N);return a?["ag",a]:null}
+return{AG,EP,qui,choix,RG,scene}})();

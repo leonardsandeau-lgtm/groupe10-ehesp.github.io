@@ -79,7 +79,7 @@ motards:["Un rassemblement de motards","12 % d'opérations en plus, surtout des 
 goelands:["Les goélands ont adopté le parking","8 000 € de pare-brise et de nettoyage",{k:-8}]};
 const mel=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 /* les crises de l'année : les semaines ne se chevauchent pas, une seule peut être une fausse alerte */
-function tirage(N,dur){const L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],au=mel(["car","chlore","cyber","feu","noir","marins","eau"].filter(i=>!(N.crv1||[]).includes(i))),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
+function tirage(N,dur){const L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],deja=i=>(N.crv1||[]).includes(i)?1:0,au=mel(["car","chlore","cyber","feu","noir","marins","eau"]).sort((a,b)=>deja(a)-deja(b)),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
   for(let i=0;i<n;i++)C.push({id:au[i],w:S[i][0]+(R()*(S[i][1]-S[i][0]+1)|0),vrai:1});
   mel(L).slice(0,dur?3:2).forEach(([id,[a,b]],i)=>C.push({id,w:a+(R()*(b-a+1)|0),an:1,vrai:i==0||R()<.5?1:0}));
   C.sort((a,b)=>a.w-b.w);C.forEach((c,i)=>{c.sev=(dur?1.02:N.an>1?.86:i?.82:.72)+i*.045+R()*.12;c.g=1+(R()*2e9|0);while(C.some(d=>d!==c&&d.w==c.w))c.w++});return C}

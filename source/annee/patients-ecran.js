@@ -31,7 +31,7 @@ function casS(k){const c=Q.CP[k];casQ=k;ecr="cas";bruit("page");
   cadreG(SCP[k](),c[0],h(c[5]),`<p>${c[1]} ans, ${aux[c[2]]}. ${h(c[3])}.</p><div class="krc kdo">${c[6].map((r,i)=>{const kk=cherT(r[2]);return`<button data-g="pch:${i}" ${r[1]>N.jet||kk>10&&kk>N.k+60?"disabled":""}><strong>${h(r[0])}</strong>${r[1]||kk?`<span class="a1px">${r[1]?dj(r[1]):""}${kk?`<em>${ke(kk)}</em>`:""}</span>`:""}</button>`}).join("")}</div><button class="a1ps" data-g="pcx">Répondre plus tard</button>`,"#262624","kfi")}
 const noteR=(a,b)=>Math.round(b)-Math.round(a)?`<i class="${b>a?"bien":"mal"}">Note des patients ${b>a?"+":"−"}${Math.abs(Math.round(b)-Math.round(a))}</i>`:"";
 function repQ(i){const k=casQ,c=Q.CP[k],r=c[6][i];if(!r||r[1]>N.jet||!N.pt.cas.includes(k))return;const n0=N.pt.n;N.jet-=r[1];mesure(r[0],()=>appl(A1N.dure(N,r[2]),c[2]),c[2]);N.pt.cas=N.pt.cas.filter(z=>z!=k);(N.log??=[]).push("patient");const R=N.rep;N.rep=null;garde();bruit("page");
-  cadreG(SCP[k](),h(r[0]),h(r[3]),`<span class="a1et">${noteR(n0,N.pt.n)}</span>${etR(R)}${vraiL(k)}<button class="kgo" data-g="pcx">Retour</button>`)}
+  suiteG(h(r[0]),h(r[3]),`<span class="a1et">${noteR(n0,N.pt.n)}</span>${etR(R)}${vraiL(k)}<button class="kgo" data-g="pcx">Retour</button>`)}
 /* ce qui arrive aux demandes restées sans réponse */
 function sansRep(C){for(const[k,i]of Q.ferme(N)){const c=Q.CP[k],r=c[6][i],m=ouv("pa");appl(A1N.dure(N,r[2]),c[2]);C.push({p:m?28:6,g:0,al:m?null:"odile",ex:m?"Sans réponse":null,t:`${c[0]} : ${minT(r[0])}. ${r[3]}`})}}
 const etoile=n=>`<span class="a1etl" role="img" aria-label="${n} sur 5">${"★".repeat(n)}<s>${"★".repeat(5-n)}</s></span>`;
