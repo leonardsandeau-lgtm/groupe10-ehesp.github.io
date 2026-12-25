@@ -338,6 +338,8 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .kdo button{background:#fff}.kdo button:disabled{opacity:.45}.ksp .a1et i{font-size:15px}
 .a1suite{border:0;background:#23479a;color:#fff;text-align:left;padding:0 0 16px;display:grid;gap:4px;font-size:16px}.a1suite svg{width:100%;height:150px;margin-bottom:8px}.a1suite strong{font:800 26px/1.1 Jost,sans-serif;padding:0 16px}.a1suite span{padding:0 16px}
 .a1sty button{padding-right:128px}.a1sty svg{inset:auto 6px auto auto;top:50%;translate:0 -50%;width:112px;height:88px}.a1adj button em{color:inherit;opacity:.85}
+.a1ale{padding:0 0 12px}.a1ale svg{width:100%;height:84px;display:block;margin-bottom:9px}.a1ale b,.a1ale span{padding:0 14px}
+@media(min-width:1000px){.a1ale svg{height:110px}}
 </style>
 <section id="annee" hidden><div id="a1" class="a1"></div></section>
 
@@ -3413,6 +3415,7 @@ cam1:{u:"urg",q:"victor",de:1,si:N=>N.mo>=3,t:"Quatre vols dans les vestiaires. 
 cam2:{u:"urg",q:"nadia",t:"On a trouvé la caméra. Le voleur aussi : c'était elle qui le filmait en train de se changer. Le dossier ne vaut plus rien.",pq:"Vous aviez posé une caméra dans un vestiaire",c:[["La retirer et s'excuser",1,"D-2 J+2",null],["Soutenir Victor Salins",0,"D-9 J-6 V+5",null]]}};
 /* ---------- grands dossiers : un choix qui dure. an : année où il peut tomber */
 const DOS={
+plan:{h:1,t:"Un plan, et vite",s:"La réserve est passée sous zéro. L'ARS demande un plan de redressement. Sans plan, la prochaine étape s'appelle la tutelle.",c:[["Geler les embauches","45 000 € d'avance de l'ARS. Aucune embauche pendant trois mois","K+45 gel+3 E-3"],["Fermer dix lits de médecine","6 000 € de moins par semaine, 12 000 € tout de suite. Les soins baissent","K+12 cap.med-10 z.k+6 P-4"],["Promettre que ça ira","Rien ne change, et l'ARS note la date","V-5 J-3"]]},
 irm:{t:"L'IRM ou rien",s:"L'ARS autorise une IRM à Port-Clair. Une seule, et cette année.",c:[["L'acheter","120 000 €, empruntés. 7 000 € de recettes par semaine","z.k+7 emp+120 R+6"],["La partager avec la clinique","20 000 €. 3 000 € de recettes par semaine, et des malades qui partent chez elle","K-20 z.k+3 z.blo-4 R-3"],["La laisser au CHU","Rien à payer. Le docteur Roche ne vous parle plus","R-14"]]},
 mater:{t:"La maternité d'à côté ferme",s:"À quarante minutes de route, le dernier accouchement a eu lieu hier. Les femmes appellent ici.",c:[["Ouvrir six lits","45 000 € et 5 postes. Les soins et la ville vous le rendent","K-45 cap.med+6 pos+5 P+5 D+4 z.k+2"],["Un centre de consultations","15 000 €. Les naissances se font au CHU","K-15 P+1 D+1"],["Dire non","La route fait quarante minutes de plus","P-6 D-5"]]},
 vieux:{t:"Le bâtiment de 1932",s:"Un promoteur veut le vieux pavillon. Il fait trois étages, et l'eau y coule le long des murs.",c:[["Vendre","140 000 € tout de suite. Quatorze lits de médecine en moins","K+140 cap.med-14 E-4 D-5"],["Le rénover","70 000 €. Les équipes récupèrent mieux, l'énergie coûte moins","K-70 z.k+3 E+8 P+3"],["Repeindre","8 000 €. On repeindra encore l'an prochain","K-8"]]},
@@ -3420,7 +3423,7 @@ coop:{t:"Le CHU tend la main",s:"Un groupement de coopération pour le bloc : le
 tri:{t:"Une machine trie les urgences",s:"Un logiciel classe les malades en quatre secondes. Il se trompe une fois sur soixante.",c:[["Lui faire confiance","Des urgences plus rapides. Le jour de l'erreur, c'est votre signature","z.urg-8 K-15 J-7"],["Le garder comme deuxième avis","Moins rapide, plus sûr. L'infirmière décide","z.urg-3 K-15 P+4 E+2"],["Le débrancher","Les équipes respirent, la file aussi","E+4"]]},
 nuits:{t:"Les nuits à vingt lits",s:"Une aide-soignante a écrit au préfet : la nuit, elle est seule pour quarante résidents. Il a lu la lettre.",c:[["Doubler toutes les nuits","8 postes de plus à remplir, et 6 000 € par semaine","pos+8 z.k-6 P+8 E+6 J+6"],["Une équipe volante","3 000 € par semaine. Deux agents pour tout le bâtiment","z.k-3 P+3 E+2"],["Répondre au préfet","Une lettre de quatre pages, très bien écrite","J-6 E-6 D-4"]]}};
 /* effets qui durent : z.k (milliers d'euros par semaine), z.urg… (pour cent), cap.med (lits), pos (postes), emp (emprunt) */
-function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
+function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^gel\+(\d+)$/))N.gelm=N.mo+ +m[1]-1;else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
 return{STY,ADJ,adj,maxA,FIL,DOS,dure};
 })();
 
@@ -3498,7 +3501,7 @@ inspec:["L'inspection du travail s'annonce","Le Droit compte double ce mois-ci",
 ehpad:["Un EHPAD du canton ferme une aile","15 % d'entrées en plus en gériatrie",{ger:1.15}],
 rattrap:["Un rappel de facturation","L'assurance maladie reprend 28 000 €",{k:-28}],
 medecins:["Trois médecins de ville partent en retraite","8 % de malades en plus en médecine et aux urgences",{med:1.08,urg:1.08}],
-reportage:["Un reportage télévisé vous montre en exemple","Deux points de Dialogue et des candidats",{cand:1,D:4}]};
+reportage:["Un reportage télévisé vous montre en exemple","Dialogue +4, et des candidats en plus",{cand:1,D:4}]};
 const mel=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 /* les crises de l'année : les semaines ne se chevauchent pas, une seule peut être une fausse alerte */
 function tirage(N,dur){const ete=["canicule"],hiv=["bronch","tempete"],L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],au=mel(["car","chlore","cyber","feu","noir","marins","eau"]),S=[mel([[10,15],[17,22],[24,28]])[0],...(dur?[[34,40]]:[]),[44,49]],n=S.length,C=[];
@@ -3509,13 +3512,13 @@ function prepare(N,id,dur){N.dep=id;N.dur=dur?1:0;N.emp=[];N.tper=188;N.pret=0;N
   DEP[id][2](N);if(dur){N.k-=20;N.flux=(N.flux||1)*1.02}N.bud=null;return N}
 const etat=(libre,id="port",dur=0,sty="terrain",gr=0)=>{if(gr)graine(gr);const N=etat0(libre);if(libre){prepare(N,id,dur);N.sty=sty;N.gr=gr;N.an=1;N.adj=[];N.fil=[];N.per={};N.cap2={};N.dos=dossiers(1);N.dv=[];VN.STY[sty][3](N);N.ordre=mel(CD.map((_,i)=>i))}const E=reste(N);if(libre)E.bud=eprd(E);if(gr)R=()=>Math.random();return E};
 /* deux grands dossiers la première année, trois la seconde */
-const dossiers=(an,vu=[])=>{const l=mel(Object.keys(VN.DOS).filter(k=>!vu.includes(k)));return(an>1?[2,6,10]:[5,9]).map((m,i)=>l[i]&&[m,l[i]]).filter(Boolean)};
+const dossiers=(an,vu=[])=>{const l=mel(Object.keys(VN.DOS).filter(k=>!VN.DOS[k].h&&!vu.includes(k)));return(an>1?[2,6,10]:[5,9]).map((m,i)=>l[i]&&[m,l[i]]).filter(Boolean)};
 /* l'année 2 : le même hôpital, d'autres règles */
 function an2(N){const gr=N.gr;if(gr)graine(gr+777);const v=N.dos.map(z=>z[1]);
   Object.assign(N,{an:2,w:1,t:0,mo:1,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.tarif*.99,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
   N.al={tarif:pio([-.008,-.004,0,.004]),indice:R()<.7,eco:R()<.8,degel:R()<.4};
   for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
-  N.cri=tirage(N,1).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);N.k-=0;N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
+  N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);N.k-=0;N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
 /* les seuils de l'année 2, inventés pour le jeu : malades par infirmier le matin */
 const RAT={med:12,ger:15},ratio=(N,u,p,l)=>l/Math.max(.5,p*.24*(u=="med"?.42:.34));
 const reste=N=>{const C=JSON.parse(JSON.stringify(N));C.w=2;for(let i=0;i<63;i++){pas(C);if(C.t>=21)C.t=0}UK.forEach(u=>{N.U[u].p=C.U[u].p;N.U[u].load=C.U[u].load;N.U[u].pres=C.U[u].pres});N.sej=C.sej;N.mm=C.mm;return N};
@@ -3677,7 +3680,7 @@ function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=prixP(N,id)
   const v=avis(N,id),d=(k,n)=>k=="nadia"?N.x.D=bn(N.x.D+n):N.F[k]=bn(N.F[k]+n);v.pour.forEach(k=>d(k,4));v.contre.forEach(k=>d(k,-6));return 1}
 const perdu=N=>N.k<(-100)?"K":N.libre&&N.x.J<=6?"J":N.x.P<=8?"P":N.x.E<=8?"E":N.x.D<=5?"D":null;
 /* tous les trois mois, la directrice fixe deux cibles : les deux jauges les plus basses doivent remonter */
-const jv=(N,k)=>k=="K"?bn(N.k/3.5):N.x[k],objectif=N=>({m:N.mo+2,L:["P","E","D","J","K"].map(k=>[k,jv(N,k)]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(([k,v])=>[k,Math.round(bn(Math.round(v)+(N.dur?7:4)+(N.mo==10?3:0),30,64))])});
+const jv=(N,k)=>k=="K"?bn(N.k/3.5):N.x[k],objectif=N=>({m:N.mo+2,L:["P","E","D","J","K"].map(k=>[k,jv(N,k)]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(([k,v])=>[k,Math.round(bn(Math.round(v)+(N.dur?7:4)-(N.an>1?1:0)+(N.mo==10?3:0),30,64))])});
 const RCP={adj:["Un secrétariat renforcé","Une action de plus chaque mois"],env:["Une enveloppe","60 000 € versés tout de suite"],bras:["Carte blanche","Trois chantiers à la fois, et 30 000 €"],rep:["Une semaine de congé","Sommeil au maximum, Équipes +5"],pos:["Six postes","Le tableau des emplois monte de six"],med:["Une cérémonie pour les équipes","Équipes +7, Dialogue +7"]};
 function recomp(N,k){N.rc.push(k);if(k=="adj")N.jet++;if(k=="env")N.k+=60;if(k=="bras")N.k+=30;if(k=="rep"){N.som=100;N.x.E=bn(N.x.E+5)}if(k=="pos")N.tper+=6;if(k=="med"){N.x.E=bn(N.x.E+7);N.x.D=bn(N.x.D+7)}}
 /* fin d'un mois de l'année, quand N.mo est déjà le mois suivant et avant tour(N). Rend la fin de partie, ou les rendez-vous à montrer */
@@ -3685,6 +3688,10 @@ function clot(N,reste){const L=[],f=N.mo-1;
   if(N.k<-100){if(N.tutf)return{fin:"T",L};N.tut=N.mo+2;N.tutf=1;N.k=35;N.emp.push({k:2.6,f:N.w+104});N.tper=Math.min(N.tper,venir(N));N.x.D=bn(N.x.D-7);N.x.E=bn(N.x.E-5);N.F.victor=bn(N.F.victor+10);L.push(["tut"])}
   else if(N.tut&&f>=N.tut){if(N.k<50)return{fin:"T",L};N.tut=0;N.tper+=4;N.x.D=bn(N.x.D+10);N.x.E=bn(N.x.E+8);L.push(["levee"])}
   const p=perdu(N);if(p)return{fin:p,L};
+  if(N.k<0&&!N.plr&&!N.tut){N.plr=1;L.push(["dos","plan"])}
+  /* les alliés agissent d'eux-mêmes : un geste quand ils vous portent, un coup quand ils vous lâchent */
+  N.gst??={};const g=["odile","roche","victor","nadia"].map(k=>[k,hF(N,k)]).filter(([k,v])=>(v>=70||v<=30)&&f-(N.gst[k]||-9)>=4).sort((a,b)=>Math.abs(b[1]-50)-Math.abs(a[1]-50))[0];
+  if(g){const[k,v]=g,b=v>=70;N.gst[k]=f;const u=[...UK].sort((a,b)=>N.U[b].us-N.U[a].us)[0];if(k=="odile")N.U[u].us=bn(N.U[u].us+(b?-7:5),5);if(k=="roche")N.k+=b?14:-14;if(k=="victor")N.k+=b?22:-10;if(k=="nadia"){if(b)N.dette=Math.max(0,N.dette-700);else{N.x.E=bn(N.x.E-3)}}L.push(["allie",k,b?1:0,u])}
   if(N.som<=20){if(N.alr)return{fin:"A",L};N.alr=1;N.som+=14;L.push(["presque"])}
   if(N.an>1){const m=[];for(const u of["med","ger"]){const r=ratio(N,u,N.mm[u][0],N.mm[u][2]);if(r>RAT[u]+.5)m.push([u,Math.round(r)])}N.hrt=(N.hrt||0)+m.length;if(m.length){N.x.J=bn(N.x.J-3*m.length);L.push(["ratio",m])}
     if(f==11){const v=Math.round(bn(N.x.D*.75+N.x.E*.25));L.push(["vote",v]);N.x.D=bn(N.x.D+(v>=52?6:-8))}}
@@ -4094,7 +4101,8 @@ const menaces=S=>{const s=M.saison(S.w-1);return F.EV.filter(e=>!(e.un?(N.vus||[
 function debut(){ // le joueur a la main
   if(N.vue!="plan"){N.jet+=N.bonus||0;N.bonus=0;N.av0=null;N.entre0=N.entre;N.log=[];dit=""}
   N.vue="plan";N.av0??=copie({...N,av0:null});garde();try{localStorage.setItem(CLEL,JSON.stringify(N))}catch{}
-  ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1&&!(N.an>1)?"libre":null;vit=0;semaine()}
+  ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1&&!(N.an>1)?(pgA=0,"libre"):null;vit=0;semaine()}
+let pgA=0;
 const ONG={si:["Situation",1],ag:["Agir",1],pj:["Projets",2],bu:["Budget",2],al:["Alliés",3]},ouv=k=>N.libre||N.mo>=ONG[k][1];
 function semaine(){
   ecr="plan";N.vue="plan";refait();
@@ -4131,7 +4139,7 @@ function verdict(){ // le problème qui pèse le plus, d'après la prévision
 const chMax=()=>N.rc?.includes("bras")?3:2;
 const chant=()=>Object.values(N.PJ).filter(p=>!p.ok).length;
 const veilleK=()=>(N.cri||[]).filter(c=>c.an&&!c.ok&&c.w>=N.w&&c.w<N.w+M.tl(N)+4);
-const alB=()=>N.mod?`<div class="a1ale"><b>Ce mois-ci : ${h(minP2(M.ALE[N.mod][0]))}</b><span>${h(M.ALE[N.mod][1])}.</span></div>`:"";
+const alB=()=>N.mod?`<div class="a1ale"><svg viewBox="0 0 360 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SAL[N.mod]()}</svg><b>Ce mois-ci : ${h(minP2(M.ALE[N.mod][0]))}</b><span>${h(M.ALE[N.mod][1])}.</span></div>`:"";
 const minP2=s=>/^(L|U|D|G|T)/.test(s)?s[0].toLowerCase()+s.slice(1):s;
 function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z=vals(S,u,S==PV);s.p+=z.p;s.b+=z.b;s.us+=z.us/4;s.l+=z.l;s.o+=z.o;s.sj+=u=="urg"?0:z.sj;return s},{p:0,b:0,us:0,l:0,o:0,sj:0}),T=tot(N),P=tot(PV),bN=M.budget(N),pr=N.pro!=null?M.DEM[N.pro]:null;
   const av=[...N.att.map(([w,u,n])=>[w,`${nb(n,"recrue")} ${aux[u]}`]),...Object.keys(N.PJ).filter(i=>!N.PJ[i].ok).map(i=>[N.PJ[i].f,`${M.PJ[i][0]} : ouverture`]),...N.dem.map(d=>[d.f,`${PERS[M.DEM[d.i].q][0]} : ${M.DEM[d.i].t}`]),...(N.firA>N.w?[[N.firA,"Réponse de l'ARS sur le FIR"]]:[]),...(N.libre?[[4,"Grippe : plus de malades, plus d'absents"],[14,"La clinique de la ville ferme ses urgences la nuit : 13 % de passages en plus"],...(N.F.roche<62?[[24,"Un chirurgien veut partir. Le docteur Roche peut le retenir s'il vous soutient (62)"]]:[]),[27,"Congés d'été : un agent sur dix absent, jusqu'en septembre"],[29,"Canicule attendue : urgences et gériatrie chargées"],[37,"Rentrée : les absences remontent"],[40,"L'hôpital voisin ferme sa médecine : 28 % de malades en plus en médecine et en gériatrie"],[43,"Visite de certification : il faut 72 en Soins et 45 en Dialogue"],[50,"Retour de la grippe"]].filter(z=>z[0]>=N.w&&z[0]<N.w+(z[0]==40?22:14)):[])].filter(z=>z[0]>=N.w).sort((a,b)=>a[0]-b[0]).slice(0,6);
@@ -4145,6 +4153,7 @@ function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z
   ${pr&&ouv("al")?`<h3>On vous demande</h3><div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,"#23479a")}${fig(pr.q,0,0,1.05,0,hum(nF(pr.q)))}</svg><div><strong>${PERS[pr.q][0]}</strong><p>${h(pr.t)} Avant ${echeance(N.pro)}.</p></div></div><div class="a1choix deux"><button data-g="oui"><span>Je le promets</span></button><button data-g="non"><span>Je ne peux pas</span></button></div>`:""}
   ${av.length?`<h3>À venir</h3><ul class="a1ave">${av.map(([w,t])=>`<li><b>${maj1(du(w-N.w))}</b><span>${h(t)}</span></li>`).join("")}</ul>`:""}`}
 const evT=id=>{if(!id.startsWith("f:"))return F.EV.find(z=>z.id==id);const e=A1N.FIL[id.slice(2)];return{...e,id,fil:id.slice(2),bon:e.c.length<2}};
+const GST={odile:[u=>`Odile Marchetti ne prévient plus des absences. L'équipe s'épuise ${u} : fatigue +5 %.`,u=>`Odile Marchetti a réorganisé les nuits ${u}, sans qu'on le lui demande. Fatigue −7 %.`],roche:[()=>"Le docteur Roche annule les opérations du vendredi. 14 000 € en moins.",()=>"Le docteur Roche opère deux samedis de plus. 14 000 € en plus."],victor:[()=>"Victor Salins paie une vieille facture sans vous le dire. 10 000 € en moins.",()=>"Victor Salins a retrouvé 22 000 € de factures jamais envoyées. Il sourit, presque."],nadia:[()=>"Nadia Ferhat affiche la liste des heures dues à l'entrée du self. Équipes −3.",()=>"Nadia Ferhat fait accepter un calendrier aux équipes : 700 heures dues en moins."]};
 const pcq=s=>h((/^[aeiouéèê]/i.test(s)?"Parce qu'":"Parce que ")+s),nbs=s=>s.replace(/ ([%€»:;?!])/g,"\u00a0$1");
 const TIT={vitre:"un malade s'énerve aux urgences",repos:"un planning illégal",medecin:"un médecin veut partir",h52:"52 heures en une semaine",cadre:"une cadre s'épuise",plainte:"une plainte de famille",bus:"un résident se perd",toilettes:"trois arrêts le même matin",froid:"les vestiaires gelés",arret:"un arrêt de travail douteux",cadrenuit:"le poste de cadre de nuit à pourvoir",preavis:"un préavis de grève",assigne:"la grève",chaleur:"la canicule",pince:"un geste violent au bloc",clinique:"la clinique débauche",retard:"les opérations prennent du retard",interim:"les titulaires se comparent aux intérimaires",demitour:"une ambulance fait demi-tour",recrues:"des recrues livrées à elles-mêmes",tract:"un tract sur la dette sociale",chaises:"des agents déplacés de trop",journal:"la presse s'en mêle",serviette:"une offre douteuse",rose:"l'anniversaire de Rose",spontanee:"des candidatures spontanées"};
 const echeance=i=>{let m=N.mo;for(let k=0;k<(N.libre?M.DEM[i].s>=6?3:2:M.DEM[i].s);k++)m++;return N.libre?`le début ${/^[AO]/.test(MOIS[(m-1)%12])?"d'":"de "}${MOIS[(m-1)%12].toLowerCase()}`:`la semaine ${m}`};
@@ -4165,10 +4174,10 @@ const tete=(i,c)=>{const k="cd"+i;QUI[k]=[["#e8b28c","#8a5a3c","#f0c9a8","#c98d6
 function pCa(){const gel=N.F.victor<25||N.gelm>=N.mo;
   return(gel?`<p class="a1dit">${N.gelm>=N.mo?"Embauches interdites jusqu'au tour suivant : c'est la contrepartie de l'aide de l'ARS.":"Victor Salins a gelé les embauches. Voyez-le dans Alliés."}</p>`:"")+(N.tper?`<p class="a1dit">Tableau des emplois : ${M.venir(N)} sur ${N.tper}. ${M.venir(N)>=N.tper?"Il est plein. Ouvrez des lits, ou demandez des postes.":""} <button class="a1li" data-g="mot:tper">C'est quoi ?</button></p><div class="a1act">${act("poste","Demander quatre postes de plus",dj(1),"",M.peut(N,"poste")?"Victor Salins accepte, car les comptes sont à l'équilibre":"Il faut un résultat positif cette semaine, et Victor Salins à 45")}</div>`:"")+`<div class="a1cds">${N.cand.map(i=>{const c=M.CD[i],at=Math.max(1,c[3]-M.on(N,"tuteur"));return`<div class="a1cd"><svg viewBox="-70 -142 140 78" aria-hidden="true">${dr(-70,-142,140,78,UN[c[5]]?UN[c[5]][1]:"#cfe0ee")}${rep(Math.min(c[1],4),k=>tete(i*3+k,(k-(c[1]-1)/2)*34))}</svg><div><strong>${h(c[0])}</strong><p>${h(c[6])}</p><p class="a1det">${maj1(du(at))}. ${ke(Math.max(1,Math.round(c[1]*.95)))} par semaine.${c[4]<.7?" Risque de repartir vite.":c[4]>1.2?" Pensent rester.":""}${c[5]==sel?" Métier de ce service.":""}</p></div><button data-g="rec:${i}" ${M.peut(N,"recrute",i,sel)?"":"disabled"}>Engager ${aux[sel]} ${dj(1)}</button></div>`}).join("")||`<p class="a1dit">Plus de candidats ${ceT()}.</p>`}</div>`}
 /* ---------- panneau et aides */
-const AIDE={si:"Lisez le tableau : en rouge, ce qui va mal. En petit, ce qui se passera si vous ne faites rien. Puis allez dans Agir. Quand vous êtes prêt, validez la semaine.",pj:"Deux nouveaux onglets. Un projet prend des semaines et change l'hôpital pour longtemps. Le budget montre d'où vient l'argent.",al:"Quatre personnes peuvent vous aider ou vous bloquer. Une promesse tenue rapporte une action. Une promesse oubliée en coûte une.",libre:"Douze mois, un tour par mois. Lisez la situation, jouez vos actions, validez. Au départ, l'hôpital perd de l'argent chaque mois. Des crises tomberont, et certaines sans prévenir. Objectif : finir décembre avec les cinq jauges au-dessus de 50. À −100 000 €, l'ARS met l'hôpital sous tutelle. Surveillez aussi votre sommeil."};
+const AIDE={si:"Lisez le tableau : en rouge, ce qui va mal. En petit, ce qui se passera si vous ne faites rien. Puis allez dans Agir. Quand vous êtes prêt, validez la semaine.",pj:"Deux nouveaux onglets. Un projet prend des semaines et change l'hôpital pour longtemps. Le budget montre d'où vient l'argent.",al:"Quatre personnes peuvent vous aider ou vous bloquer. Une promesse tenue rapporte une action. Une promesse oubliée en coûte une.",libre:["Un tour dure un mois. Le bandeau bleu dit ce qui presse. Touchez-moi pour la suite.","Les carrés jaunes en bas sont vos actions. Jouez-les, regardez la prévision changer, puis validez.","But : finir décembre avec les cinq jauges au-dessus de 50. Gardez de l'argent et du sommeil : des crises tomberont."]};
 function panneau(){const p=$("a1pan");if(!p)return;P0().classList.toggle("vcarte",ong=="ca");qn(".a1ong button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g=="ong:"+ong));
   if(ong=="ca"){maj();return taille()}
-  const a=aide?`<button class="a1aide" data-g="aide"><svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><span>${h(AIDE[aide])}</span></button>`:"",m=mot&&F.LX[mot]?`<button class="a1mot" data-g="mot:"><strong>${F.LX[mot][0]}</strong><span>${h(F.LX[mot][1])}</span><em>${h(F.LX[mot][2])}</em></button>`:"";
+  const a=aide?`<button class="a1aide" data-g="aide"><svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><span>${h(aide=="libre"?AIDE.libre[pgA]:AIDE[aide])}</span></button>`:"",m=mot&&F.LX[mot]?`<button class="a1mot" data-g="mot:"><strong>${F.LX[mot][0]}</strong><span>${h(F.LX[mot][1])}</span><em>${h(F.LX[mot][2])}</em></button>`:"";
   p.innerHTML=nbs((ong=="si"||aide!="si"&&aide!="libre"?a:"")+m+{si:pSi,ag:pAg,bu:pBu,pj:pPj,al:pAl}[ong]())}
 const quatre=()=>`<div class="a1qu">${UK.map(u=>`<button data-g="u:${u}" aria-pressed="${sel==u}" style="--c:${UN[u][1]};--t:${UN[u][2]}">${UN[u][0]}</button>`).join("")}</div>`;
 /* ---------- valider : le temps passe sur la carte, puis on lit les conséquences */
@@ -4204,7 +4213,7 @@ function conseq(evs){
   for(const e of evs)if(!["part","arrive"].includes(e[0])){const t=texteE(e);if(t)C.push({p:20,g:!(["cliniq","rentree","eco","indice","voisin","four"].includes(e[0])||["chir","cert","fir","degel"].includes(e[0])&&!e[1]||e[0]=="tarif"&&e[1]<=0),ex:["pret","ecole"].includes(e[0])?"Projet":e[0]=="fir"?"Budget":"À l'extérieur",t})}
   const p=!N.libre&&M.perdu(N);if(p){N.fin=p;N.w=Math.min(N.w,52);return chute()}
   const me=menaces(N).filter(z=>z.r>=1);N.rep=null;N.evq=me.slice(0,N.libre?2:1).map(z=>({id:z.e.id,pq:z.e.pq(N)}));(N.vus??=[]).push(...N.evq.map(z=>z.id));if(!N.evq.length)N.vus.push("");if(N.libre&&N.fil&&N.mo<12){const f=M.filM(N);if(f)N.evq=[{id:"f:"+f,pq:A1N.FIL[f].pq},...N.evq.slice(0,1)]}
-  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L}const te=der?[]:M.tour(N);for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
+  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L.filter(z=>z[0]!="allie");for(const z of c.L)if(z[0]=="allie")C.push({p:40,g:z[2],al:z[1],t:GST[z[1]][z[2]](aux[z[3]])})}const te=der?[]:M.tour(N);for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
   C.sort((x,y)=>y.p-x.p);N.cr={nom:fait1,C:C.slice(0,6),d:dc1.sort((x,y)=>y[0]-x[0]).slice(0,4).map(z=>[z[1],z[2]]),der,log:N.log||[]};N.vue="compte";garde();compte()}
 function compte(){
   ecr="compte";N.vue="compte";const c=N.cr,ev=N.evq[0],e=ev&&evT(ev.id);musique(themeS(),tensionP());
@@ -4239,7 +4248,7 @@ function clicG(b,d){
     case"nd":nd1=nd1==v?null:v;panneau();break;case"pourquoi":pq1=!pq1;panneau();break;
     case"mot":mot=v&&v!=mot?v:null;if(mot)apprend(mot);panneau();haut();break;
     case"ong":ong=v;mot=null;dit="";pose1=null;deplace=0;if(aide!="si"&&aide!="libre")aide=null;if(q1(".a1ter.ici"))carte1();re();haut();break;
-    case"aide":aide=null;panneau();break;
+    case"aide":if(aide=="libre"&&pgA<2){pgA++;panneau();break}aide=null;panneau();break;
     case"act":if(v=="bouge"){deplace=1;panneau();haut();break}if(v=="ac"||v=="fir"){mot=v;apprend(v)}if({dm:1,emprunt:1,poste:1,exo:1}[v])apprend({dm:"eprd",emprunt:"marge",poste:"tper",exo:"sse"}[v]);{const y=$("a1pan").scrollTop;if(M.fait(N,v,sel)){if(v=="heures")memo("heures");if(!["interim","ferme","ouvre"].includes(v))vb();N.vi=(N.vi||0)+1;note(v);
       dit={tard:"Vingt-deux heures. Le bâtiment administratif est vide, et vous avancez.",diner:"Vous êtes rentré avant la nuit. On vous avait gardé une assiette.",poste:"Quatre postes de plus au tableau des emplois.",dm:"Décision modificative transmise. Le budget voté est relevé.",emprunt:"150 000 € versés. L'annuité pèse 3 400 € par semaine sur le titre 4.",four:"45 000 € gardés en caisse. Il faudra en payer 48 000, avec les pénalités.",achat:"Marchés renégociés : le médical et l'hôtelier coûtent moins.",chp:"Chambres particulières facturées : 3 500 € par semaine. Nadia Ferhat affiche le tarif dans le hall.",exo:"Exercice fait. On a retrouvé la clé de la salle de crise.",visite:VIG[sel][(N.vi+N.w)%3],heures:"Huit cents heures payées. Josiane imprime la liste et la garde.",interim:`Trois intérimaires arrivent ${aux[sel]}.`,ferme:`${M.AILE[sel]} lits fermés ${aux[sel]}.`,ouvre:`L'aile rouvre ${aux[sel]}.`,fir:"Dossier envoyé à l'ARS. Réponse dans trois semaines.",ac:"L'ARS verse 70 000 €. En échange, aucune embauche ce tour-ci ni le suivant."}[v];bruit("page");re();$("a1pan").scrollTop=y}}break;
     case"adj":if(M.fait(N,"adj",v)){note("adj");dit=`${A1N.ADJ[v][0]} arrive lundi. ${A1N.ADJ[v][2]}.`;bruit("bien");re()}break;
@@ -4405,6 +4414,7 @@ loi:()=>dr(0,0,360,200,"#7fb2d9")+rep(4,i=>dr(20+i*84,86,70,40,"#fff")+dc(34+i*8
 an2:()=>aube("#f2a7c0","#8fa9c0")+hopK(116,40,"#e9e8e4","#f0b91e",4)+dc(306,50,28,"#f0b91e",'class="a1sol"')+fig("bernard",60,206,.9,0,"neutre")+dr(276,150,60,40,"#fff",'transform="rotate(-5 306 170)"')+dt(290,176,"AN 2","#c22d25",17),
 ratio:()=>dr(0,0,360,200,"#cfe0ee")+rep(6,i=>dr(14+i*42,70+(i%2)*46,34,26,"#fff")+dc(22+i*42,68+(i%2)*46,6,"#c98d63")+dr(28+i*42,74+(i%2)*46,18,12,"#7fb2d9"))+fig("ines",306,206,1.15,0,"las"),
 vote:n=>dr(0,0,360,200,n>=52?"#197754":"#8f1f19")+dr(120,86,120,100,"#fff")+dr(150,82,60,9,"#262624")+`<g class="a1vent">${dr(156,36,48,44,"#f0b91e",'transform="rotate(8 180 58)"')}</g>`+dt(148,152,String(n||54)+" %","#262624",32),
+plan:()=>dr(0,0,360,200,"#8f1f19")+dr(110,20,220,140,"#fff")+rep(4,i=>dl(`M110 ${48+i*28}H330`,"#d2d1cc",2))+dl("M118 40L160 62 196 56 236 104 274 98 322 150","#c22d25",8)+fig("victor",58,214,1.1,1,"inquiet"),
 irm:()=>dr(0,0,360,200,"#dfe3ea")+dc(208,96,84,"#fff")+dc(208,96,40,"#17264f")+rep(3,i=>dc(208,96,48+i*11,"none",`stroke="#7fb2d9" stroke-width="3" class="son" style="animation-delay:${i*.35}s"`))+dr(20,104,190,14,"#23479a")+dc(56,94,10,"#c98d63")+dr(66,88,90,16,"#7fb2d9")+dr(0,180,360,20,"#9c9b95"),
 mater:()=>dr(0,0,360,200,"#f2a7c0")+rep(3,i=>dr(48+i*96,96,72,44,"#fff")+dc(66+i*96,100,11,["#f0c9a8","#8a5a3c","#c98d63"][i])+dr(76+i*96,98,36,22,["#f0b91e","#4fae88","#7fb2d9"][i])+dr(52+i*96,140,6,30,"#9c9b95")+dr(110+i*96,140,6,30,"#9c9b95"))+dc(312,40,20,"#fff",'class="a1sol"')+dr(0,170,360,30,"#c2409a"),
 vieux:()=>aube("#8fa3c4","#5b6d94")+dr(90,50,180,116,"#a35a18")+dp("M80 52L180 12 280 52z","#6b3a0d")+rep(8,i=>dr(104+(i%4)*42,66+(i/4|0)*46,22,30,i%3?"#17264f":"#f0b91e"))+dl("M200 52l-14 34 18 22-12 40","#262624",3)+dr(284,96,64,40,"#fff")+dt(292,121,"1932","#c22d25",20)+rep(6,i=>dl(`M${120+i*26} 100v14`,"#7fb2d9",3,`class="a1chute" style="animation-duration:1.4s;animation-delay:${-i*.3}s"`)),
@@ -4447,6 +4457,23 @@ function special(){ // un rendez-vous entre deux mois
   if(n>1)return m("",SCF.etape(2),"Objectif atteint",`${qui}. « Je ne le dis pas souvent, donc écoutez bien : c'est du bon travail. Choisissez. »`,J+`<div class="krc">${c.map(k=>`<button data-g="spr:${k}"><strong>${M.RCP[k][0]}</strong><span>${M.RCP[k][1]}</span></button>`).join("")}</div>`);
   if(n)return m("",SCF.etape(1),"À moitié",`${qui}. « La moitié du chemin. Je ne vous félicite pas, et je ne vous retiens pas. »`,J+ok("Retourner travailler"));
   return m("",SCF.etape(0),"Avertissement",`${qui}. « C'est écrit, et c'est dans votre dossier. Au prochain, vous videz votre bureau. » Elle retire deux postes au tableau des emplois.`,J+ok("Sortir sans claquer la porte"),"#8f1f19")}
+/* les aléas du mois, en bande */
+const mer=(y,c="#3566cc")=>`<g class="a1vent">${dp(`M-30 ${y}q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0V120H-30z`,c)}</g>`,pt=(k,x,s=.42)=>fig(k,x,104,s,0,"neutre");
+const SAL={
+fete:()=>dr(0,0,360,90,"#152a63")+rep(7,i=>dc(30+i*50,26+(i%3)*12,9+i%3*4,["#f0b91e","#c22d25","#7fb2d9","#4fae88"][i%4],`class="neon" style="animation-delay:${i*.3}s"`))+mer(72)+rep(3,i=>dp(`M${60+i*110} 72h40l-7 11h-26z`,["#c22d25","#fff","#f0b91e"][i])),
+bus:()=>dr(0,0,360,90,"#cfe0ee")+dr(0,70,360,20,"#55554f")+dr(96,22,150,46,"#197754")+rep(5,i=>dr(104+i*28,30,21,16,"#17264f"))+dc(126,70,9,"#262624")+dc(216,70,9,"#262624")+dl("M80 78L266 14","#c22d25",7)+["ines","patrice"].map((k,i)=>pt(k,296+i*34)).join(""),
+poches:()=>dr(0,0,360,90,"#dfe3ea")+rep(6,i=>dl(`M${40+i*56} 0v14`,"#9c9b95",3)+dr(28+i*56,14,24,38,i<2?"#7fb2d9":"#fff",'stroke="#9c9b95" stroke-width="2"')+dl(`M${40+i*56} 52v30`,"#9c9b95",2)),
+gaz:()=>dr(0,0,360,90,"#262624")+rep(5,i=>`<g transform="translate(${50+i*66} 84)" class="flamme">${dp("M-14 0C-18-26-4-34-4-60 12-38 18-18 14 0z",i%2?"#3566cc":"#e0752d")}</g>`),
+don:()=>dr(0,0,360,90,"#7fb2d9")+mer(66)+dp("M200 66h130l-14 18h-104z","#c22d25")+dr(230,40,66,26,"#fff")+dr(248,22,14,18,"#262624")+dr(50,34,74,38,"#fff")+dt(62,60,"35 k€","#197754",19),
+panne:()=>dr(0,0,360,90,"#dfe3ea")+dc(180,48,38,"#fff")+dc(180,48,19,"#262624")+dl("M154 22L206 74M206 22L154 74","#c22d25",7)+rep(3,i=>dc(212+i*13,16-i*3,5+i*2,"#9c9b95",'class="a1fumee"')),
+gastro:()=>dr(0,0,360,90,"#4fae88")+rep(5,i=>dr(26+i*66,24,46,66,"#fff")+dc(62+i*66,58,3,"#262624")+dr(38+i*66,36,22,9,i<4?"#c22d25":"#197754")),
+clinique:()=>dr(0,0,360,90,"#f2c9a7")+dr(110,16,140,74,"#fff")+dr(110,16,140,13,"#6a3f9c")+dr(158,50,44,40,"#cfe0ee")+dr(140,38,80,16,"#c22d25")+dt(157,51,"FERMÉ","#fff",13),
+ecole:()=>dr(0,0,360,90,"#f0b91e")+["ines","kevin","yanis","samira"].map((k,i)=>pt(k,60+i*80,.5)+dp(`M${42+i*80} 34l18-9 18 9-18 9z`,"#262624")).join(""),
+inspec:()=>dr(0,0,360,90,"#8fa3c4")+dr(64,14,84,70,"#fff")+rep(5,i=>dr(74,24+i*11,[60,46,54,38,50][i],5,i==2?"#c22d25":"#9c9b95"))+dc(236,42,27,"#cfe0ee",'stroke="#262624" stroke-width="7"')+dl("M256 62l24 24","#262624",9),
+ehpad:()=>dr(0,0,360,90,"#cfe6da")+dr(0,74,360,16,"#4fae88")+["marthe","francoise","patrice"].map((k,i)=>pt(k,150+i*50)+dr(166+i*50,72,14,16,"#8a4b12")).join("")+dr(28,24,80,50,"#fff")+dp("M20 26l48-20 48 20z","#c22d25"),
+rattrap:()=>dr(0,0,360,90,"#c22d25")+`<g transform="rotate(-6 180 45)">${dr(110,12,140,66,"#fff")}${dt(126,52,"−28 000","#c22d25",26)}</g>`,
+medecins:()=>aube("#f2a7c0","#4fae88")+rep(3,i=>dr(60+i*90,52,46,5,"#8a4b12")+dr(66+i*90,57,4,16,"#44443f")+dr(98+i*90,57,4,16,"#44443f"))+dr(0,72,360,18,"#4fae88")+["bernard","patrice","roche"].map((k,i)=>fig(k,82+i*90,86,.38,0,"gai")).join(""),
+reportage:()=>dr(0,0,360,90,"#152a63")+dr(60,28,54,34,"#262624")+dc(126,45,13,"#7fb2d9",'stroke="#262624" stroke-width="6"')+dc(70,20,10,"#262624")+dc(96,20,10,"#262624")+dc(66,36,4,"#c22d25",'class="led"')+dp("M140 45L300 6v80z","#f0b91e",'opacity=".3"')+pt("samira",250,.52)};
 /* un grand dossier est tranché : on applique, puis on dit ce que ça change */
 function tranche(i){const id=N.sp[0][1],D=A1N.DOS[id],c=D.c[i];mesure(c[0],()=>appl(A1N.dure(N,c[2]),"med"),"med");(N.dch??=[]).push([id,i]);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("page");ecr="sp";
   pose(nbs(`<div class="kal ksp" style="--c:#152a63;--t:#fff"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCF[id]()}</svg><div class="ktx"><h1>${c[0]}</h1><p class="kgr">${c[1]}.</p><span class="a1et">${r.d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join("")||"<i>Les effets viendront avec le temps</i>"}</span><button class="kgo" data-g="spn">Continuer</button></div></div>`),"nu k");scrollTo(0,0);return true}
@@ -4564,7 +4591,7 @@ function clic(e){
   scrollTo(0,0);
 }
 const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
-return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,scenes:SCK,fins:SCF,special,bilan2:bilanL};
+return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,scenes:SCK,fins:SCF,alea:SAL,special,bilan2:bilanL};
 })();
 
 /* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
@@ -4593,7 +4620,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="53ec1112";$("version").textContent="Version "+VERSION+".";
+const VERSION="59959151";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
