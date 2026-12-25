@@ -404,6 +404,41 @@ body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
 .kob{background:#fff;color:#262624;padding:12px 14px}
 .kob strong{font:800 20px/1.15 Jost,sans-serif}
 .kob p{margin:4px 0 0;font-weight:600;font-size:16px;line-height:1.3}
+.a1hem{display:block;width:100%;max-height:230px}
+.a1hn{font:800 34px Jost,sans-serif;fill:var(--fer)}
+.a1ht{font:600 13px "Nunito Sans",sans-serif;fill:var(--fer)}
+.a1pt{font:700 15px "Nunito Sans",sans-serif;fill:#262624}
+.a1cp{display:grid;gap:5px}
+.a1cp>div{background:var(--clair);display:grid;grid-template-columns:54px 1fr auto;gap:0 12px;align-items:center;padding-right:12px}
+.a1cp>div>i{align-self:stretch;display:grid;place-items:center;color:#fff;font:800 24px Jost,sans-serif;min-height:74px}
+.a1cp>div>div{padding:8px 0}
+.a1cp p{margin:2px 0 6px;font-size:14.5px;line-height:1.25}
+.a1cp strong,.a1po strong{display:block;font:800 18px/1.15 Jost,sans-serif}
+.a1cp .a1et{grid-column:2/-1;padding-bottom:9px}
+.a1po{display:grid;gap:5px}
+.a1po>button{border:0;padding:0;background:var(--clair);color:var(--fer);display:grid;grid-template-columns:82px 1fr;gap:12px;text-align:left;font-size:15px;line-height:1.3}
+.a1po>button>span{padding:9px 8px 9px 0}
+.a1po svg{width:82px;height:100%;min-height:80px}
+.a1po .a1et{margin-top:5px}
+.a1po .va{background:#c22d25;color:#fff;padding:12px 14px}
+.a1po .va p{margin:3px 0 0}
+.a1tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px;margin-top:5px}
+.a1tr button{border:0;padding:0;background:var(--clair);color:var(--fer);min-width:0}
+.a1tr svg{display:block;width:100%}
+.a1tr b{display:block;font-size:13px;line-height:1.1;padding:5px 1px 7px;overflow:hidden;text-overflow:ellipsis}
+.a1tr .va{background:#c22d25;color:#fff}
+.a1rt{border:0;background:var(--fer);color:var(--craie);min-height:44px;padding:0 16px;font-weight:700;font-size:16px;margin-bottom:6px}
+.a1ca{background:var(--clair)}
+.a1ca>svg{display:block;width:100%;height:auto;max-height:300px}
+.a1cn{background:var(--c);color:var(--t);padding:12px 14px}
+.a1cn h2{font:800 30px/1 Jost,sans-serif;margin:0}
+.a1cn p{margin:6px 0 0;font-weight:600}
+.a1ca blockquote{margin:0;padding:14px;font:700 20px/1.25 Jost,sans-serif;background:#fff;color:#262624}
+.a1ca dl{margin:0;padding:4px 14px 12px}
+.a1ca dl>div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;line-height:1.35}
+.a1ca dt{font-weight:700}
+.a1ca dd{margin:0}
+.a1ca .a1act{padding:0 6px 6px}
 .fneige{animation:fneige 3.4s linear infinite}
 @keyframes fneige{to{transform:translate(-8px,82px)}}
 @keyframes ftrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -3525,12 +3560,252 @@ soleil:{t:"Le toit",s:"Une entreprise veut couvrir le toit de panneaux solaires.
 helico:{t:"Une piste pour l'hélicoptère",s:"Le SAMU cherche où poser. Votre parking est au bon endroit. Les voitures du personnel aussi.",c:[["Construire la piste","30 000 €. Plus de blessés graves, plus d'opérations","K-30 z.urg+4 z.blo+9 P+3 R+5"],["Une piste, et un parking plus loin","65 000 €. Personne n'est fâché","K-65 z.urg+4 z.blo+9 P+3 R+5 E+3"],["Garder le parking","Nadia Ferhat vous offre un café","D+5 R-6 P-2"]]},
 prison:{t:"Quatre lits derrière une grille",s:"Le ministère cherche un hôpital pour soigner des détenus. Il paie bien. Il pose aussi une grille.",c:[["Accepter","8 000 € par semaine. Quatre lits de médecine en moins, et des équipes à former","z.k+8 cap.med-4 E-4 D-3"],["Accepter, avec des soignants volontaires","5 000 € par semaine. Mieux préparé","z.k+5 cap.med-4 J+3 E+1"],["Refuser","Le ministère s'en souviendra","J-2 V-5"]]},
 eau:{t:"Le vieux réseau d'eau",s:"L'analyse est mauvaise. Pas dangereuse, pas encore. Les tuyaux ont soixante ans.",c:[["Tout refaire","90 000 €. Le problème disparaît","K-90 P+5 J+7"],["Des filtres partout","20 000 €, puis 3 000 € par semaine","K-20 z.k-3 P+2 J+2"],["Refaire une analyse","On gagne un mois. Le résultat, lui, ne change pas","J-8 P-5"]]},
+fantome:{t:"Le service fantôme",s:"Un service de douze lits existe dans les comptes depuis 1994. Il a un budget, une cadre et d'excellents résultats. Personne ne l'a jamais trouvé dans le bâtiment.",c:[["Le fermer","30 000 € récupérés. Sa cadre part en retraite. Elle n'était jamais venue","K+30 J+4"],["Lui donner de vrais malades","Huit lits de plus en gériatrie. Il faut maintenant de vrais agents","K-20 cap.ger+8 pos+4 P+3"],["Ne rien dire","2 000 € par semaine en plus, tant que personne ne compte les lits","z.k+2 J-7"]]},
+bocaux:{t:"Les bocaux du sous-sol",s:"Sous l'hôpital, on a trouvé quatre cents bocaux de 1890. Certains ont encore leur étiquette. L'un d'eux vous ressemble.",c:[["Ouvrir un musée","45 000 €. Puis 2 000 € d'entrées par semaine. Les écoles viennent, et reviennent pâles","K-45 z.k+2 D+4 E+2"],["Les confier à la faculté","8 000 € et trois camions. Le chauffeur a demandé à changer de métier","K-8 J+4"],["Refermer la porte","L'agente qui avait la clé a démissionné. Les bocaux, non","E-3 o-1"]]},
+champagne:{t:"La clinique d'en face",s:"Elle offre le champagne après chaque opération du genou. Vos malades boitent toujours, mais ils boitent vers elle.",c:[["Moderniser le bloc","60 000 €. 8 % d'opérations en plus","K-60 z.blo+8 R+5"],["S'associer avec elle","4 000 € par semaine. Elle garde les genoux, vous gardez le reste du corps","z.k+4 z.blo-5 D-4"],["Offrir du cidre","5 000 €. Deux malades reviennent, dont un pour le foie","K-5 z.blo+2 P-1"]]},
+puree:{t:"Les inspecteurs dorment ici",s:"Trois inspecteurs s'installent pour une semaine. L'un d'eux a goûté la purée. Il écrit depuis quatre heures.",c:[["Tout leur montrer","Onze défauts trouvés, neuf corrigés. Les deux autres sont à la direction","J+7 P+3 E-3"],["Repeindre les couloirs la nuit","15 000 €. Un inspecteur est resté collé au mur","K-15 P+1 J-4"],["Changer la purée","1 000 € par semaine. Des résidents découvrent qu'ils avaient encore faim","K-6 z.k-1 P+3 E+2"]]},
 nuits:{t:"Les nuits à vingt lits",s:"Une aide-soignante a écrit au préfet : la nuit, elle est seule pour quarante résidents. Il a lu la lettre.",c:[["Doubler toutes les nuits","8 postes de plus à remplir, et 6 000 € par semaine","pos+8 z.k-6 P+8 E+6 J+6"],["Une équipe volante","3 000 € par semaine. Deux agents pour tout le bâtiment","z.k-3 P+3 E+2"],["Répondre au préfet","Une lettre de quatre pages, très bien écrite","J-6 E-6 D-4"]]}};
 /* effets qui durent : z.k (milliers d'euros par semaine), z.urg… (pour cent), cap.med (lits), pos (postes), emp (emprunt) */
-function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^fil\.(\w+)\+(\d+)$/))N.fil.push({id:m[1],m:N.mo+ +m[2]-1});else if(m=z.match(/^gel\+(\d+)$/))N.gelm=N.mo+ +m[1]-1;else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
+function dure(N,e){const r=[];N.per??={};N.cap2??={};for(const z of (e||"").split(" ").filter(Boolean)){let m;if(m=z.match(/^m\.(\w)([+-]\d+)$/)){(N.mens??={})[m[1]]=(N.mens[m[1]]||0)+ +m[2];continue}if(m=z.match(/^c\.(\w+?)([+-]\d+)$/)){A1P.camp(N,m[1],+m[2]);continue}if(m=z.match(/^z\.(\w+?)([+-]\d+)$/))N.per[m[1]]=(N.per[m[1]]||0)+ +m[2];else if(m=z.match(/^cap\.(\w+?)([+-]\d+)$/))N.cap2[m[1]]=(N.cap2[m[1]]||0)+ +m[2];else if(m=z.match(/^pos([+-]\d+)$/))N.tper=Math.max(120,N.tper+ +m[1]);else if(m=z.match(/^fil\.(\w+)\+(\d+)$/))N.fil.push({id:m[1],m:N.mo+ +m[2]-1});else if(m=z.match(/^gel\+(\d+)$/))N.gelm=N.mo+ +m[1]-1;else if(m=z.match(/^emp\+(\d+)$/)){N.emp.push({k:+m[1]/44,f:N.w+104})}else r.push(z)}return r.join(" ")}
 return{STY,ADJ,adj,maxA,FIL,DOS,dure};
 })();
 
+/* Huit agents, leur histoire en plusieurs épisodes, et le règlement de l'hôpital. Textes et règles, sans dessin.
+   Un choix : [réponse, actions, effets, ce qui arrive ensuite, épisode suivant, mois d'attente, ce qu'on en dira au bilan].
+   Effets : comme les événements, plus z.… pour ce qui dure et m.… pour ce qui revient chaque mois. */
+const A1G=(()=>{
+const AG={ // [nom, métier, service, quand ça va, quand c'est dur]
+gwen:["Gwenola Bizien","aide-soignante de nuit","ger","La 12 respire mal. La 14 fait semblant.","J'ai compté mes jours. Puis mes doigts."],
+dylan:["Dylan Perrot","aide-soignant débutant","ger","J'ai une idée. N'ayez pas peur.","Le bac était étiqueté « divers »."],
+fabrice:["Fabrice Lamouche","infirmier des urgences","urg","Aujourd'hui, personne n'est tombé sur rien.","S'il parle, c'est qu'il peut attendre."],
+gaspard:["Gaspard Lenormand","interne","urg","J'ai dormi. Je ne me souviens plus où.","Bonjour, monsieur le distributeur."],
+hortense:["Hortense Vauquelin","anesthésiste","blo","Comptez jusqu'à dix. Personne n'y arrive.","Je bâille. C'est mauvais pour les affaires."],
+moussa:["Moussa Diarra","infirmier de médecine","med","Oui, bien sûr. Vous vouliez quoi ?","J'ai dit oui à trois plannings."],
+yvette:["Yvette Corlay","standardiste","med","Ne quittez pas. Personne ne quitte.","J'ai mis la préfète en attente. Elle tient bon."],
+edmond:["Edmond Kervella","agent de la chambre mortuaire","med","Aucune réclamation aujourd'hui.","Je fais des heures. Eux non."]};
+const EP={
+gwen1:{t:"Gwenola ne se trompe jamais. Quand elle ouvre la fenêtre d'une chambre, on prévient la famille dans la journée. Hier, elle a ouvert celle de Victor Salins.",c:[
+ ["Suivre ses avis pour prévenir les familles",1,"P+4 D+2","Les familles arrivent à temps. Personne n'ose écrire dans le dossier comment on savait.","gwen3",2],
+ ["Lui demander d'arrêter avec les fenêtres",0,"E-1 V+2","Elle a refermé. Victor Salins a quand même fait son testament.","gwen2",2],
+ ["Fermer toutes les fenêtres à clé",0,"K-4 J+1 E-2","On étouffe. La mort, elle, passe par la porte.","gwen2",2]]},
+gwen2:{t:"Plus que 214 nuits avant la retraite. Gwenola les tricote. L'écharpe fait le tour du service, et elle retient déjà un résident.",c:[
+ ["La nommer tutrice des nuits",1,"E+4 us-3","Elle forme trois jeunes. Première leçon : se taire. Deuxième leçon : s'asseoir.","gwen4",3],
+ ["Lui demander de rester un an de plus",0,"K-5 E-3 o+1","Elle accepte. Elle défait un mètre d'écharpe devant vous, sans vous quitter des yeux.","gwen5",3],
+ ["Confisquer l'écharpe",0,"J+2 E-4 D-1","L'écharpe est au coffre. Le résident est à la gare.","gwen5",3]]},
+gwen3:{t:"Une famille veut offrir une voiture à Gwenola. Elle a tenu la main du père toute la nuit. Elle n'a pas le permis.",c:[
+ ["Refuser la voiture, afficher la lettre",0,"J+2 E+3 D+1","La lettre est dans le couloir. Trois agents l'ont prise en photo. Un quatrième a corrigé les fautes.","gwen4",3],
+ ["Proposer plutôt un don au service",1,"K+9 P+1 E+2","Le service a un fauteuil neuf. Gwenola y dort de 4 h 10 à 4 h 25.","gwen4",3]]},
+gwen4:{t:"Dernière nuit de Gwenola. Elle fait le tour des chambres et ouvre toutes les fenêtres, une par une. Plus personne ne dort.",c:[
+ ["Faire le tour avec elle",1,"E+5 P+2 us-3","Au matin, tout le monde est vivant. « C'était pour aérer », dit-elle.",null,0,"À la retraite. Elle envoie une carte par mois, avec un prénom et une date. On vérifie."],
+ ["Organiser un pot surprise",0,"K-2 E+4","Elle avait prévu la surprise. Elle avait aussi prévu le nombre de parts.",null,0,"À la retraite. Elle avait prévu la date."]]},
+gwen5:{t:"Gwenola s'est endormie debout contre un chariot. Le chariot a roulé. On l'a retrouvée en radiologie, toujours debout. On lui a fait un cliché.",c:[
+ ["La renvoyer chez elle, payée",0,"K-4 E+3 D+2","Elle a dormi dix-neuf heures. Son chat avait prévenu les pompiers.",null,0,"En repos, enfin. Son cliché est affiché en radiologie."],
+ ["Acheter des freins pour les chariots",0,"K-3 E-4 o-1","Elle a démissionné. Les freins sont excellents.",null,0,"Partie. Les freins, eux, sont restés."]]},
+dylan1:{t:"Premier jour de Dylan. Il a lavé les dentiers du service. Tous. Ensemble. Dans le même bac.",c:[
+ ["Organiser une séance d'essayage",1,"P+1 E+3","Quatre heures d'essayage. Deux résidents ont préféré garder celui du voisin.","dylan2",2],
+ ["Racheter dix-huit dentiers",0,"K-11 P+1","Dix-huit dentiers neufs. Les anciens sont dans un tiroir. Ils sourient.","dylan2",2],
+ ["Lui retirer la clé de la salle de bains",0,"E-2","Il a trouvé celle de la réserve. Il range par couleur.","dylan3",2]]},
+dylan2:{t:"Dylan filme les résidents pour remonter le moral du pays. Rose, 99 ans, a deux millions d'abonnés. Elle demande un agent.",c:[
+ ["Encadrer le compte, avec accord écrit",1,"J+2 D+2 K+8","Une marque de soupe paie un minibus. Rose exige une loge.","dylan4",3],
+ ["Tout supprimer",0,"J+2 E-3 D-2","Le compte est fermé. Rose a commencé une grève de la purée.","dylan4",3],
+ ["Laisser faire",0,"E+2 J-4","Un résident a été reconnu par sa femme. Il était censé être mort en 2009.","dylan3",2]]},
+dylan3:{t:"Dylan a trouvé qu'un résident dormait trop bien. Il lui a mis une étiquette. Edmond est monté le chercher. Le résident s'est réveillé dans l'ascenseur.",c:[
+ ["Refaire toute la procédure",1,"J+3 P+3","Désormais, on vérifie deux fois. Le résident a gardé l'étiquette, pour ses petits-enfants.","dylan4",3],
+ ["Offrir des chocolats au résident",0,"K-1 J-4 P-1","Il a demandé le remboursement du trajet.","dylan4",3]]},
+dylan4:{t:"Dylan veut devenir infirmier. Dans sa lettre, il cite « gestion de crise » en première compétence. Il précise : « les miennes ».",c:[
+ ["Payer ses études",0,"K-12 E+4 D+2","Il a eu 17 en hygiène. Le jury connaissait l'histoire du bac.",null,0,"À l'école d'infirmiers. Premier en hygiène, pour des raisons historiques."],
+ ["Le garder encore un an",0,"E-1 P+1","Il a compris. Pour se consoler, il a lavé les lunettes. Toutes ensemble.",null,0,"Toujours en gériatrie. Les lunettes sont dans un bac."]]},
+fabrice1:{t:"Fabrice tient un tableau des objets retirés aux malades. La colonne « tombé dessus par hasard » est pleine depuis mardi.",c:[
+ ["Effacer le tableau",0,"J+2 E-3","Il le connaissait par cœur.","fabrice2",2],
+ ["Demander une version anonyme",0,"E+2","La version anonyme fait douze pages, avec un index et des croquis.","fabrice3",2],
+ ["L'exposer aux portes ouvertes",0,"D+2 J-4 E+3","Record de visiteurs. Un homme a reconnu son ampoule.","fabrice3",2]]},
+fabrice2:{t:"Fabrice a créé trois files : « mort dans l'heure », « mort dans la journée », « mal au doigt ». La pancarte est très lisible.",c:[
+ ["Garder les files, changer la pancarte",1,"P+4 z.urg-2 J+1","L'attente baisse d'une heure. Seuls les doigts se plaignent.","fabrice4",3],
+ ["Tout retirer",0,"P-1 E-3","La pancarte est partie. L'ordre aussi.","fabrice5",3]]},
+fabrice3:{t:"Quatre ans sans vacances. Fabrice dit que la mer ressemble aux urgences : c'est plein, et ça rejette des gens.",c:[
+ ["Le mettre en congé d'office",0,"E+3 us-4 K-3","Il a tenu trois jours. Il a réanimé un serveur, puis l'addition.","fabrice4",3],
+ ["Ne pas insister",0,"us+3 E-2","Il a souri. L'équipe a appelé un médecin.","fabrice5",3]]},
+fabrice4:{t:"Une malade a écrit à Fabrice pour le remercier. Il vous tend la lettre comme un résultat d'analyse : « C'est grave ? »",c:[
+ ["Lui dire que c'est bénin",0,"E+4 D+1","Il l'a rangée dans son casier, derrière une grille et deux cadenas.",null,0,"Toujours aux urgences. Il a reçu une lettre. Il nie."],
+ ["La publier dans le journal interne",0,"D+3 E+1","Il ne vous parle plus. Il a gardé onze exemplaires.",null,0,"Toujours aux urgences, vexé, avec onze exemplaires."]]},
+fabrice5:{t:"La lettre de démission de Fabrice tient en une ligne : « Heure du départ : 7 h 02. » Il l'a remplie comme un certificat de décès.",c:[
+ ["Lui proposer un poste de formateur",1,"E+3 P+2 O+2","Son premier cours s'intitule « Respirer, une option ». Il est complet.",null,0,"Formateur. Ses élèves ont peur, et retiennent tout."],
+ ["Signer",0,"o-1 E-3","Il a laissé son tableau. La dernière ligne, c'est vous. Tombé dessus par hasard.",null,0,"Parti à 7 h 02. Vous êtes sur son tableau."]]},
+gaspard1:{t:"Trentième heure de garde pour Gaspard, interne. Il vient d'ausculter le distributeur de boissons. Il l'a trouvé froid.",c:[
+ ["L'envoyer dormir et le remplacer",0,"K-5 J+2 P+2","Il a dormi quatorze heures. Le distributeur va mieux aussi.","gaspard2",2],
+ ["Lui offrir un café",0,"J-3 E-1","Il a prescrit le café. Matin, midi et soir, pendant les repas.","gaspard3",2]]},
+gaspard2:{t:"Reposé, Gaspard a relu ses ordonnances du mois. Il en a corrigé neuf. Huit malades vont très bien.",c:[
+ ["Déclarer les neuf erreurs",1,"J+4 P+2","La neuvième malade allait bien aussi. Elle était partie danser. Personne n'avait demandé.","gaspard4",3],
+ ["Ne rien dire",0,"J-5","Il dort de nouveau très mal. Le distributeur l'a remarqué.","gaspard3",2]]},
+gaspard3:{t:"Gaspard s'est endormi en pleine consultation. Le malade lui a posé sa veste sur les épaules, puis il a pris les deux appels suivants.",c:[
+ ["Limiter les gardes à 24 heures",0,"z.k-1 J+4 us-3","Le malade a laissé un avis : « Service calme. Je reviendrai. » Il est revenu.","gaspard4",3],
+ ["Installer un lit de camp",0,"K-2 J-2 E+1","Le lit est occupé depuis ce matin. Par un cadre.","gaspard4",3]]},
+gaspard4:{t:"Fin de stage. Gaspard doit choisir où exercer. Il a fait deux colonnes. Dans les défauts d'ici, il a écrit « tout », puis il l'a barré.",c:[
+ ["Lui proposer un poste, avec moins de nuits",1,"R+3 P+2 o+1","Il reste. Il a demandé le bureau à côté du distributeur.",null,0,"Médecin aux urgences. Il dort parfois chez lui."],
+ ["Lui souhaiter bonne chance",0,"R-2","Il est dermatologue sur la Côte. Il envoie des photos de grains de beauté.",null,0,"Dermatologue au soleil. Rien d'urgent, jamais."]]},
+hortense1:{t:"Le docteur Vauquelin endort ses malades en leur lisant le règlement intérieur. Elle utilise deux fois moins de produit.",c:[
+ ["Publier sa méthode",1,"P+3 K+6 R+2","Un congrès l'a invitée. Personne n'a entendu la fin.","hortense2",3],
+ ["Lui rappeler le protocole",0,"J+2 R-3","Elle vous l'a lu à voix haute. Vous vous êtes réveillé à 17 heures.","hortense3",2]]},
+hortense2:{t:"La clinique lui offre le double. Elle a demandé un temps de réflexion. Au bloc. Au milieu d'une opération.",c:[
+ ["Lui laisser un vendredi sur deux",0,"z.blo-2 R+5 E+1","Elle reste. Le vendredi, elle élève des abeilles. Elles dorment.","hortense4",3],
+ ["Payer autant que la clinique",0,"z.k-2 R+3 D-3","Elle reste. Le montant est affiché au vestiaire avant midi.","hortense4",3],
+ ["La laisser partir",0,"z.blo-7 R-3 o-1","Elle est partie. Le malade en cours a demandé qui le réveillait.",null,0,"À la clinique. Tout le monde y dort très bien."]]},
+hortense3:{t:"Un malade s'est réveillé pendant son opération. Il a donné son avis au chirurgien. Le chirurgien l'a suivi.",c:[
+ ["Tout déclarer, et changer la machine",1,"K-9 J+3 P+2","Le malade a reçu des excuses et une proposition d'embauche.","hortense4",3],
+ ["Lui parler d'un rêve",0,"J-5 P-2","Il chante la chanson qui passait à la radio. Son avocat fait les chœurs.","hortense4",3]]},
+hortense4:{t:"Le docteur Vauquelin veut ouvrir une salle de sieste pour le personnel. Elle propose de l'animer. Avec le règlement intérieur.",c:[
+ ["Ouvrir la salle",0,"K-8 E+5 us-4","Douze minutes de sieste par jour. Un cadre y est depuis mercredi. On le tourne.",null,0,"Au bloc, et à la sieste de 13 heures. C'est complet."],
+ ["Refuser",0,"R-3 E-2","Elle comprend. Elle assistera désormais à toutes vos réunions.",null,0,"Au bloc, et dans toutes vos réunions."]]},
+moussa1:{t:"Moussa dit oui à tout. Cette semaine, il a accepté onze remplacements, la trésorerie de l'amicale et un chien.",c:[
+ ["Lui apprendre à dire non",1,"E+2 us-2","Il s'entraîne. Il vous a dit non, puis s'est excusé pendant vingt minutes.","moussa2",2],
+ ["Lui confier un douzième remplacement",0,"us+2 E-2","Il a dit oui. Il a aussi dit oui à son voisin, sans savoir pourquoi.","moussa3",2]]},
+moussa2:{t:"Moussa a dit non à un chirurgien. Le couloir a applaudi. Le chirurgien réclame une sanction, et un verre d'eau.",c:[
+ ["Soutenir Moussa",0,"E+5 D+3 R-4","Le chirurgien a eu l'eau.","moussa4",3],
+ ["Couper la poire en deux",0,"R+1 E-3","Moussa garde la moitié de son non. Le chirurgien a la carafe.","moussa4",3]]},
+moussa3:{t:"Le chien vit maintenant au troisième étage. Il fait les visites avec Moussa. C'est le seul à les finir à l'heure.",c:[
+ ["Créer un poste de chien visiteur",0,"K-3 P+3 E+3","Badge, contrat, visite d'embauche. Il a mordu le médecin du travail. Apte.","moussa4",3],
+ ["Appliquer le règlement",0,"J+2 E-5","Le chien est parti. Trois malades ont signé leur sortie pour le suivre.","moussa4",3]]},
+moussa4:{t:"Les agents veulent que Moussa les représente. Il a dit oui avant la fin de la question.",c:[
+ ["L'encourager",0,"D+4 E+2","Première réunion : il vous a remercié d'exister. Nadia Ferhat lui a repris le micro.",null,0,"Représentant du personnel. Il s'excuse avant chaque revendication."],
+ ["Lui proposer un poste de cadre",1,"O+4 E+2 us-2","Il fait les plannings en demandant à chacun. Cela prend trois semaines. Personne ne se plaint.",null,0,"Cadre. Ses plannings commencent par « si ça ne vous dérange pas »."]]},
+yvette1:{t:"Yvette tient le standard depuis 1987. Elle reconnaît les familles à leur respiration. Un vendeur vous propose un répondeur.",c:[
+ ["Garder Yvette",0,"D+2 z.k-1 P+1","Le vendeur a rappelé pour insister. Elle l'a mis en attente. Il y est encore.","yvette2",2],
+ ["Installer le répondeur",0,"K-6 z.k+2 D-3","« Si vous êtes décédé, tapez 4. » Le vendeur parle d'une erreur de traduction.","yvette3",2]]},
+yvette2:{t:"Yvette sait tout. Qui divorce, qui postule ailleurs, et que vous avez annulé trois fois le dentiste.",c:[
+ ["Lui demander qui veut partir",0,"D-1 us-2 E+2","Elle vous a donné quatre noms, dont le vôtre.","yvette4",3],
+ ["Ne surtout rien demander",0,"J+2","Elle vous l'a dit quand même. Et pour le dentiste, c'est mardi, 9 heures.","yvette4",3]]},
+yvette3:{t:"Le répondeur a appelé les familles de 2019 pour confirmer les rendez-vous de leurs proches. Certains rendez-vous dataient d'avant l'enterrement.",c:[
+ ["Rappeler Yvette, et s'excuser",0,"K-4 D+4 P+2","Elle revient lundi. Elle avait gardé les clés, et votre numéro personnel.","yvette4",3],
+ ["Mettre à jour le logiciel",0,"K-8 D-4","Nouvelle version : « Si vous êtes toujours décédé, tapez 4. »","yvette4",3]]},
+yvette4:{t:"Un homme appelait chaque soir pour parler à sa femme. Elle est morte en mars. Yvette continue de décrocher à 20 heures. Elle lui raconte la météo du service.",c:[
+ ["Bloquer sa ligne à 20 heures, chaque soir",0,"E+4 D+3","Personne ne la dérange. Le ciel est toujours dégagé au troisième.",null,0,"Au standard. Indisponible à 20 heures."],
+ ["Lui offrir un vrai fauteuil",0,"K-1 E+4","Le premier depuis 1987. L'ancien est devant votre bureau. Il grince quand vous mentez.",null,0,"Au standard, bien assise."]]},
+edmond1:{t:"Edmond tient la chambre mortuaire. Aucune plainte, aucune attente, aucun usager mécontent. Il aimerait que quelqu'un le remarque.",c:[
+ ["Le citer en exemple en réunion",0,"E+2 D+1","« Un service calme, des usagers fidèles. » Il a encadré le compte rendu.","edmond2",2],
+ ["Descendre le voir",1,"E+2 D+2","Café, radio, plante verte. C'est la meilleure salle de pause de l'hôpital.","edmond2",2],
+ ["Lui retirer un collègue",0,"K+8 E-3","Il fait tout, tout seul. En bas, personne ne se plaint.","edmond3",2]]},
+edmond2:{t:"Des agents descendent déjeuner chez Edmond. Il fait frais, et on n'y est jamais dérangé. Il a mis une nappe.",c:[
+ ["Ouvrir une salle de pause à côté",0,"K-7 E+5 J+1","Elle s'appelle « Chez Edmond ». Il a fallu expliquer le panneau aux familles.","edmond4",3],
+ ["Interdire les repas",0,"J+3 E-4","Ils mangent debout dans l'escalier. Edmond déjeune seul, si l'on peut dire.","edmond4",3]]},
+edmond3:{t:"Edmond s'est trompé de tiroir, pour la première fois. Deux familles ont pleuré la mauvaise personne, très sincèrement.",c:[
+ ["Rendre le poste et recevoir les familles",1,"K-6 P+2 J+2","Les deux familles se sont revues. Elles passent Noël ensemble.","edmond4",3],
+ ["Envoyer une lettre d'excuses",0,"J-4 D-2 P-2","La lettre est partie à une troisième famille. Qui a eu très peur.","edmond4",3]]},
+edmond4:{t:"Edmond part à la retraite. En trente ans, pas un mot plus haut que l'autre avec ses usagers. Il demande une faveur : un pot, avec des vivants.",c:[
+ ["Venir, et faire un discours",1,"E+5 D+2","Vous avez dit « paix à son âme ». Il a ri pour la première fois depuis 1996.",null,0,"À la retraite. Il a promis de ne pas revenir trop vite."],
+ ["Envoyer des fleurs",0,"K-1 E-3","Le fleuriste a livré une couronne. Edmond l'a trouvée bien faite.",null,0,"À la retraite, avec une couronne."]]}};
+const qui=id=>id.replace(/\d$/,"");
+/* l'épisode du mois : d'abord une suite attendue, sinon un nouvel agent */
+function mois(N){N.agf??=[];N.agv??=[];if(N.mo<2||N.mo>12)return null;const d=N.agf.find(f=>f.m<=N.mo);if(d){N.agf.splice(N.agf.indexOf(d),1);return d.id}
+  const L=Object.keys(AG).filter(k=>!N.agv.includes(k));if(!L.length||N.agf.length>3)return null;const k=L[(N.cri[0].g*7+N.mo*13+N.agv.length*5)%L.length];N.agv.push(k);return k+"1"}
+function choix(N,id,i){const c=EP[id].c[i];if(c[4])(N.agf??=[]).push({id:c[4],m:N.mo+c[5]});else(N.age??={})[qui(id)]=c[6];return c}
+/* ---------- le règlement : une règle signée par trimestre, qui reste jusqu'à la fin */
+const RG={
+rappel:{t:"Les rappels sur repos",s:"Le téléphone sonne le dimanche. C'est l'hôpital. Le chien aboie avant même que ça sonne.",c:[
+ ["Interdire les rappels","Les agents dorment. Certains dimanches, il manque quelqu'un","D+3 m.D+1 m.E+2 m.P-2"],
+ ["Les payer double","3 000 € par semaine. On décroche plus vite","z.k-3 m.D+1 m.P+1"],
+ ["Continuer comme avant","Rien à payer. Les agents changent de numéro","m.E-2 m.D-1"]]},
+visite:{t:"Les heures de visite",s:"Une famille de quatorze personnes tient dans une chambre de neuf mètres carrés. Elle a apporté un réchaud.",c:[
+ ["Ouvert jour et nuit","Les malades vont mieux. Les équipes enjambent les cousins","D+2 m.P+3 m.E-2"],
+ ["De 14 à 18 heures","Les équipes respirent. Les familles font la queue","m.E+2 m.D-1"],
+ ["Une personne à la fois","Un minuteur est posé sur la table de nuit","J+2 m.E+2 m.P-2"]]},
+erreur:{t:"Les erreurs",s:"Officiellement, l'hôpital a fait deux erreurs l'an dernier. Officiellement.",c:[
+ ["Qui déclare une erreur n'est pas puni","212 déclarations le premier mois. Puis on corrige","P-2 J+3 m.P+3"],
+ ["Une erreur, un blâme","Zéro erreur déclarée. Le silence est total, surtout en salle de réveil","J+3 m.P-3 m.E-1"]]},
+parking:{t:"Le parking",s:"340 agents, 190 places, et un hérisson protégé qui en occupe deux.",c:[
+ ["Le rendre payant","3 000 € par semaine. Les pneus du directeur vieillissent mal","z.k+3 D-3 m.D-1"],
+ ["Gratuit, premier arrivé","Les gens arrivent à 5 heures. Certains dorment là","m.E-1 E+1"],
+ ["Tirer les places au sort","Une cérémonie chaque lundi. Le hérisson a encore gagné","m.E+1 J-2"]]},
+mail:{t:"Les messages du soir",s:"À 23 h 40, un cadre a répondu « bien reçu » à 412 personnes. 90 lui ont répondu.",c:[
+ ["Couper la messagerie à 19 heures","Le calme. Une fuite d'eau signalée à 19 h 02 est lue le lendemain","m.E+3 V-4 J-1"],
+ ["Exiger une réponse sous deux heures","Tout va plus vite, sauf le sommeil","z.k+2 m.E-3"]]},
+pot:{t:"Les pots de départ",s:"Trois départs cette semaine. Le mousseux a coûté plus cher que les pansements.",c:[
+ ["Un vrai pot à chaque départ","2 000 € par semaine. On part plus volontiers, mais fâché avec personne","z.k-2 m.E+2 m.D+1"],
+ ["Du jus de pomme, debout","Quinze minutes. Le discours en dure quatorze","J+1 m.E-1"],
+ ["Un seul pot par an, pour tout le monde","On fête aussi les morts, pour simplifier","z.k+1 m.D-1"]]},
+tenue:{t:"Les tenues",s:"Un malade a confié son testament à l'électricien. La blouse était blanche, il a demandé trois signatures.",c:[
+ ["Une couleur par métier","14 000 €. On sait enfin à qui l'on parle","K-14 m.P+2 J+2"],
+ ["Le même blanc pour tous","Égalité totale. L'électricien a opéré un orteil","m.D+1 m.P-2"]]},
+silence:{t:"Le silence la nuit",s:"À 3 heures du matin, on a mesuré 92 décibels en gériatrie. Autant qu'une tondeuse. Il y avait aussi une tondeuse.",c:[
+ ["Chaussons obligatoires","4 000 €. On n'entend plus venir personne. Cardiologie se plaint","K-4 m.P+2"],
+ ["Supprimer les alarmes en trop","Il en reste quatre utiles sur soixante. On espère les bonnes","m.E+2 J-2"],
+ ["Distribuer des bouchons d'oreilles","Aux malades. Puis aux équipes. Puis plus personne ne répond","K-1 m.E+1 m.P-2"]]}};
+const regle=N=>{if(![2,5,8,11].includes(N.mo))return null;const L=Object.keys(RG).filter(k=>!(N.reg||[]).some(r=>r[0]==k));return L.length?L[(N.cri[0].g*3+N.mo*17)%L.length]:null};
+return{AG,EP,qui,mois,choix,RG,regle}})();
+/* Tous les agents, un par un : identité, caractère, grade, poste, camp. Règles, sans dessin.
+   Un agent ordinaire est un numéro : tout ce qui le décrit se recalcule à partir de lui. Seuls les changements sont gardés (N.gx). */
+const A1P=(()=>{
+const bn=(x,a=0,b=100)=>Math.max(a,Math.min(b,x)),UK=["urg","med","ger","blo"];
+const FE="Lucie Aïcha Nolwenn Chantal Mei Soizic Fatima Brigitte Océane Rozenn Delphine Awa Monique Solène Karine Linh Josette Amandine Yasmina Gaëlle Véronique Mariama Élodie Simone Katell Nora Sandrine Agathe".split(" "),HO="Karim Loïc Bertrand Mamadou Erwan Didier Kenji Tristan Abdel Yannick Olivier Samuel Gildas Noé Franck Ousmane Ronan Christophe Basile Idriss Alban Serge Malo Farid Corentin Luc Armand Diego".split(" "),
+NO="Morvan Le Bris Benali Cariou Nguyen Le Guen Traoré Pichon Riou Haddad Lagadec Moreau Kerdoncuff Diallo Tanguy Costa Le Roux Bouvier Cloarec Amrani Jaouen Petit Floch Da Silva Guillou Sow Queffelec Lopez Hamon Rault Belkacem Coatmeur Roussel Mercier Seznec Konaté Bozec Lemoine Abiven Garcia Prigent Tan Goasguen Fournier Salaün Cissé Kermarrec Blanchard".replace(/(Le|Da) /g,"$1_").split(" ").map(x=>x.replace("_"," "));
+/* caractère : [nom, phrase, effet par mois quand il encadre, ce qu'il pense quand ça va, quand ça va mal] */
+const TR={
+organise:[["Organisé","Organisée"],"Range ses soucis par ordre alphabétique.",{us:-4,dette:-120},"Tout est à sa place. Même Didier.","J'ai perdu mon classeur des choses perdues."],
+doux:[["Bienveillant","Bienveillante"],"S'excuse auprès des portes.",{E:2,us:-2},"J'ai dit bonjour à tout le monde. Deux fois.","Je n'ose pas dire que je suis debout sur un pied."],
+tyran:[["Autoritaire","Autoritaire"],"Son ombre arrive avant tout le monde, et prend des notes.",{E:-3,P:2,dette:-60},"On m'obéit. C'est reposant.","Quelqu'un a souri dans le couloir. Je cherche qui."],
+soigneux:[["Méticuleux","Méticuleuse"],"Lave le savon.",{P:3},"J'ai recompté les compresses. Elles vont bien.","Il manque une compresse. Je ne dors plus. Le malade non plus."],
+drole:[["Drôle","Drôle"],"Raconte la même blague depuis 2011. Elle s'améliore.",{E:3,P:-1},"Un malade a ri. On surveille ses points de suture.","Même ma blague est en arrêt."],
+econome:[["Économe","Économe"],"Coupe les pansements en quatre.",{k:4,E:-1},"J'ai éteint la lumière. Il y avait des gens.","On gâche. J'ai vu un gant servir une seule fois."],
+bavard:[["Bavard","Bavarde"],"Annonce les divorces avant les intéressés.",{E:1,D:-2},"Vous ne devinerez jamais. Asseyez-vous.","Je ne dirai rien. Sauf si on me demande."],
+dormeur:[["Dormeur","Dormeuse"],"Déjà déclaré mort deux fois, pendant la pause.",{P:-2,us:2},"Je réfléchis les yeux fermés.","On m'a réveillé. Je vais le signaler."],
+ambitieux:[["Ambitieux","Ambitieuse"],"A déjà choisi la couleur des murs de votre bureau.",{P:2,D:-1},"Votre fauteuil est confortable. J'ai essayé.","Toujours pas promu. Je note les dates."],
+fidele:[["Fidèle","Fidèle"],"Était là avant le bâtiment.",{D:2},"Vous êtes mon neuvième directeur. Je les ai tous aimés, ou enterrés.","Le deuxième directeur était pire. Il est mort."],
+superst:[["Superstitieux","Superstitieuse"],"Refuse la chambre 13. Et la 12 bis, qui fait semblant.",{E:1,P:-1},"Personne n'a dit le mot « calme ». Tout va bien.","Quelqu'un a dit que c'était calme. Fuyez."],
+casse:[["Casse-cou","Casse-cou"],"A déjà été hospitalisé dans chacun des quatre services.",{E:2,P:-1,k:-1},"Je peux porter les deux malades. Regardez.","J'ai glissé. Sur le panneau « sol glissant »."]},TK=Object.keys(TR);
+/* camps : [nom, ce qu'ils veulent, effet par mois s'ils sont contents, s'ils sont fâchés, camp rival, couleur] */
+const CA={
+heures:["Les Heures dues","Qu'on paie les heures, et qu'on recrute",{D:2},{D:-3},"comptes","#c22d25"],
+anciens:["Les Anciens","Que rien ne change. Surtout pas la cafetière",{E:2},{E:-3},"modernes","#55554f"],
+modernes:["Les Modernes","Des projets, des écrans, des mots en anglais",{P:2},{P:-3},"anciens","#197754"],
+comptes:["Les Comptes ronds","Une réserve qui monte, et des tableaux qui tombent juste",{k:8},{k:-10},"heures","#d06a12"]},CK2=Object.keys(CA);
+const PO={cu:["Cadre des urgences","urg"],cm:["Cadre de médecine","med"],cg:["Cadre de gériatrie","ger"],cb:["Cadre du bloc","blo"],plan:["Responsable des plannings",null],form:["Tuteur des recrues",null]};
+const GR=[["Débutant","Débutante"],["Confirmé","Confirmée"],["Expert","Experte"],["Pilier","Pilier"]];
+/* les huit agents qui ont une histoire : [prénom, nom, féminin, service, métier, caractère, camp, grade, ancienneté, visage] */
+const FX={gwen:["Gwenola","Bizien",1,"ger","aide-soignante de nuit","superst","anciens",3,34,["#f0c9a8","chignon","#d2d1cc","#fff","#c2409a","montre"]],
+dylan:["Dylan","Perrot",0,"ger","aide-soignant","casse","modernes",0,0,["#e8b28c","court","#e0a020","#fff","#4fae88","badge"]],
+fabrice:["Fabrice","Lamouche",0,"urg","infirmier","drole","heures",2,17,["#f0c9a8","barbe","#3a2418","#7fb2d9","#fff","stetho"]],
+gaspard:["Gaspard","Lenormand",0,"urg","interne","dormeur","modernes",0,1,["#c98d63","afro","#1e1512","#fff","#23479a","stetho"]],
+hortense:["Hortense","Vauquelin",1,"blo","anesthésiste","soigneux","anciens",3,22,["#8a5a3c","long","#1e1512","#197754","#4fae88","lunettes"]],
+moussa:["Moussa","Diarra",0,"med","infirmier","doux","heures",1,6,["#8a5a3c","ras","#1e1512","#fff","#c22d25","badge"]],
+yvette:["Yvette","Corlay",1,"med","standardiste","bavard","anciens",2,38,["#f0c9a8","carre","#c22d25","#6a3f9c","#fff","lunettes"]],
+edmond:["Edmond","Kervella",0,"med","agent de la chambre mortuaire","fidele","comptes",2,31,["#f0c9a8","ras","#9b9b95","#44443f","#fff","papier"]]};
+const H=(N,id,k)=>{let x=Math.imul(id*2654435+k*40503+(N.gs||1)*97,2246822519)>>>0;x^=x>>>13;x=Math.imul(x,3266489917)>>>0;return(x^x>>>16)>>>0};
+const svc=(N,id)=>UK.find(u=>N.gens[u].includes(id));
+function fiche(N,id){const x=N.gx?.[id]||{},u=svc(N,id);if(typeof id=="string"){const f=FX[id];return{id,pn:f[0],nm:f[1],f:f[2],u:u||f[3],me:f[4],t:f[5],c:f[6],g:x.g??f[7],a:f[8],v:f[9],x}}
+  const h=k=>H(N,id,k),f=h(1)%100<68?1:0,P=f?FE:HO,m=h(4)%100,a=h(6)%31,me=u=="blo"?m<60?["infirmier de bloc","infirmière de bloc"]:["aide-soignant","aide-soignante"]:m<46?["infirmier","infirmière"]:m<90?["aide-soignant","aide-soignante"]:["agent hôtelier","agente hôtelière"];
+  return{id,pn:P[(id*11+(N.gs||0))%P.length],nm:NO[(id*7+(N.gs||0))%NO.length],f,u,me:me[f],t:TK[h(5)%TK.length],c:h(7)%100<28?null:CK2[h(8)%4],g:x.g??(x.neuf?0:a>20?2:a>6?1:0),a:x.neuf?0:a,x,
+    v:[["#f0c9a8","#e8b28c","#c98d63","#8a5a3c"][h(9)%4],(f?["carre","queue","chignon","long","afro","tresses","court"]:["court","ras","barbe","afro","court","barbe"])[h(10)%(f?7:6)],["#1e1512","#3a2418","#6b3f22","#b5651d","#9b9b95","#d2d1cc"][a>22?4+h(11)%2:h(11)%4],"#fff",{urg:"#c22d25",med:"#23479a",ger:"#f0b91e",blo:"#197754"}[u]||"#fff",["","badge","montre","stetho","lunettes","","sac"][h(12)%7]]}}
+/* l'humeur d'un agent : le climat, la fatigue de son service, son caractère, et ce que vous avez fait pour lui */
+const humeur=(N,p)=>{const q=N.U[p.u]||{us:50};return Math.round(bn(54+(N.x.E-50)*.45-(q.us-50)*.45+(typeof p.id=="string"?6:H(N,p.id,13)%31-15)+(p.x.h||0)-(p.t=="ambitieux"&&!p.x.pr?10:0)+(p.t=="fidele"?8:0)+(p.c?(N.cp[p.c]-50)*.2:0)))};
+const poste=(N,id)=>Object.keys(PO).find(k=>N.po[k]===id);
+function init(N,r){N.gs=1+Math.floor(r()*9e5);N.gid=0;N.gens={urg:[],med:[],ger:[],blo:[]};N.gx={};N.po={};N.cp={heures:46,anciens:52,modernes:48,comptes:50};for(const k in FX)N.gens[FX[k][3]].push(k);aligne(N);
+  const bon=(u,no)=>{const L=N.gens[u].filter(i=>typeof i=="number"&&!no.includes(i));return L.sort((a,b)=>fiche(N,b).g-fiche(N,a).g||H(N,a,20)-H(N,b,20))[0]};const pris=[];for(const k in PO){const i=bon(PO[k][1]||(k=="plan"?"med":"ger"),pris);pris.push(i);N.po[k]=i}}
+/* autant de fiches que d'agents dans le modèle */
+function aligne(N){const s=[];for(const u of UK){const n=Math.max(1,Math.round(N.U[u].o)),L=N.gens[u];while(L.length<n){const id=++N.gid;L.push(id);if(N.gsv)N.gx[id]={neuf:1}}
+  while(L.length>n){const c=[...L].filter(i=>typeof i=="number"&&!poste(N,i));if(!c.length)break;const i=c.sort((a,b)=>(N.gx[b]?.va||0)-(N.gx[a]?.va||0)||humeur(N,fiche(N,a))-humeur(N,fiche(N,b)))[0];L.splice(L.indexOf(i),1);const f=fiche(N,i);s.push(f.pn+" "+f.nm);delete N.gx[i]}}N.gsv=1;return s}
+/* qui veut partir : les plus mécontents du service, jamais les fidèles ni ceux qui ont une histoire */
+function volontaires(N,u,n){const L=N.gens[u].filter(i=>typeof i=="number"&&!N.gx[i]?.va).map(i=>fiche(N,i)).filter(p=>p.t!="fidele").sort((a,b)=>humeur(N,a)-humeur(N,b)).slice(0,n).map(p=>p.id);for(const i of L)(N.gx[i]??={}).va=1;return L}
+const effetP=(N,k)=>{const id=N.po[k];if(id==null)return{};const p=fiche(N,id),e=TR[p.t][2],m=.7+.15*p.g,r={};if(k=="plan"){r.dette=Math.round(({organise:-480,tyran:-340,econome:-260,dormeur:300,superst:60,bavard:-40}[p.t]??-140)*m);return r}if(k=="form"){r.fid={doux:3,soigneux:3,drole:2,fidele:2,dormeur:-1,tyran:-2,casse:-1}[p.t]??1;return r}for(const z in e)r[z]=Math.round(e[z]*(e[z]>0==(z!="us"&&z!="dette")?m*.65:m)*10)/10;return r};
+/* l'effet qu'aurait cet agent à ce poste */
+const essaiP=(N,k,id)=>{const a=N.po[k];N.po[k]=id;const e=effetP(N,k);N.po[k]=a;return e};
+/* certains épisodes font partir l'agent, ou lui donnent un poste */
+const PART={gwen4:[0,1],gwen5:[1],dylan4:[0],edmond4:[0,1],fabrice5:[1],hortense2:[2],gaspard4:[1]},NOM={gwen2:[0,"form"],fabrice5:[0,"form"],moussa4:[1,"cm"]};
+function suite(N,id,i){if(!N.gens)return;const k=id.slice(0,-1),u=svc(N,k);if(PART[id]?.includes(i)&&u){N.gens[u]=N.gens[u].filter(z=>z!=k);for(const p in N.po)if(N.po[p]===k)N.po[p]=null}
+  if(NOM[id]?.[0]==i)N.po[NOM[id][1]]=k;aligne(N)}
+const camp=(N,c,n)=>{if(!c||!N.cp)return;N.cp[c]=bn(N.cp[c]+n)};
+/* une fois par mois : les cadres agissent, les camps jugent */
+function mois(N,nt){if(!N.gens)return;const aj=(k,v,c)=>{if(k=="k")N.k+=v;else if(k=="dette")N.dette=Math.max(0,N.dette+v);else{N.x[k]=bn(N.x[k]+v);nt(N,k,c,v)}};
+  for(const k in PO){const e=effetP(N,k),u=PO[k][1];for(const z in e)if(z=="us")N.U[u].us=bn(N.U[u].us+e[z]*.6,5);else if(z=="fid"){for(const v of UK)N.U[v].fid=bn(N.U[v].fid+e[z]*.002,.7,2)}else aj(z,e[z],"cadres")}
+  const pj=N.pjn||0;N.pjn=0;
+  if(N.k0c!=null){camp(N,"comptes",N.k>N.k0c+4?4:N.k<N.k0c-30?-5:0)}N.k0c=N.k;camp(N,"heures",N.hpay?4*N.hpay:N.dette>5500?-4:N.dette<2500?2:-1);N.hpay=0;camp(N,"modernes",pj?5*pj:-3);camp(N,"anciens",pj?-4*pj:2);
+  for(const c of CK2){N.cp[c]+=(50-N.cp[c])*.06;const e=N.cp[c]>=66?CA[c][2]:N.cp[c]<=32?CA[c][3]:null;if(e)for(const z in e)aj(z,e[z],"camps")}
+  for(const i in N.gx)if(N.gx[i].h)N.gx[i].h*=.9;N.pro1=0}
+const COP=4,peutProm=(N,id)=>{const p=fiche(N,id);return p.g<3&&(N.pro1||0)<2&&N.k>=COP+4};
+function promeut(N,id,nt){if(!peutProm(N,id))return 0;const p=fiche(N,id);N.pro1=(N.pro1||0)+1;N.k-=COP;(N.per??={}).k=(N.per.k||0)-.3;const x=(N.gx[id]??={});x.g=p.g+1;x.pr=1;x.h=(x.h||0)+30;const q=N.U[p.u];q.fid=bn(q.fid+.02,.7,2);N.x.E=bn(N.x.E+1);nt(N,"E","cadres",1);if(p.c){camp(N,p.c,5);camp(N,CA[p.c][4],-3)}
+  if(x.va&&N.int){const i=N.int.find(z=>z.p?.includes(id));if(i&&i.r!="retraite"){i.p=i.p.filter(z=>z!=id);i.n--;x.va=0;N.ret=(N.ret||0)+1;if(!i.n)N.int=N.int.filter(z=>z!=i)}}return 1}
+const peutNom=(N,k,id)=>{const p=fiche(N,id);return N.po[k]!==id&&!poste(N,id)&&N.jet>=1&&p.g>=1&&(!PO[k][1]||PO[k][1]==p.u)};
+function nomme(N,k,id,nt){if(!peutNom(N,k,id))return 0;N.jet--;const v=N.po[k];if(v!=null){const a=fiche(N,v);(N.gx[v]??={}).h=(N.gx[v].h||0)-30;camp(N,a.c,-6)}N.po[k]=id;const p=fiche(N,id);(N.gx[id]??={}).h=(N.gx[id].h||0)+20;if(p.c){camp(N,p.c,10);camp(N,CA[p.c][4],-6)}return 1}
+const nbC=(N,c)=>UK.reduce((s,u)=>s+N.gens[u].filter(i=>fiche(N,i).c==c).length,0);
+return{svc,essaiP,suite,UK,TR,CA,CK2,PO,GR,FX,fiche,humeur,poste,init,aligne,volontaires,effetP,camp,mois,peutProm,promeut,peutNom,nomme,nbC,COP}})();
 /* Année 1 : le modèle de l'hôpital, sans aucun dessin. Un pas = une équipe de huit heures, 21 pas par semaine. */
 const A1M=(()=>{
 /* le hasard : libre, ou fixé par une graine pour le défi du jour */
@@ -3604,7 +3879,12 @@ inspec:["L'inspection du travail s'annonce","Le Droit compte double ce mois-ci",
 ehpad:["Un EHPAD du canton ferme une aile","15 % d'entrées en plus en gériatrie",{ger:1.15}],
 rattrap:["Un rappel de facturation","L'assurance maladie reprend 28 000 €",{k:-28}],
 medecins:["Trois médecins de ville partent en retraite","8 % de malades en plus en médecine et aux urgences",{med:1.08,urg:1.08}],
-reportage:["Un reportage télévisé vous montre en exemple","Dialogue +4, et des candidats en plus",{cand:1,D:4}]};
+reportage:["Un reportage télévisé vous montre en exemple","Dialogue +4, et des candidats en plus",{cand:1,D:4}],
+cafe:["La machine à café est morte","4 agents sur cent arrivent en retard, et tous de mauvaise humeur",{abs:.04}],
+tournage:["Tournage d'une série dans l'hôpital","30 000 € versés. Les faux blessés passent devant les vrais : 6 % de passages en plus",{k:30,urg:1.06}],
+corbeau:["Des lettres anonymes circulent","Dialogue −4. Les fautes d'orthographe désignent déjà quelqu'un",{D:-4}],
+motards:["Un rassemblement de motards","12 % d'opérations en plus, surtout des tibias",{blo:1.12}],
+goelands:["Les goélands ont adopté le parking","8 000 € de pare-brise et de nettoyage",{k:-8}]};
 const mel=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=R()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 /* les crises de l'année : les semaines ne se chevauchent pas, une seule peut être une fausse alerte */
 function tirage(N,dur){const L=[["bronch",[40,43]],["tempete",[7,10]],["canicule",[29,32]]],au=mel(["car","chlore","cyber","feu","noir","marins","eau"].filter(i=>!(N.crv1||[]).includes(i))),S=[[8,13],[19,27],...(dur?[[34,39]]:[]),[44,49]],n=S.length,C=[];
@@ -3620,7 +3900,7 @@ const dossiers=(an,vu=[])=>{const l=mel(Object.keys(VN.DOS).filter(k=>!VN.DOS[k]
 function an2(N){const gr=N.gr;if(gr)graine(gr+777);const v=N.dos.map(z=>z[1]);
   N.crv1=(N.cri||[]).filter(c=>c.vrai).map(c=>c.id);Object.assign(N,{an:2,w:1,t:0,mo:1,la:null,pr1:null,ret1:N.ret||0,dch1:(N.dch||[]).length,tenues:0,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee","cadrenuit","arret"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.tarif*.99,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},int:[],part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
   N.al={tarif:pio([-.008,-.004,0,.004]),indice:R()<.7,eco:R()<.8,degel:R()<.4};
-  for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
+  for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);(N.agf||[]).forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
   N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);{const k=Math.round(N.k);N.k=k>90?90+(k-90)*.5:k;N.rp=k-Math.round(N.k);N.dpt=0;for(const u of UK){const n=u=="blo"?2:3;N.U[u].o-=n;N.dpt+=n}N.part=0}N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
 /* les seuils de l'année 2, inventés pour le jeu : malades par infirmier le matin */
 const RAT={med:12,ger:15},rat=(N,u)=>RAT[u]-Math.min(3,Math.floor((N.mo-1)/3)),ratio=(N,u,p,l)=>l/Math.max(.5,p*.24*(u=="med"?.42:.34));
@@ -3665,13 +3945,13 @@ function intentions(N){N.int??=[];for(const u of UK){const q=N.U[u],p=poidsD(N,u
   const d=q.o*tauxD(N,u)*tl(N)/52;for(const k in p)q.rs[k]+=d*p[k]/t;
   let n=Math.min(3,Math.floor(Object.values(q.rs).reduce((a,b)=>a+b)));if(n<1||q.o<12)continue;
   const k=Object.keys(p).sort((a,b)=>q.rs[b]-q.rs[a])[0];if(k=="retraite")n=1;q.rs[k]-=n;
-  N.int.push({id:N.nid=(N.nid||0)+1,u,n,r:k,f:N.w+(N.libre?tl(N):4),s:k!="retraite"&&N.x.D<45?1:0})}}
+  N.int.push({p:N.gens?A1P.volontaires(N,u,n):null,id:N.nid=(N.nid||0)+1,u,n,r:k,f:N.w+(N.libre?tl(N):4),s:k!="retraite"&&N.x.D<45?1:0})}}
 const resteD=(N,i)=>i.r=="rythme"?N.U[i.u].us<50||!!on(N,"plan"):i.r=="paie"?!!on(N,"prime"):i.r=="logement"?!!on(N,"loge"):i.r=="conflit"?N.x.D>=60:false;
 const peutR=(N,i,h)=>!!RS[h]&&i.r!="retraite"&&N.jet>=RS[h][0]&&N.k>=RS[h][1]*i.n&&!(i.e||[]).includes(h);
 /* répondre à ceux qui veulent partir. 1 : ils restent. 2 : on connaît leur raison. 0 : ce n'était pas la raison */
 function retient(N,id,h){const i=(N.int||[]).find(z=>z.id==id);if(!i||!peutR(N,i,h))return-1;N.jet-=RS[h][0];N.k-=RS[h][1]*i.n;(i.e??=[]).push(h);
   if(h=="rythme")N.U[i.u].us=bn(N.U[i.u].us+1,5);if(h=="paie"){N.x.D=bn(N.x.D-1);nt(N,"D","primes",-1)}if(h=="conflit"){N.x.D=bn(N.x.D+1);nt(N,"D","visites",1)}
-  if(h==i.r){N.int=N.int.filter(z=>z!==i);N.ret=(N.ret||0)+i.n;return 1}
+  if(h==i.r){for(const z of i.p||[])if(N.gx[z])Object.assign(N.gx[z],{va:0,h:(N.gx[z].h||0)+20});N.int=N.int.filter(z=>z!==i);N.ret=(N.ret||0)+i.n;return 1}
   if(h=="conflit"&&i.s){i.s=0;return 2}return 0}
 function pas(N){ // huit heures
   const j=N.t/3|0,h=N.t%3,p=presents(N),ev=[];let sL=0,sU=0,li=0;
@@ -3727,11 +4007,13 @@ function semaineS(N){ // ce qui arrive un lundi. N.w est déjà la semaine qui c
 /* d'où viennent les actions du tour : chaque point a une raison */
 const credits=N=>[[N.libre?4:3,"chaque tour"],...(N.x.E>=55?[[1,"les équipes vont assez bien (55 ou plus)"]]:[]),...(N.x.D>=55?[[1,"le dialogue est bon (55 ou plus)"]]:[]),...(N.F.odile>=60?[[1,"Odile Marchetti vous ouvre les services"]]:[]),...(N.rc?.includes("adj")?[[1,"votre secrétariat renforcé"]]:[]),...(N.tut?[[-1,"l'administrateur provisoire valide tout"]]:[]),...(N.libre&&N.som<35?[[-1,"vous dormez trop peu"]]:[]),...(N.libre&&N.x.J<40?[[-1,"l'inspection du travail vous occupe (Droit sous 40)"]]:[]),...(adj(N,"solange")?[[1,"Solange Kerbrat, votre adjointe"]]:[]),...(N.tenu1?[[N.sty=="parole"?2:1,"une promesse tenue"]]:[]),...(N.rate1?[[-1,"une promesse oubliée"]]:[])];
 function tour(N){ // le nouveau tour commence : promesses, candidats, actions
+  if(N.libre){if(!N.gens)A1P.init(N,R);A1P.mois(N,nt)}
   const D0a=N.x.D,ev=[],bz=N.sty=="parole"?1.5:1,bq=N.sty=="parole"?2:1;N.fait=[];N.tenu1=N.rate1=0;if(N.libre){if(adj(N,"solange"))N.x.D=bn(N.x.D-1);if(adj(N,"maxence"))N.x.E=bn(N.x.E-1)}
   N.dem=N.dem.filter(d=>{const m=DEM[d.i];if(m.ok(N,d)){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]+m.g*bz):N.x.D=bn(N.x.D+m.g*bz);if(m.k)N.k+=m.k;ev.push(["tenu",d.i]);N.tenues=(N.tenues||0)+1;N.tenu1=1;return 0}
     if(N.w>=d.f){N.F[m.q]!=null?N.F[m.q]=bn(N.F[m.q]-m.p*bq):N.x.D=bn(N.x.D-m.p*bq);ev.push(["rate",d.i]);N.rate1=1;return 0}return 1});
   nt(N,"D","promesses",N.x.D-D0a+(N.libre&&adj(N,"solange")?1:0));if(N.libre&&adj(N,"solange"))nt(N,"D","adjoints",-1);if(N.libre&&adj(N,"maxence"))nt(N,"E","adjoints",-1);
-  intentions(N);N.nint=UK.some(u=>N.U[u].renf)||N.dernint>=N.w-tl(N)-1&&N.dernint?(N.nint||0)+1:0;N.nbouge=0;
+  if(N.mens)for(const k in N.mens){N.x[k]=bn(N.x[k]+N.mens[k]);nt(N,k,"regle",N.mens[k])}
+  if(N.gens)A1P.aligne(N);intentions(N);N.nint=UK.some(u=>N.U[u].renf)||N.dernint>=N.w-tl(N)-1&&N.dernint?(N.nint||0)+1:0;N.nbouge=0;
   if(N.libre){N.mod=(N.ale||[])[N.mo]||null;if(N.w==40&&!N.voisin)N.voisin=0;N.k+=mo(N,"k")||0;if(mo(N,"D")){N.x.D=bn(N.x.D+mo(N,"D"));nt(N,"D","dehors",mo(N,"D"))}N.exo=0;N.tard=0;if([1,4,7].includes(N.mo))N.obj=objectif(N);
     if(N.mo>3&&N.cu&&N.bud){const d=atter(N).t1;if(d.at>d.pr*1.012&&N.dmv<d.at*.99){N.x.J=bn(N.x.J-5);nt(N,"J","budget",-5);N.F.victor=bn(N.F.victor-5);ev.push(["limit",Math.round(d.at-d.pr)])}}}
   const n=(N.libre?1:2)+(mo(N,"cand")||0)+on(N,"creche")+on(N,"loge")+(N.x.E>60?1:0);N.cand=[];N.ordre??=CD.map((_,i)=>i).sort(()=>R()-.5);while(N.cand.length<n){const c=N.ordre.shift();N.ordre.push(c);N.cand.push(c)}
@@ -3782,7 +4064,7 @@ function fait(N,k,v,w){if(!peut(N,k,v,w))return 0;const q=N.U[v];
   if(k=="adj"){N.adj.push(v);if(v=="solange")N.jet++;return 1}
   if(k=="diner"){N.som=bn(N.som+16);N.fait.push("di")}
   if(k=="visite"){q.us=bn(q.us-(N.libre?4:3),5);q.vu=N.w;N.x.D=bn(N.x.D+1.6*(1-N.x.D/95));N.x.E=bn(N.x.E+.5);N.fait.push("v"+v)}
-  if(k=="heures"){N.k-=18;N.dette-=800;N.x.D=bn(N.x.D+(N.fait.includes("h")?1:N.libre?2.2:3.5));N.fait.push("h");N.F.victor=bn(N.F.victor-2)}
+  if(k=="heures"){N.k-=18;N.hpay=(N.hpay||0)+1;N.dette-=800;N.x.D=bn(N.x.D+(N.fait.includes("h")?1:N.libre?2.2:3.5));N.fait.push("h");N.F.victor=bn(N.F.victor-2)}
   if(k=="poste"){N.tper+=4;N.F.victor=bn(N.F.victor-5);N.fait.push("p")}
   if(k=="dm"){const d=atter(N).t1;N.bud.t1=Math.round(d.at*1.004);N.dmv=d.at;N.F.victor=bn(N.F.victor-3);N.fait.push("d")}
   if(k=="emprunt"){N.k+=150;N.emp.push({k:3.4,f:N.w+104});N.F.victor=bn(N.F.victor-3)}
@@ -3805,7 +4087,7 @@ const DEB={salle:[N=>N.F.roche>=56&&N.mo>1,"quand le docteur Roche vous soutient
 const ouvre=(N,id)=>!N.libre&&(CAP[id]||id=="had")?false:!DEB[id]||(N.deb||[]).includes(id)||(DEB[id][0](N)?((N.deb??=[]).push(id),true):false);
 const peutP=(N,id)=>!N.PJ[id]&&ouvre(N,id)&&!gene(N,id)&&!N.tut&&Object.values(N.PJ).filter(p=>!p.ok).length<(N.rc?.includes("bras")?3:2)&&N.k>=prixP(N,id)&&N.jet>=PJ[id][2]&&(!PJ[id][5]||libreT(N).length>0);
 const prixP=(N,id)=>Math.round(PJ[id][1]*(adj(N,"paul")?1.15:1));
-function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=prixP(N,id);N.jet-=p[2];N.PJ[id]={f:N.w+Math.max(1,p[3]-(adj(N,"paul")?2:0)),w:N.w,pl:p[5]?pl:undefined};
+function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=prixP(N,id);N.jet-=p[2];N.pjn=(N.pjn||0)+1;N.PJ[id]={f:N.w+Math.max(1,p[3]-(adj(N,"paul")?2:0)),w:N.w,pl:p[5]?pl:undefined};
   const v=avis(N,id),d=(k,n)=>k=="nadia"?N.x.D=bn(N.x.D+n):N.F[k]=bn(N.F[k]+n);v.pour.forEach(k=>d(k,4));v.contre.forEach(k=>d(k,-6));return 1}
 const perdu=N=>N.k<(-100)?"K":N.libre&&N.x.J<=6?"J":N.x.P<=8?"P":N.x.E<=8?"E":N.x.D<=5?"D":null;
 /* tous les trois mois, la directrice fixe deux cibles : les deux jauges les plus basses doivent remonter */
@@ -3869,6 +4151,12 @@ EV:[
 {id:"cadrenuit",un:1,u:"ger",q:"odile",t:"Le poste de cadre de nuit est vide. Trois candidats attendent dans le couloir. Vous menez les entretiens.",r:N=>N.libre?N.part/5:0,pq:N=>`${N.part} départs depuis janvier, dont la cadre de nuit`,ev:"retenir les équipes",j:"questions",jr:["J-4 E-1","J+1","J+3 E+3 us-4"],jt:["Une question sur les enfants. Le candidat a noté l'heure, et la question.","L'entretien était correct. Personne n'a rien appris.","La nouvelle cadre commence lundi. Elle a demandé à voir le service la nuit, d'abord."]},
 {id:"preavis",u:"ger",q:"nadia",t:"Nadia Ferhat dépose un préavis de grève. Elle s'assoit et sort un stylo. Il reste cinq jours pour négocier.",r:N=>N.libre&&!N.greve&&N.w-(N.negw||-20)>12?36/N.x.D:0,pq:N=>`le dialogue est tombé à ${Math.round(N.x.D)}`,ev:"payer la dette sociale, tenir vos promesses, passer dans les services",j:"nego",jr:["D-5 us+4","D+3","D+8 E+2"],jt:["Elle range son stylo. La grève aura lieu.","Un accord partiel. Chacun le raconte différemment.","L'accord est signé. Elle garde le stylo."]},
 {id:"assigne",u:"ger",q:"odile",t:"La grève a commencé. Il faut décider qui est assigné, service par service, avant ce soir.",r:N=>N.libre&&N.greve>0?1.5:0,pq:N=>"le dialogue est tombé trop bas, et la grève est là",ev:"",j:"minimum",jr:["P-4 J-3","J-2 D-3","J+4 P+1"],jt:["Il manquait quelqu'un la nuit. Un juge demande pourquoi.","Presque tout le monde est assigné. Le tribunal lit votre tableau avec intérêt.","Les malades sont en sécurité, et la grève reste une grève."]},
+{id:"goutte",u:"med",q:"kevin",un:1,t:"Il pleut dans le couloir de médecine. Un malade a sorti son savon.",r:N=>N.libre&&N.mo==4?1:0,pq:N=>"le toit a quarante ans, et il a plu tout le mois",ev:"",c:[["Refaire le toit",0,"K-25 P+2 E+1"],["Distribuer des seaux",0,"E-2 P-1"],["Poser un lavabo dessous",0,"K-2 J-3 E+1"]]},
+{id:"perroquet",u:"ger",q:"marthe",un:1,t:"Un résident nous a légué son perroquet. Il répète tout ce qu'il a entendu près de votre bureau.",r:N=>N.libre&&N.mo==5?1:0,pq:N=>"sa cage est restée trois jours devant la salle de réunion",ev:"",c:[["Le garder en gériatrie",0,"E+3 V-2"],["L'offrir à Nadia Ferhat",0,"D+4 V-3"],["Le prêter à la clinique d'en face",0,"D+1 J-1"]]},
+{id:"mariage",u:"blo",q:"roche",un:1,bon:1,t:"Deux infirmiers du bloc se marient. Ils demandent la salle 3, à cause de la lumière.",r:N=>N.libre&&N.mo==6?1:0,pq:N=>"ils se sont rencontrés autour d'une appendicite",ev:"",c:[["Prêter la salle 3",1,"K-3 E+5 us-3"],["Proposer le self",0,"E+2"]]},
+{id:"corbillard",u:"urg",q:"kevin",un:1,t:"Un corbillard est tombé en panne devant les urgences. Depuis, la salle d'attente s'est vidée.",r:N=>N.libre&&N.mo==8?1:0,pq:N=>"il venait chercher quelqu'un, et tout le monde a cru que c'était pour lui",ev:"",c:[["Le faire remorquer",0,"K-1 P+1"],["Le laisser une semaine",0,"us-5 P-3 D-1"]]},
+{id:"legs",u:"med",q:"victor",un:1,t:"Une malade lègue 20 000 € à « l'infirmier aux yeux doux ». Dix-neuf hommes se sont présentés à mon bureau.",r:N=>N.libre&&N.mo==10?1:0,pq:N=>"elle n'avait pas noté le nom, seulement les yeux",ev:"",c:[["Organiser une confrontation",1,"K+20 E+4"],["Tout verser à l'hôpital",0,"K+20 E-4"],["Rendre l'argent à la famille",0,"J+3 D+2"]]},
+{id:"faux",u:"urg",q:"odile",un:1,t:"Le nouveau médecin remplaçant est excellent. Il n'est pas médecin. Il était venu réparer le distributeur.",r:N=>N.libre&&N.mo==11?1:0,pq:N=>"on lui a tendu une blouse avant de lui demander son nom",ev:"",c:[["Porter plainte",0,"J+3 P-2"],["L'embaucher, pour le distributeur",0,"E+3 J-2"]]},
 {id:"rose",u:"ger",q:"marthe",bon:1,t:"Rose a quatre-vingt-dix-neuf ans. L'équipe de gériatrie a eu le temps de faire un gâteau.",un:1,r:N=>N.greve||["urg","med","blo"].some(u=>N.U[u].us>62)||N.mo<2?0:47/N.U.ger.us,pq:N=>`la gériatrie va bien : ${Math.round(N.U.ger.us)} % de fatigue, ${man1(N,"ger")}`,ev:"",c:[["Y aller, avec les mains dans la farine",1,"E+4 us-3 D+2"],["Envoyer des fleurs",0,"E+1"]]},
 {id:"spontanee",u:"med",q:"odile",bon:1,un:1,t:"Deux infirmières de la ville voisine ont envoyé leur candidature. Personne ne leur avait rien demandé.",r:N=>Math.min(N.x.E/70,N.x.P/72),pq:N=>"vos équipes vont bien, et cela se dit dehors",ev:"",c:[["Les engager en médecine",0,"o+2"],["Garder leur dossier",0,"V+2"]]}]
 };
@@ -4128,7 +4416,7 @@ function interieur(u){const c=UN[u][1],P=places(u);
   const cha=[[4,7.6],[19.6,6.2]].map(([x,y])=>{const[a,b]=J2(x,y);return dr(a-12,b-20,24,15,"#fff")+dr(a-12,b-22,24,4,"#9c9b95")+rep(3,i=>dr(a-9+i*7,b-29,4,7,["#c22d25","#7fb2d9","#f0b91e"][i]))+dc(a-9,b-2,3,"#262624")+dc(a+9,b-2,3,"#262624")}).join("");
   const ra=j=>P.map((_,i)=>i).filter(i=>P[i][1]==RY[j]).map(lit).join("");
   const[hx,hy]=J2(0,3.1,3.4),mid=guirI()+[ra(0),ra(1)].join("")+cha+poste1+objetI()+`<g data-att></g><g data-eq></g>`+ra(2)+ra(3);
-  return`<svg class="a1hop a1int" data-int="${u}" viewBox="62 42 684 417" role="group" aria-label="Intérieur : ${UN[u][0]}" style="--ci:${sA().ci}"><rect class="ciel" x="-900" y="-700" width="2700" height="2000"/>${p2([[0,PY,0],[PX,PY,0],[PX,PY,-.7],[0,PY,-.7]],"#55554f")}${p2([[PX,0,0],[PX,PY,0],[PX,PY,-.7],[PX,0,-.7]],"#44443f")}${s2(0,0,PX,PY,"var(--so)")}${carre}${mur}${dc(hx,hy,14,"#fff",'stroke="#262624" stroke-width="3"')}<path data-hr d="" stroke="#262624" stroke-width="3" transform="translate(${hx} ${hy})"/>${u=="blo"?rep(4,i=>{const[a,b]=J2(3+i*5.6,4.9,4.4);return dl(`M${a} ${b-30}v22`,"#9c9b95",3)+ovale(a,b-6,19,9,"#e9e8e4")+rep(3,k=>ovale(a-9+k*9,b-4,4,2.4,"#f0b91e",'class="led"'))}):""}${mid}<g data-ev></g></svg>`}
+  return`<svg class="a1hop a1int" data-int="${u}" viewBox="62 42 684 417" role="group" aria-label="Intérieur : ${UN[u][0]}" style="--ci:${sA().ci}"><rect class="ciel" x="-900" y="-700" width="2700" height="2000"/>${p2([[0,PY,0],[PX,PY,0],[PX,PY,-.7],[0,PY,-.7]],"#55554f")}${p2([[PX,0,0],[PX,PY,0],[PX,PY,-.7],[PX,0,-.7]],"#44443f")}${s2(0,0,PX,PY,"var(--so)")}${carre}${mur}${dc(hx,hy,14,"#fff",'stroke="#262624" stroke-width="3"')}<path data-hr d="" stroke="#262624" stroke-width="3" transform="translate(${hx} ${hy})"/>${u=="blo"?rep(4,i=>{const[a,b]=J2(3+i*5.6,4.9,4.4);return dl(`M${a} ${b-30}v22`,"#9c9b95",3)+ovale(a,b-6,19,9,"#e9e8e4")+rep(3,k=>ovale(a-9+k*9,b-4,4,2.4,"#f0b91e",'class="led"'))}):""}${mid}${croise(u)}<g data-ev></g></svg>`}
 const soignant=(i,c,us)=>{const pe=["#f0c9a8","#c98d63","#8a5a3c","#e8b28c"][i%4],ch=["#1e1512","#b5651d","#3a2418","#9b9b95","#6b3f22"][(i*3)%5],l=us>74;return`${ovale(0,0,9,4,"#262624",'opacity=".18"')}<g class="j1">${dr(-5,-11,4,11,"#17264f")}</g><g class="j2">${dr(1,-11,4,11,"#17264f")}</g>${dp("M-8-10V-24Q0-31 8-24V-10z","#fff")}${dp("M-3-28L0-22 3-28z",c)}${dr(-10,-24,3.5,12,"#e9e8e4")}${dr(6.5,-24,3.5,12,"#e9e8e4")}<g transform="translate(0 ${l?3:0}) rotate(${l?14:0})">${dc(0,-34,6.6,pe)}${dp("M-6.8-34C-7.6-43 7.6-43 6.8-34 3-38-3-38-6.8-34z",ch)}${i%3==0?dc(0,-41,3.4,ch):""}${l?dl("M-4-33h3M1.5-33h3","#262624",1.4):dc(-2.4,-33,1,"#262624")+dc(2.6,-33,1,"#262624")}</g>`};
 function majInt(sv){const u=sv.dataset.int,q=N.U[u],P=places(u),oc=Math.min(Math.round(q.p),P.length),ou=M.ouverts(N,u),n=enPoste(u);
   P.forEach((_,i)=>{const g=sv.querySelector(`[data-l="${i}"]`),k=(i*29)%P.length,s=k<oc?"oc":k>=ou?"fe":"";if(g.dataset.s!==s)g.dataset.s=s});
@@ -4317,7 +4605,7 @@ function debut(){ // le joueur a la main, une fois ses nouveaux objectifs annonc
   ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1&&!(N.an>1)?(pgA=0,"libre"):null;vit=0;semaine()}
 let pgA=0;
 let okV=0;
-const ONG={si:["Situation",1],ag:["Agir",1],pj:["Projets",2],bu:["Budget",2],al:["Alliés",3]},ouv=k=>N.libre||N.mo>=ONG[k][1];
+const ONG={si:["Situation",1],ag:["Agir",1],pj:["Projets",2],bu:["Budget",2],al:["Alliés",3],eq:["Agents",99]},ouv=k=>N.libre||N.mo>=ONG[k][1];
 function semaine(){
   ecr="plan";N.vue="plan";refait();
   pose(`${barreH()}<div class="a1vif"><div class="a1vue"><div class="a1def">${vueS()}</div><button class="a1voir" data-g="cal">Voir : <b>${CAL[cal]}</b></button><div class="a1zo"><button data-g="zoom:1" aria-label="Agrandir">+</button><button data-g="zoom:-1" aria-label="Réduire">−</button></div><button class="a1ent" data-g="entre"></button></div></div>
@@ -4368,7 +4656,7 @@ function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z
 const evT=id=>{if(!id.startsWith("f:"))return F.EV.find(z=>z.id==id);const e=A1N.FIL[id.slice(2)];return{...e,id,fil:id.slice(2),bon:e.c.length<2}};
 const GST={odile:[u=>`Odile Marchetti ne prévient plus des absences. L'équipe s'épuise ${u} : fatigue +5 %.`,u=>`Odile Marchetti a réorganisé les nuits ${u}, sans qu'on le lui demande. Fatigue −7 %.`],roche:[()=>"Le docteur Roche annule les opérations du vendredi. 14 000 € en moins.",()=>"Le docteur Roche opère deux samedis de plus. 14 000 € en plus."],victor:[()=>"Victor Salins paie une vieille facture sans vous le dire. 10 000 € en moins.",()=>"Victor Salins a retrouvé 22 000 € de factures jamais envoyées. Il sourit, presque."],nadia:[()=>"Nadia Ferhat affiche la liste des heures dues à l'entrée du self. Équipes −3.",()=>"Nadia Ferhat fait accepter un calendrier aux équipes : 700 heures dues en moins."]};
 const pcq=s=>h((/^[aeiouéèê]/i.test(s)?"Parce qu'":"Parce que ")+s),nbs=s=>s.replace(/ ([%€»:;?!])/g,"\u00a0$1");
-const TIT={vitre:"un malade s'énerve aux urgences",repos:"un planning illégal",medecin:"un médecin veut partir",h52:"52 heures en une semaine",cadre:"une cadre s'épuise",plainte:"une plainte de famille",bus:"un résident se perd",toilettes:"trois arrêts le même matin",froid:"les vestiaires gelés",arret:"un arrêt de travail douteux",cadrenuit:"le poste de cadre de nuit à pourvoir",preavis:"un préavis de grève",assigne:"la grève",chaleur:"la canicule",pince:"un geste violent au bloc",clinique:"la clinique débauche",retard:"les opérations prennent du retard",interim:"les titulaires se comparent aux intérimaires",demitour:"une ambulance fait demi-tour",recrues:"des recrues livrées à elles-mêmes",tract:"un tract sur la dette sociale",chaises:"des agents déplacés de trop",journal:"la presse s'en mêle",serviette:"une offre douteuse",rose:"l'anniversaire de Rose",spontanee:"des candidatures spontanées"};
+const TIT={vitre:"un malade s'énerve aux urgences",repos:"un planning illégal",medecin:"un médecin veut partir",h52:"52 heures en une semaine",cadre:"une cadre s'épuise",plainte:"une plainte de famille",bus:"un résident se perd",toilettes:"trois arrêts le même matin",froid:"les vestiaires gelés",arret:"un arrêt de travail douteux",cadrenuit:"le poste de cadre de nuit à pourvoir",preavis:"un préavis de grève",assigne:"la grève",chaleur:"la canicule",pince:"un geste violent au bloc",clinique:"la clinique débauche",retard:"les opérations prennent du retard",interim:"les titulaires se comparent aux intérimaires",demitour:"une ambulance fait demi-tour",recrues:"des recrues livrées à elles-mêmes",tract:"un tract sur la dette sociale",chaises:"des agents déplacés de trop",journal:"la presse s'en mêle",serviette:"une offre douteuse",rose:"l'anniversaire de Rose",spontanee:"des candidatures spontanées",goutte:"il pleut dans un couloir",perroquet:"un héritage à plumes",mariage:"un mariage au bloc",corbillard:"un corbillard mal garé",legs:"un testament imprécis",faux:"un remplaçant trop parfait"};
 const echeance=i=>{let m=N.mo;for(let k=0;k<(N.libre?M.DEM[i].s>=6?3:2:M.DEM[i].s);k++)m++;return N.libre?`le début ${/^[AO]/.test(MOIS[(m-1)%12])?"d'":"de "}${MOIS[(m-1)%12].toLowerCase()}`:`la semaine ${m}`};
 /* ---------- agir sur un service : chaque action montre son effet avant d'être jouée */
 function effets(C,u){const P=M.prevoit(C),d=[["Fatigue",P.U[u].us-PV.U[u].us," %",-1],["Agents",Math.round(P.mm[u][0])-Math.round(PV.mm[u][0]),"",1],["Soins",P.x.P-PV.x.P,"",1],["Dialogue",P.x.D-PV.x.D,"",1],["Réserve",P.k-PV.k," 000 €",1],["En attente",P.q-PV.q,"",-1]].map(([n,v,s,b])=>[n,Math.round(v),s,b]).filter(z=>Math.abs(z[1])>=1);return d}
@@ -4391,7 +4679,7 @@ const AIDE={si:"Lisez le tableau : en rouge, ce qui va mal. En petit, ce qui se 
 function panneau(){const p=$("a1pan");if(!p)return;P0().classList.toggle("vcarte",ong=="ca");qn(".a1ong button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g=="ong:"+ong));
   if(ong=="ca"){maj();return taille()}
   const a=aide?`<button class="a1aide" data-g="aide"><svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><span>${h(aide=="libre"?AIDE.libre[pgA]:AIDE[aide])}</span></button>`:"",m=mot&&F.LX[mot]?`<button class="a1mot" data-g="mot:"><strong>${F.LX[mot][0]}</strong><span>${h(F.LX[mot][1])}</span><em>${h(F.LX[mot][2])}</em></button>`:"";
-  p.innerHTML=nbs((ong=="si"||aide!="si"&&aide!="libre"?a:"")+m+{si:pSi,ag:pAg,bu:pBu,pj:pPj,al:pAl}[ong]());coach()}
+  p.innerHTML=nbs((ong=="si"||aide!="si"&&aide!="libre"?a:"")+m+{si:pSi,ag:pAg,bu:pBu,pj:pPj,al:pAl,eq:pEq}[ong]());coach()}
 const quatre=()=>`<div class="a1qu">${UK.map(u=>`<button data-g="u:${u}" aria-pressed="${sel==u}" style="--c:${UN[u][1]};--t:${UN[u][2]}">${UN[u][0]}</button>`).join("")}</div>`;
 /* ---------- valider : le temps passe sur la carte, puis on lit les conséquences */
 function stopG(){clearInterval(horl);horl=0;if(ina){clearTimeout(ina.m);ina=null;vise=null}}
@@ -4427,7 +4715,7 @@ function conseq(evs){
   for(const e of evs)if(!["part","arrive"].includes(e[0])){const t=texteE(e);if(t)C.push({p:20,g:!(["cliniq","rentree","eco","indice","voisin","four","ech"].includes(e[0])||["chir","cert","fir","degel"].includes(e[0])&&!e[1]||e[0]=="tarif"&&e[1]<=0),ex:["pret","ecole"].includes(e[0])?"Projet":e[0]=="fir"?"Budget":"À l'extérieur",t})}
   const p=!N.libre&&M.perdu(N);if(p){N.fin=p;N.w=Math.min(N.w,52);return chute()}
   const me=menaces(N).filter(z=>z.r>=1);N.rep=null;N.evq=me.slice(0,N.libre?2:1).map(z=>({id:z.e.id,pq:z.e.pq(N)}));(N.vus??=[]).push(...N.evq.map(z=>z.id));if(!N.evq.length)N.vus.push("");if(N.libre&&N.fil&&N.mo<12){const f=M.filM(N);if(f)N.evq=[{id:"f:"+f,pq:A1N.FIL[f].pq+(N.apn&&/^(enq1|apres1)$/.test(f)?` (${minT(N.apn)})`:"")},...N.evq.slice(0,1)]}
-  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L.filter(z=>!["allie","surnb"].includes(z[0]));for(const z of c.L)if(z[0]=="surnb")C.push({p:45,g:0,al:"victor",t:`${maj1(aux[z[1]])}, ${z[2]} soignants pour ${z[3]} nécessaires. Victor Salins ne renouvelle pas deux contrats. Dialogue −1.`});else if(z[0]=="allie")C.push({p:40,g:z[2],al:z[1],t:GST[z[1]][z[2]](aux[z[3]])})}const te=der?[]:M.tour(N);if(der)N.jet=Math.max(N.jet,2);{const z=C.find(c=>c.bg),d=Math.round(N.k)-(z?.bg[3]||0);if(N.libre&&z&&d){z.bg[5]=d;z.bg[3]=Math.round(N.k);const r=z.bg[3]-z.bg[0];z.g=r>=0;z.t=z.t.replace(/^La réserve [^.]*\./,`La réserve ${r?`${r>0?"gagne":"perd"} ${ke(Math.abs(r))}`:"ne bouge pas"}.`)}}for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
+  const fait1=nomT(),der=N.libre?N.mo>=12:N.w>FINS;N.mo++;N.sp=[];if(N.libre){const c=M.clot(N,N.jet);if(c.fin){N.fin=c.fin;N.w=Math.min(N.w,52);return bilanL()}N.sp=c.L.filter(z=>!["allie","surnb"].includes(z[0]));if(N.mo<=12){const a=G.mois(N),r=G.regle(N);if(a)N.sp.push(["ag",a]);if(r)N.sp.push(["reg",r])}for(const z of c.L)if(z[0]=="surnb")C.push({p:45,g:0,al:"victor",t:`${maj1(aux[z[1]])}, ${z[2]} soignants pour ${z[3]} nécessaires. Victor Salins ne renouvelle pas deux contrats. Dialogue −1.`});else if(z[0]=="allie")C.push({p:40,g:z[2],al:z[1],t:GST[z[1]][z[2]](aux[z[3]])})}const te=der?[]:M.tour(N);if(der)N.jet=Math.max(N.jet,2);{const z=C.find(c=>c.bg),d=Math.round(N.k)-(z?.bg[3]||0);if(N.libre&&z&&d){z.bg[5]=d;z.bg[3]=Math.round(N.k);const r=z.bg[3]-z.bg[0];z.g=r>=0;z.t=z.t.replace(/^La réserve [^.]*\./,`La réserve ${r?`${r>0?"gagne":"perd"} ${ke(Math.abs(r))}`:"ne bouge pas"}.`)}}for(const e of te){const t=texteE(e);if(t)C.push({p:30,g:e[0]=="tenu",al:["tenu","rate"].includes(e[0])?M.DEM[e[1]].q:e[0]=="limit"?"victor":"nadia",t})}
   C.sort((x,y)=>y.p-x.p);N.cr={nom:fait1,C:C.slice(0,6),d:dc1.sort((x,y)=>y[0]-x[0]).slice(0,4).map(z=>[z[1],z[2]]),der,log:N.log||[]};N.vue="compte";garde();compte()}
 function compte(){
   ecr="compte";N.vue="compte";const c=N.cr,ev=N.evq[0],e=ev&&evT(ev.id);musique(themeS(),tensionP());
@@ -4449,11 +4737,13 @@ function repJ(r){const e=evT(N.evq[0].id);if(e.j=="nego")N.negw=N.w;mesure(e.jt[
 function clicG0(b,d){
   if(!d.g)return false;const[k,v,w]=d.g.split(":");if(ecr=="crise"||ecr=="crisefin")return clicK(k,v,w);if(ina&&k=="fete"){finIna();return true}
   if(ecr=="revue"){if(k=="rv")revue(+v);return true}
-  if(ecr=="sp"){if(N.sp[0]?.[0]=="obj"){N.sp=[];N.obj.vu=1;debut();scrollTo(0,0);return true}if(k=="spd")return tranche(+v);if(k=="spn"){apresC();return true}if(k=="spr"){M.recomp(N,v);bruit("fin")}N.sp.shift();garde();apresC();scrollTo(0,0);return true}
+  if(ecr=="sp"){if(N.sp[0]?.[0]=="obj"){N.sp=[];N.obj.vu=1;debut();scrollTo(0,0);return true}if(k=="spd")return tranche(+v);if(k=="spa"){repA(+v);return true}if(k=="spg"){signe(+v);return true}if(k=="spn"){apresC();return true}if(k=="spr"){M.recomp(N,v);bruit("fin")}N.sp.shift();garde();apresC();scrollTo(0,0);return true}
   if(ecr=="compte"){if(k=="suite")apresC();if(k=="mini"){mini(evT(N.evq[0].id).j);scrollTo(0,0)}if(k=="rep"){const e=evT(N.evq[0].id),c=e.c[+v];if(c[1]>N.jet)return true;N.jet-=c[1];N.evc=(N.evc||0)+c[1];mesure(c[0],()=>appl(e.fil?M.filR(N,e.fil,+v):c[2],e.u),e.u);N.evq.shift();N.crv=1;garde();compte()}return true}
   if(ecr=="passe"){if(k=="saute")pas1?.();return true}
   const re=()=>{refait();panneau();maj();garde()},vb=()=>{const j=q1("[data-jet]"),c=innerWidth>999&&q1(`[data-b="${sel}"]`);if(j&&c)vole(j,c)},haut=()=>{$("a1pan").scrollTop=0},note=t=>{(N.log??=[]).push(t)};
+  if(["ga","gu","gp","gn"].includes(k)){clicA(k,v);return true}
   switch(k){
+    case"gc":gSel=v;ong="eq";re();haut();break;
     case"valide":valide();break;
     case"aller":if(w!="0"&&w)sel=w;ong=v;pq1=0;deplace=0;dit="";re();haut();break;
     case"zoom":{const z=[1,1.7,3],i=z.indexOf(zo)+ +v;if(z[i]){zo=z[i];taille()}break}
@@ -4481,7 +4771,7 @@ function clicG0(b,d){
 function remise(){stopG();mot=null;sel="urg";ong="si";cal=0;dit="";vit=0;zo=1;dedans=0;nd1=null;pose1=null;pq1=0;phase=0;poolC="";for(const k in HUM)delete HUM[k];if(!N.jet)M.tour(N)}
 
 /* ---------- les cinq jauges expliquées, et ceux qui veulent partir */
-const LCF={temps:"Le retour à la normale",heures:"Les heures dues",projets:"Vos projets",monde:"Le manque de soignants",attente:"Les malades sur des brancards",lits:"Les lits fermés",fatigue:"La fatigue",interim:"L'intérim",payees:"Les heures que vous avez payées",visites:"Vos visites",bouge:"Les agents déplacés",decisions:"Vos autres décisions",promesses:"Vos promesses",adjoints:"Vos adjoints",dehors:"Les événements",budget:"Le budget voté dépassé",crise:"Les crises",primes:"Les primes individuelles",scenes:"Vos réponses"};
+const LCF={temps:"Le retour à la normale",heures:"Les heures dues",projets:"Vos projets",monde:"Le manque de soignants",attente:"Les malades sur des brancards",lits:"Les lits fermés",fatigue:"La fatigue",interim:"L'intérim",payees:"Les heures que vous avez payées",visites:"Vos visites",bouge:"Les agents déplacés",decisions:"Vos autres décisions",promesses:"Vos promesses",adjoints:"Vos adjoints",dehors:"Les événements",budget:"Le budget voté dépassé",crise:"Les crises",primes:"Les primes individuelles",scenes:"Vos réponses",cadres:"Vos cadres",camps:"Les camps",regle:"Votre règlement"};
 const hh=n=>n>=1000?Math.round(n/100)*100:Math.round(n/10)*10,hs=n=>`${hh(n).toLocaleString("fr")} heures`;
 let jOuv=null;
 /* ce que chaque cause fera d'ici la fin du tour : le registre prévu, moins ce qui est déjà joué */
@@ -4562,6 +4852,101 @@ const DIT={3:"Bienvenue. Je regarde vos deux jauges les plus basses. Revenez ave
 const AIDJ={P:"Recrutez là où il manque du monde, et libérez des lits.",E:"Faites baisser la fatigue : des renforts, une salle de repos.",D:"Payez les heures dues et tenez vos promesses.",J:"Payez les heures dues, complétez les équipes, évitez l'intérim.",K:"Gardez de l'argent de côté et augmentez l'activité."};
 function objectifS(){const o=N.obj,R=o.L.map(([k,s])=>[k,s,Math.round(niv(k))]),ad=N.tutf;ecr="sp";musique("calme",.1);bruit("page");
   pose(nbs(`<div class="kal ksp kfi" style="--c:#152a63;--t:#fff"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ad?chefS({R,mois:o.m-1,tut:1}):OBJF[o.m](R)}</svg><div class="ktx"><h1>Vos objectifs, fin ${MOIS[o.m-1].toLowerCase()}</h1><p class="kgr">${ad?"L'administrateur provisoire":"Hélène Castaing"} : « ${ad?"Deux chiffres. C'est tout ce que je regarderai.":DIT[o.m]} »</p>${R.map(([k,s,v])=>`<div class="kob"><strong>${JG[k][0]} : ${v}, objectif ${s}</strong><p>${AIDJ[k]}</p></div>`).join("")}<button class="kgo" data-g="spok">C'est noté</button></div></div>`),"nu k");scrollTo(0,0)}
+/* ---------- les agents à l'écran : leurs épisodes dessinés, le règlement, le trombinoscope et les cartes */
+const G=A1G,P1=A1P,visG=(p,hu)=>{const k="g_"+p.id+hu;QUI[k]=[...p.v,hu];return k},gn=(id,x,y,s=.95,hu="neutre",pa=0)=>perso(visG({id,v:P1.FX[id][9]},hu),x,y,s,pa);
+const zzz=(x,y,c="#fff",n=3)=>rep(n,i=>`<g class="a1vent" style="animation-delay:${-i*.8}s">${dt(x+i*13,y-i*17,"z",c,15+i*7)}</g>`),fenO=(x,y,w,h,o,ci="#0a1536")=>dr(x,y,w,h,ci,'stroke="#fff" stroke-width="5"')+(o?dp(`M${x+w-3} ${y-7}q-34 ${h/2}-8 ${h+22}h20V${y-7}z`,"#7fb2d9",'class="rideau"')+dp(`M${x-2} ${y}l-20-7v${h+14}l20-7z`,"#e9e8e4"):dl(`M${x+w/2} ${y}v${h}`,"#fff",4));
+const dents=(x,y,s=1,i=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="a1vent" style="animation-duration:${.7+i%3*.2}s">${dp("M-15 0Q-15-15 0-15T15 0z","#e58a94")}${rep(5,k=>dr(-11+k*4.6,-4,4,6,"#fff"))}</g>${dp("M-15 4Q-15 17 0 17T15 4z","#e58a94")}${rep(5,k=>dr(-11+k*4.6,3,4,5,"#f6f6f3"))}</g>`;
+const tiroir=(x,y,o=0)=>dr(x,y,58,44,"#7d8fa3")+dr(x+4,y+4,50,36,o?"#17264f":"#a9b9c6")+(o?"":dr(x+20,y+18,18,5,"#44443f")),morgueS=(o=-1)=>salleS("#c3d3d9","#8fa3ad")+rep(10,i=>tiroir(12+(i%5)*68,16+(i/5|0)*52,i==o));
+const chienS=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${dr(-26,-14,6,14,"#6b3f22")}${dr(-12,-14,6,14,"#6b3f22")}${dr(10,-14,6,14,"#6b3f22")}${dr(20,-14,6,14,"#6b3f22")}${dp("M-30-14V-34H26V-14z","#8a4b12")}<g class="a1vent">${dl("M-29-32q-12-6-10-18","#8a4b12",6)}</g>${dp("M18-28V-54H42L54-42V-34H36V-28z","#8a4b12")}${dp("M20-54l-6 22 10-4z","#6b3f22")}${dc(36,-47,2,"#262624")}${dc(53,-42,3,"#262624")}${dr(4,-30,12,16,"#f0b91e")}${dr(6,-26,8,3,"#262624")}</g>`;
+const telB=(x,y,c="#c22d25",s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${dp("M-20 0L-14-20H14L20 0z",c)}${dc(0,-9,6,"#fff")}<g class="a1vent" style="animation-duration:.6s">${dp("M-24-22Q-24-34-10-34H10Q24-34 24-22H12V-26H-12V-22z",c)}</g></g>`,stele=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${dp("M-20 0V-40Q-20-58 0-58T20-40V0z","#8d97a8")}${dr(-3,-48,6,24,"#c9d0da")}${dr(-9,-41,18,6,"#c9d0da")}</g>`;
+const blocS=()=>salleS("#a9d3c9","#5d9c8f")+dr(172,0,8,24,"#9c9b95")+ovale(176,30,58,15,"#e9e8e4")+rep(5,i=>ovale(136+i*20,34,8,5,"#f0b91e",'class="led"')),tableO=(x,y,tete="#c98d63",dr1=0)=>dr(x,y,150,12,"#9c9b95")+dr(x+66,y+12,18,40,"#7d8fa3")+(dr1?"":dc(x+16,y-9,11,tete))+dp(`M${x+30} ${y}Q${x+40} ${y-26} ${x+74} ${y-24}T${x+148} ${y}z`,"#4fae88",'class="respire"');
+/* une scène par épisode, dans l'ordre des histoires */
+const SCA={
+gwen1:()=>dr(0,0,360,200,"#33436f")+dr(0,164,360,36,"#17264f")+fenO(232,26,76,88,1)+dc(284,48,11,"#f6f6f3")+lit(46,176,"#7fb2d9",1,"#e8b28c",130)+entre(.2,120,gn("gwen",218,194,.95,"neutre"),1)+bulle(150,40,"Il fait lourd, ici.",1.4,15),
+gwen2:()=>dr(0,0,360,200,"#2c3a66")+dr(0,164,360,36,"#17264f")+rep(3,i=>porte(150+i*68,56,44,108,"#8fa3c4"))+`<path d="M84 128Q150 100 176 160T260 150 300 184 350 176" pathLength="1" fill="none" stroke="#c22d25" stroke-width="17" stroke-dasharray="1" style="animation:ftrace 2.2s .2s both"/>`+gn("gwen",62,194,1,"gai")+rep(3,i=>dl(`M${74+i*9} 96l14 26`,"#f0b91e",3))+jeu("fgl",1.6,.5,fig("francoise",272,194,.8,0,"inquiet")+dr(250,128,44,15,"#c22d25")+dr(250,146,44,13,"#c22d25"),"--x:60px;--y:0px"),
+gwen3:()=>dr(0,0,360,200,"#8fc0e4")+hopK(12,40,"#e9e8e4","#f0b91e",4)+dr(0,166,360,34,"#55554f")+entre(.2,230,`<g transform="translate(-60 -44) scale(1.25)">${autoK(236,186,"#c22d25")}</g>`+dr(226,128,12,56,"#f0b91e")+dp("M232 128q-26-22-28-4t28 4q26-22 28-4t-28 4z","#f0b91e"),1.2)+gn("gwen",120,194,.95,"inquiet")+bulle(126,40,"Et les vitesses ?",1.6,15),
+gwen4:()=>nuitK()+dr(66,26,228,140,"#26335c")+rep(15,i=>{const x=82+(i%5)*42,y=38+(i/5|0)*40;return dr(x,y,24,26,"#0a1230")+saute2(.3+i*.17,dr(x,y,24,26,"#f0b91e")+dr(x-7,y-2,6,30,"#fff"))})+dr(162,146,36,20,"#7fb2d9")+entre(.4,-170,gn("gwen",318,196,.72,"gai"),2.2),
+gwen5:()=>dr(0,0,360,200,"#17264f")+dr(98,8,164,184,"#cfe0ee",'class="neon"')+dr(106,16,148,168,"#0a1230")+`<g opacity=".95">${dc(180,52,20,"#cfe0ee")}${dc(180,28,9,"#cfe0ee")}${dl("M167 52h9M184 52h9","#0a1230",4)}${dl("M173 63h14","#0a1230",3)}${dr(177,74,6,58,"#cfe0ee")}${rep(4,i=>dl(`M${156+i*2} ${88+i*10}Q180 ${80+i*10} ${204-i*2} ${88+i*10}`,"#cfe0ee",4))}${dl("M156 84L146 132M204 84L214 132M176 132L166 182M184 132L194 182","#cfe0ee",6)}</g>`+zzz(212,46)+gn("fabrice",40,196,.8,"inquiet")+fig("roche",320,196,.8,0,"neutre"),
+dylan1:()=>salleS("#cfe6da","#8fc0a6")+dp("M96 128H330L312 188H114z","#7fb2d9")+dr(90,120,246,12,"#23479a")+rep(11,i=>jeu("fgl",.2+i*.12,.3,dents(120+(i%6)*38,i<6?112:86,.95,i),"--y:-110px;--x:0px"))+gn("dylan",48,194,.95,"inquiet")+bulle(70,30,"Ça va aller.",1.9,15),
+dylan2:()=>dr(0,0,360,200,"#f2a7c0")+dr(120,6,122,190,"#262624")+dr(128,16,106,166,"#f0b91e")+`<g class="a1vent" style="animation-duration:.9s">${fig("francoise",180,184,.95,1,"gai")}${dl("M160 73h17M183 73h17M160 70h40","#262624",9)}</g>`+rep(6,i=>`<g class="a1vent" style="animation-delay:${-i*.5}s">${dp(`M${212+(i%2)*14} ${164-i*24}c-8-10-20 0 0 11 20-11 8-21 0-11z`,"#c22d25")}</g>`)+gn("dylan",62,194,.9,"gai")+saute2(.8,dr(250,30,106,34,"#fff")+dt(259,53,"2 000 000","#c22d25",16)),
+dylan3:()=>dr(0,0,360,200,"#a9b9c6")+dr(0,164,360,36,"#7d8fa3")+dr(92,14,182,152,"#44443f")+dr(100,22,166,144,"#e9e8e4")+dr(166,2,34,12,"#262624")+dt(172,12,"−1","#f0b91e",11)+dr(110,140,128,10,"#9c9b95")+dc(126,158,7,"#262624")+dc(222,158,7,"#262624")+dp("M150 140Q170 118 236 140z","#fff")+jeu("fgl",.9,.25,fig("bernard",146,172,.72,1,"dur")+dr(108,118,130,22,"#fff")+dr(112,140,124,10,"#9c9b95"),"--y:46px;--x:0px")+dl("M232 128l22 12","#262624",2)+dr(246,134,30,20,"#f0b91e")+gn("edmond",310,196,.9,"inquiet")+bulle(152,30,"Plaît-il ?",1.3,16),
+dylan4:()=>salleS("#7fb2d9","#5b89ad")+table(160)+jeu("fgl",.2,.5,`<g transform="rotate(-5 170 90)">${dr(96,28,150,124,"#fff")}${dt(110,52,"Mes compétences","#262624",14)}${dt(110,78,"1. Les crises","#c22d25",17)}${dt(110,98,"(les miennes)","#262624",13)}${rep(3,i=>dr(110,112+i*11,[108,86,98][i],5,"#d2d1cc"))}</g>`,"--y:-160px;--x:0px")+gn("dylan",302,196,.98,"gai")+gn("gwen",44,196,.9,"neutre"),
+fabrice1:()=>salleS("#dfe3ea","#b9bfcc")+rep(2,j=>dr(24,70+j*62,214,8,"#8a4b12"))+saute2(.2,dc(54,48,14,"#f0b91e")+dr(47,60,14,10,"#9c9b95"))+saute2(.4,dp("M88 70V44l6-8V26h12v10l6 8v26z","#197754"))+saute2(.6,dr(132,40,16,30,"#262624")+rep(6,i=>dc(136+(i%2)*8,46+(i/2|0)*7,2,"#f0b91e")))+saute2(.8,dp("M172 70l8-34 14-6 8 8-8 32z","#e0752d")+dp("M190 30l8-14 6 4-6 14z","#4fae88"))+saute2(1,dc(62,112,18,"#c22d25")+dc(62,112,9,"#fff"))+saute2(1.2,dr(98,94,42,38,"#6a3f9c")+dt(107,121,"n° 9","#fff",13))+saute2(1.4,dp("M164 132V98q18-14 36 0v34z","#7fb2d9")+dr(174,84,16,10,"#262624"))+gn("fabrice",296,196,1,"neutre")+bulle(262,26,"Tombé dessus.",1.8,15),
+fabrice2:()=>salleS("#a9c1c9","#7d979f")+dr(70,8,4,24,"#262624")+dr(286,8,4,24,"#262624")+rep(3,i=>jeu("fgl",.2+i*.3,.4,dr(48,24+i*30,264,27,["#c22d25","#e0752d","#197754"][i])+dt(60,43+i*30,["Mort dans l'heure","Mort dans la journée","Mal au doigt"][i],"#fff",16)+dp(`M284 ${30+i*30}l16 8-16 8z`,"#fff"),"--y:-130px;--x:0px"))+["francoise","bernard","patrice","kevin"].map((k,i)=>fig(k,64+i*58,214,.72,0,["inquiet","triste","inquiet","gai"][i])).join("")+gn("fabrice",318,204,.8,"neutre"),
+fabrice3:()=>dr(0,0,360,110,"#8fc0e4")+dc(56,40,24,"#f0b91e")+dr(0,86,360,60,"#2f6db3")+rep(13,i=>`<g class="a1vent" style="animation-delay:${-i*.4}s">${dc(20+i*27,104+(i%3)*13,8,["#c98d63","#f0c9a8","#8a5a3c"][i%3])}</g>`)+dr(0,142,360,58,"#f3d9a4")+dl("M250 60V170","#8a4b12",5)+dp("M186 66Q250 10 314 66z","#c22d25")+dl("M200 176L228 150H296L318 178","#197754",7)+gn("fabrice",264,190,.78,"las")+bulle(150,60,"Suivant !",1.1,17),
+fabrice4:()=>salleS("#f3d9a4","#cfae6c")+gn("fabrice",116,196,1.05,"inquiet")+dl("M144 118L206 92M144 126L206 98","#9c9b95",5)+`<g class="a1vent">${dr(200,54,96,68,"#fff")}${dl("M200 54l48 36 48-36","#d2d1cc",4)}${dc(248,90,13,"#c22d25")}${dp("M248 98c-14-10-6-17 0-10 6-7 14 0 0 10z","#fff")}</g>`+bulle(100,34,"C'est grave ?",1,16),
+fabrice5:()=>dr(0,0,360,200,"#f0b98a")+dr(0,164,360,36,"#8a5a3c")+dr(212,26,92,140,"#fff")+dr(220,34,76,132,"#f0b91e")+dc(86,62,40,"#fff",'stroke="#262624" stroke-width="6"')+dl("M86 62L72 85M86 62L89 32","#262624",5)+dt(60,130,"7 h 02","#262624",22)+entre(.3,-110,gn("fabrice",258,194,.9,"neutre")+dr(276,146,30,34,"#8a4b12"),1.4),
+gaspard1:()=>dr(0,0,360,200,"#33436f")+dr(0,164,360,36,"#17264f")+dr(186,18,102,152,"#c22d25")+dr(194,26,66,102,"#cfe0ee",'class="neon"')+rep(9,i=>dr(200+(i%3)*20,34+(i/3|0)*31,13,22,["#f0b91e","#4fae88","#e0752d","#23479a"][i%4]))+dr(266,40,14,30,"#262624")+dr(206,138,52,18,"#262624")+gn("gaspard",126,196,1,"las")+`<path d="M122 122Q150 152 174 118T194 96" fill="none" stroke="#262624" stroke-width="4"/>`+dc(196,94,9,"#9c9b95")+bulle(116,30,"Respirez fort.",1,16),
+gaspard2:()=>nuitK("#17264f","#0a1536")+table(146,"#6b3a0d")+dp("M262 146V96l-34-30","none",'stroke="#9c9b95" stroke-width="6"')+dp("M206 74l34-26 14 22-32 20z","#c22d25")+dp("M214 88L150 146H276L240 80z","#f0b91e",'opacity=".28" class="lampe"')+rep(5,i=>jeu("fgl",.2+i*.18,.3,`<g transform="rotate(${-8+i*4} ${120+i*20} 134)">${dr(100+i*26,112,40,32,"#fff")}${dl(`M${106+i*26} 122h26M${106+i*26} 130h20`,i%2?"#c22d25":"#23479a",3)}</g>`,"--y:-130px;--x:0px"))+gn("gaspard",62,196,1,"inquiet")+bulle(118,40,"Neuf. Oh non.",1.5,15),
+gaspard3:()=>salleS("#cfe0ee","#8fa9c0")+table(142,"#8a4b12")+gn("gaspard",92,232,1,"las")+dr(64,112,64,30,"#23479a")+zzz(116,86,"#23479a")+dr(56,142,90,10,"#8a4b12")+fig("bernard",262,214,1,1,"gai")+telB(196,142,"#c22d25",.9)+bulle(250,24,"Il dort. J'écoute.",1.2,15),
+gaspard4:()=>salleS("#f2c9a7","#c98d63")+dr(98,18,216,124,"#fff")+dr(204,18,5,124,"#262624")+dt(118,42,"Ici, contre","#c22d25",15)+dt(224,42,"Ici, pour","#197754",15)+saute2(.5,dt(120,74,"Tout","#262624",26))+saute2(1.1,dl("M114 66L188 62","#c22d25",6))+saute2(1.6,dt(222,74,"Le café","#262624",20))+saute2(2,dt(222,102,"Vous ?","#262624",20))+gn("gaspard",56,196,1.02,"neutre"),
+hortense1:()=>blocS()+tableO(124,140)+gn("hortense",68,196,.98,"neutre",1)+dr(80,104,42,28,"#c22d25")+dr(99,104,4,28,"#fff")+`<g transform="rotate(16 306 190)">${fig("roche",306,196,.92,0,"las")}</g>`+zzz(150,104)+zzz(300,60,"#fff",2)+bulle(100,26,"Article 14, alinéa 3",.6,14),
+hortense2:()=>dr(0,0,360,200,"#7fb2d9")+dr(0,166,360,34,"#55554f")+hopK(-30,40,"#e9e8e4","#f0b91e",4)+dr(256,40,104,126,"#fff")+dr(256,40,104,18,"#6a3f9c")+dr(286,112,40,54,"#cfe0ee")+rep(14,i=>`<g class="fneige" style="animation-delay:${-i*.27}s;animation-duration:2.4s">${dr(258+(i*37)%92,56+(i*17)%30,16,9,"#4fae88")}</g>`)+gn("hortense",180,196,1,"neutre")+bulle(170,30,"Le double ?",1,17),
+hortense3:()=>blocS()+tableO(116,146,"",1)+jeu("fgl",.7,.25,fig("patrice",146,186,.86,1,"gai")+dr(114,144,78,14,"#9c9b95"),"--y:50px;--x:0px")+fig("roche",276,196,.95,0,"inquiet")+gn("hortense",58,196,.95,"inquiet")+bulle(200,56,"Un peu à gauche.",1.2,15),
+hortense4:()=>dr(0,0,360,200,"#23479a")+dc(300,38,20,"#f0b91e")+rep(12,i=>dc(20+(i*53)%340,14+(i*23)%50,1.6,"#fff"))+dr(0,166,360,34,"#17326f")+rep(3,i=>dl(`M${26+i*100} 84Q${76+i*100} 158 ${126+i*100} 84`,["#c22d25","#4fae88","#e0752d"][i],14)+dc(48+i*100,104,11,["#c98d63","#f0c9a8","#8a5a3c"][i])+zzz(58+i*100,84,"#fff",2)+dr(22+i*100,76,6,92,"#8a4b12"))+dr(322,76,6,92,"#8a4b12")+gn("hortense",180,204,.72,"gai",1),
+moussa1:()=>salleS("#f0b91e","#c98d0b")+rep(4,i=>dl(`M180 ${112+i*7}Q${130-i*8} ${120-i*18} ${96-i*14} ${150-i*36}M180 ${112+i*7}Q${230+i*8} ${120-i*18} ${264+i*14} ${150-i*36}`,"#fff",11,'stroke-linecap="round"'))+gn("moussa",180,198,1.12,"gai")+[telB(94,158,"#c22d25",.8),dr(64,96,38,26,"#23479a"),dr(52,54,36,28,"#fff")+dl("M58 64h24M58 72h16","#262624",3),dc(56,40,15,"#4fae88"),chienS(268,166,.62),dr(262,94,34,28,"#8a4b12"),dp("M274 78l8-24h16l8 24z","#e0752d"),dr(292,18,28,34,"#c22d25")].map((s,i)=>saute2(.15+i*.15,s)).join(""),
+moussa2:()=>dr(0,0,360,200,"#cfe0ee")+dr(0,164,360,36,"#8fa9c0")+rep(3,i=>jeu("fgl",1.2+i*.1,.2,fig(["ines","kevin","samira"][i],24+i*30,186,.55,0,"gai"),"--y:50px;--x:0px"))+fig("roche",268,232,1.6,0,"dur")+gn("moussa",136,196,.8,"inquiet",1)+saute2(.7,dr(82,14,104,52,"#c22d25")+dp("M124 64l8 18 12-18z","#c22d25")+dt(98,53,"Non.","#fff",34)),
+moussa3:()=>salleS("#cfe6da","#8fc0a6")+lit(210,180,"#7fb2d9",1,"#f0c9a8",130)+entre(.2,-160,chienS(146,190,1.25),1.2)+gn("moussa",50,196,.95,"gai")+bulle(262,92,"Docteur !",1.5,17),
+moussa4:()=>dr(0,0,360,200,"#c22d25")+rep(9,i=>`<g class="a1vent" style="animation-delay:${-i*.3}s">${fig(["ines","kevin","samira","marthe","patrice","francoise","thomas","yanis","odile"][i],20+i*40,222,.62,0,"gai")}</g>`)+dr(70,14,220,40,"#fff")+dt(88,41,"Moussa ! Moussa !","#c22d25",22)+dl("M74 54V130M286 54V130","#8a4b12",5)+dr(136,142,88,60,"#8a4b12")+gn("moussa",180,164,.86,"inquiet"),
+yvette1:()=>salleS("#e8b28c","#a3684a")+dr(150,20,188,126,"#44443f")+rep(28,i=>dc(166+(i%7)*26,38+(i/7|0)*26,6,(i*5)%4?"#262624":"#f0b91e",(i*5)%4?"":'class="led"'))+rep(4,i=>dl(`M${170+i*44} 160Q${190+i*30} ${90+i*8} ${192+i*26} ${38+(i%3)*26}`,["#c22d25","#4fae88","#7fb2d9","#f0b91e"][i],5))+table(154,"#6b3a0d")+gn("yvette",86,196,1.05,"gai",1)+bulle(96,28,"Ne quittez pas.",.8,15),
+yvette2:()=>dr(0,0,360,200,"#f0b91e")+gn("yvette",180,206,1.2,"neutre")+rep(8,i=>saute2(.2+i*.16,`<g>${dr([10,20,8,54,252,262,250,216][i],[20,62,104,146,18,60,102,146][i],[94,82,98,78,98,84,92,88][i],26,"#fff")}${dt([18,28,16,62,260,270,258,224][i],[38,80,122,164,36,78,120,164][i],["Il divorce","Elle part","Mardi, 9 h","La cadre","Le dentiste","Il postule","Qui ? Lui ?","Encore lui"][i],"#262624",14)}</g>`)),
+yvette3:()=>nuitK("#26335c","#17264f")+dc(306,36,16,"#e9e8e4")+[[64,188,1.1],[146,176,.9],[222,190,1.15],[304,178,.95]].map(([x,y,s])=>stele(x,y,s)).join("")+[[64,120],[222,118]].map(([x,y],i)=>saute2(.4+i*.5,telB(x,y,"#c22d25",.72))).join("")+saute2(1.4,dr(94,22,166,42,"#fff")+dt(104,40,"Si vous êtes décédé,","#262624",14)+dt(104,56,"tapez 4.","#c22d25",14)),
+yvette4:()=>dr(0,0,180,200,"#17264f")+dr(180,0,180,200,"#f2c9a7")+dr(18,28,54,62,"#0a1230",'stroke="#33436f" stroke-width="5"')+dc(50,48,8,"#f6f6f3")+dr(0,166,180,34,"#0a1230")+dr(180,166,180,34,"#c98d63")+fig("bernard",104,196,.95,0,"triste")+telB(148,164,"#44443f",.7)+gn("yvette",250,196,.95,"gai",1)+telB(308,164,"#c22d25",.7)+`<path d="M148 138Q230 60 308 138" pathLength="1" fill="none" stroke="#f0b91e" stroke-width="5" stroke-dasharray="1" style="animation:ftrace 1.8s .4s both"/>`+dc(322,44,22,"#fff",'stroke="#262624" stroke-width="4"')+dl("M322 44V28M322 44L312 52","#262624",3)+bulle(236,28,"Ciel dégagé.",1.8,15),
+edmond1:()=>morgueS()+dr(270,134,34,30,"#c22d25")+dc(279,149,7,"#262624")+dl("M296 134l10-18","#262624",3)+dp("M60 164l-6-22H88l-6 22z","#e0752d")+rep(4,i=>`<g class="a1vent" style="animation-delay:${-i*.5}s">${ovale(56+i*10,130-(i%2)*14,6,15,"#197754")}</g>`)+gn("edmond",182,196,1.02,"neutre")+bulle(182,34,"Aucune plainte.",.9,16),
+edmond2:()=>morgueS()+dp("M60 148H300L316 200H44z","#fff")+rep(5,i=>dp(`M${70+i*50} 148h24l6 52h-28z`,"#c22d25"))+dr(168,118,14,30,"#197754")+rep(3,i=>dc(106+i*76,144,13,"#e9e8e4")+dc(106+i*76,142,7,"#e0752d"))+gn("edmond",180,190,.72,"gai")+fig("kevin",46,196,.82,0,"gai")+fig("ines",318,196,.82,0,"gai"),
+edmond3:()=>morgueS(2)+gn("edmond",180,196,.95,"inquiet")+fig("francoise",40,198,.82,0,"triste")+fig("patrice",92,198,.82,0,"triste")+fig("thomas",270,198,.82,0,"triste")+fig("odile",322,198,.82,0,"triste")+rep(8,i=>`<g class="fneige" style="animation-delay:${-i*.4}s;animation-duration:1.6s">${ovale([34,46,86,98,264,276,316,328][i],107,2.4,4,"#23479a")}</g>`)+saute2(1,dt(168,50,"?","#f0b91e",34)),
+edmond4:()=>morgueS()+rep(12,i=>dp(`M${6+i*30} 0h26l-13 22z`,["#c22d25","#f0b91e","#4fae88","#fff"][i%4]))+rep(5,i=>`<g class="a1vent" style="animation-delay:${-i*.6}s">${dl(`M${36+i*72} 74v44`,"#262624",1.6)}${ovale(36+i*72,58,14,18,["#c22d25","#f0b91e","#23479a","#4fae88","#e0752d"][i])}</g>`)+dr(138,154,84,46,"#fff")+dr(146,136,68,18,"#f2a7c0")+rep(5,i=>dr(154+i*13,124,4,12,"#23479a")+dc(156+i*13,121,3,"#f0b91e",'class="led"'))+gn("edmond",88,196,.95,"gai",1)+fig("samira",270,196,.88,0,"gai")+fig("kevin",324,196,.85,0,"gai")};
+/* une scène par règle */
+const SCR={
+rappel:()=>dr(0,0,360,200,"#f2c9a7")+dr(0,160,360,40,"#c98d63")+dr(34,22,70,58,"#7fb2d9",'stroke="#fff" stroke-width="6"')+dc(84,42,9,"#f0b91e")+dr(170,132,150,34,"#197754")+dr(160,104,18,62,"#145f43")+dr(312,104,18,62,"#145f43")+dc(196,120,13,"#f0c9a8")+dp("M206 132Q230 106 306 130z","#7fb2d9",'class="respire"')+zzz(206,96)+telB(120,160,"#c22d25",1.1)+dl("M94 118l-12-8M146 118l12-8M120 112V98","#c22d25",4,'class="led"')+chienS(54,196,.8),
+visite:()=>salleS("#a9d3c9","#5d9c8f")+rep(9,i=>jeu("fgl",.1+i*.12,.35,fig(["patrice","francoise","yanis","josiane","thomas","ines","bernard","odile","kevin"][i],20+i*40,150,.62,0,i%3?"gai":"neutre"),"--y:-140px;--x:0px"))+lit(120,196,"#7fb2d9",1,"#e8b28c",140)+dr(286,154,38,8,"#262624")+dr(290,162,30,26,"#c22d25")+rep(3,i=>dc(296+i*9,146-i*7,5+i*2,"#e9e8e4",'class="a1fumee"')),
+erreur:()=>salleS("#dfe3ea","#b9bfcc")+table(158,"#8a4b12")+dr(134,72,92,86,"#23479a")+dr(150,84,60,8,"#0a1536")+dt(150,120,"Erreurs","#fff",17)+rep(8,i=>jeu("fgl",.2+i*.16,.35,`<g transform="rotate(${(i*23)%30-15} ${150+i*9} 60)">${dr(136+i*9,46-(i%3)*10,30,38,i%3?"#fff":"#f0b91e")}</g>`,"--y:-110px;--x:0px"))+gn("gaspard",62,196,.95,"inquiet")+fig("castaing",300,196,.95,0,"neutre"),
+parking:()=>dr(0,0,360,200,"#55554f")+rep(6,i=>dr(24+i*58,20,4,70,"#fff"))+rep(5,i=>i==2?"":`<g transform="translate(${56+i*58} 88) scale(.56)">${autoK(0,0,["#c22d25","#23479a","","#f0b91e","#4fae88"][i])}</g>`)+dc(172,66,20,"#23479a")+dt(165,74,"P","#fff",22)+rep(3,i=>entre(.3+i*.4,-280,autoK(70+i*108,190,["#e0752d","#6a3f9c","#fff"][i]),1.2))+saute2(1.6,dp("M140 122Q146 92 176 92T212 122z","#3a2418")+rep(7,i=>dl(`M${148+i*9} ${106-Math.abs(3-i)*-2}l${-6+i*2}-14`,"#8a5a3c",4))+dc(216,117,7,"#c98d63")+dc(222,116,2.4,"#262624")),
+mail:()=>nuitK()+dr(80,28,200,122,"#262624")+dr(88,36,184,106,"#cfe0ee")+rep(5,i=>jeu("fgl",.3+i*.25,.3,dr(96,44+i*19,168,15,i?"#fff":"#f0b91e")+dt(102,56+i*19,["Bien reçu.","Bien reçu aussi.","Qui êtes-vous ?","Retirez-moi de la liste","Bien reçu."][i],"#262624",11.5),"--y:60px;--x:0px"))+dr(150,150,60,12,"#262624")+table(162,"#6b3a0d")+dc(300,44,22,"#fff",'stroke="#9c9b95" stroke-width="4"')+dl("M300 44L296 31M300 44L285 53","#262624",3)+fig("odile",42,200,.85,0,"las"),
+pot:()=>salleS("#f2a7c0","#c2738e")+table(152,"#8a4b12")+rep(5,i=>dr(100+i*36,116,14,36,"#197754")+dr(103+i*36,104,8,14,"#f0b91e"))+rep(4,i=>jeu("fgl",.5+i*.3,.6,dc(108+i*50,40-(i%2)*14,5,"#8a4b12"),"--y:70px;--x:0px"))+fig("josiane",46,196,.95,1,"gai")+fig("victor",314,196,.95,0,"triste")+bulle(284,30,"Encore ?",1.5,17),
+tenue:()=>dr(0,0,360,200,"#cfe0ee")+dr(0,164,360,36,"#8fa9c0")+dl("M20 30H340","#262624",5)+rep(6,i=>`<g class="a1vent" style="animation-delay:${-i*.4}s">${dl(`M${50+i*52} 30v14`,"#262624",3)}${dp(`M${50+i*52} 42l24 12-6 14-6-3v44h-24V65l-6 3-6-14z`,["#fff","#7fb2d9","#4fae88","#f0b91e","#e0752d","#c22d25"][i])}</g>`)+fig("bernard",96,204,.72,0,"gai")+dr(120,162,28,22,"#fff")+fig("yanis",236,204,.72,0,"inquiet"),
+silence:()=>nuitK()+lit(30,186,"#7fb2d9",1,"#f0c9a8",120)+dc(52,122,3,"#fff")+dl("M50 128h8","#262624",2)+entre(.3,150,dr(196,138,70,26,"#c22d25")+dr(210,122,30,18,"#262624")+dc(206,168,12,"#262624")+dc(256,168,12,"#262624")+dl("M262 140L306 96","#9c9b95",6)+fig("yanis",316,196,.85,0,"gai"),1.6)+rep(3,i=>dl(`M${176-i*14} ${130-i*6}q-10 18 0 36`,"#f0b91e",5,'class="led"'))+saute2(1.7,dr(130,24,104,38,"#262624")+dt(140,51,"92 dB","#f0b91e",26))};
+const cadreG=(sv,h1,tx,x,c="#152a63",cl="")=>{pose(nbs(`<div class="kal ksp ${cl}" style="--c:${c};--t:#fff"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sv}</svg><div class="ktx"><h1>${h1}</h1><p class="kgr">${tx}</p>${x}</div></div>`),"nu k");scrollTo(0,0)};
+const cherT=e=>+((e.match(/(?:^| )K-(\d+)/)||[])[1]||0),etR=r=>`<span class="a1et">${r.d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join("")}</span>`;
+/* un épisode : la scène et les réponses, puis ce qui arrive */
+function episodeS(id){const k=G.qui(id),p=P1.fiche(N,k),e=G.EP[id];bruit("tel");musique("nuit",.05);
+  cadreG(SCA[id](),`${p.pn} ${p.nm}`,h(e.t),`<div class="krc kdo">${e.c.map((c,i)=>{const kk=cherT(c[2]);return`<button data-g="spa:${i}" ${c[1]>N.jet||kk>10&&kk>N.k+60?"disabled":""}><strong>${h(c[0])}</strong>${c[1]||kk?`<span class="a1px">${c[1]?dj(c[1]):""}${kk?`<em>${ke(kk)}</em>`:""}</span>`:""}</button>`}).join("")}</div>`,"#262624","kfi")}
+function repA(i){const id=N.sp[0][1],k=G.qui(id),p=P1.fiche(N,k),c=G.EP[id].c[i];if(!c||c[1]>N.jet)return;N.jet-=c[1];mesure(c[0],()=>appl(A1N.dure(N,c[2]),p.u),p.u);G.choix(N,id,i);P1.suite(N,id,i);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("page");ecr="sp";
+  cadreG(SCA[id](),h(c[0]),h(c[3]),etR(r)+`<button class="kgo" data-g="spn">Continuer</button>`)}
+/* une règle à signer */
+const quoiR=e=>{const L=(e||"").split(" ").filter(z=>/^(m|z)\./.test(z)).map(z=>{const m=z.match(/^(m|z)\.(\w+?)([+-]\d+)$/),v=+m[3];return m[1]=="m"?[`${JG[m[2]][0]} ${v>0?"+":"−"}${Math.abs(v)} par mois`,v>0]:[`${v>0?"+":"−"}${Math.abs(v)} 000 € par semaine`,v>0]});return L.map(([t,b])=>`<i class="${b?"bien":"mal"}">${t}</i>`).join("")};
+function regleS(id){const R=G.RG[id];bruit("page");musique("serveur",.05);cadreG(SCR[id](),R.t,`${h(R.s)} Votre signature vaudra jusqu'à la fin.`,`<div class="krc kdo">${R.c.map((c,i)=>{const kk=cherT(c[2]);return`<button data-g="spg:${i}" ${kk>10&&kk>N.k+60?"disabled":""}><strong>${h(c[0])}</strong><span>${h(c[1])}</span><span class="a1et">${quoiR(c[2])}</span></button>`}).join("")}</div>`,"#23479a","kfi")}
+function signe(i){const id=N.sp[0][1],R=G.RG[id],c=R.c[i];if(!c)return;mesure(c[0],()=>appl(A1N.dure(N,c[2]),"med"),"med");(N.reg??=[]).push([id,i]);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("bien");ecr="sp";
+  cadreG(dr(0,0,360,200,"#23479a")+`<g transform="rotate(-3 180 100)">${dr(76,14,208,178,"#fff")}${dt(94,42,"Règlement intérieur","#262624",17)}${rep(5,k=>dr(94,58+k*13,[168,150,172,120,160][k],6,"#d2d1cc"))}</g>`+`<path d="M112 156q14-30 22-8t18-10 12 14 20-22 10 20 30-14 26 6" pathLength="1" fill="none" stroke="#23479a" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" style="animation:ftrace 1.1s .3s both"/>`+`<g style="animation:ftampon .4s 1.5s both;transform-origin:262px 126px"><g transform="rotate(-12 262 126)">${dr(216,108,92,36,"#c22d25")}${dt(227,133,"SIGNÉ","#fff",24)}</g></g>`,h(c[0]),h(c[1])+".",etR({d:r.d.filter(z=>z[0]!="Chaque semaine")})+`<span class="a1et">${quoiR(c[2])}</span><button class="kgo" data-g="spn">Afficher dans le hall</button>`,"#152a63","kfi")}
+/* ---------- l'onglet Agents */
+let gSel=null,gU="urg",gRet=0;
+const minois=(p,hu,c)=>`<svg viewBox="-34 -142 68 64" aria-hidden="true">${dr(-34,-142,68,64,c)}${perso(visG(p,hu),0,0,1.05,0)}</svg>`,humA=v=>v>62?"gai":v>44?"neutre":v>28?"las":"dur",coulH=v=>v>62?"#4fae88":v>44?"#cfe0ee":v>28?"#e0752d":"#c22d25",grade=p=>P1.GR[p.g][p.f],pense=(p,v)=>typeof p.id=="string"?G.AG[p.id][v>44?3:4]:P1.TR[p.t][v>44?3:4];
+const effC=e=>Object.entries(e).filter(z=>z[1]).map(([k,v])=>{const s=v>0?"+":"−",a=Math.abs(v).toLocaleString("fr");return k=="k"?[`Réserve ${s}${a} 000 €`,v>0]:k=="us"?[`Fatigue du service ${s}${Math.abs(v*.6).toFixed(1).replace(".",",")} %`,v<0]:k=="dette"?[`Heures dues ${s}${a}`,v<0]:k=="fid"?[v>0?"Les recrues restent plus":"Les recrues partent plus",v>0]:[`${JG[k][0]} ${s}${a}`,v>0]}).map(([t,b])=>`<i class="${b?"bien":"mal"}">${t}</i>`).join("");
+/* l'hémicycle : un siège par agent, à la couleur de son camp */
+function hemi(){const T=P1.CK2.map(c=>[c,P1.nbC(N,c)]),tot=P1.UK.reduce((s,u)=>s+N.gens[u].length,0),L=[];for(const c of["heures","modernes",null,"anciens","comptes"]){const n=c?T.find(t=>t[0]==c)[1]:tot-T.reduce((s,t)=>s+t[1],0);for(let i=0;i<n;i++)L.push(c)}
+  const S=[],R=[62,78,94,110,126,142],su=R.reduce((a,b)=>a+b,0);let re=L.length;R.forEach((r,j)=>{const n=j==R.length-1?re:Math.round(L.length*r/su);re-=n;for(let i=0;i<n;i++){const a=Math.PI*(1-(n>1?i/(n-1):.5));S.push([a,180+r*Math.cos(a),156-r*Math.sin(a)])}});S.sort((a,b)=>b[0]-a[0]);
+  return`<svg class="a1hem" viewBox="24 6 312 168" role="img" aria-label="${T.map(([c,n])=>`${P1.CA[c][0]} : ${n}`).join(", ")}">${S.map(([,x,y],i)=>dc(x.toFixed(1),y.toFixed(1),5.6,L[i]?P1.CA[L[i]][5]:"#b9b8b2")).join("")}<text x="180" y="150" text-anchor="middle" class="a1hn">${tot}</text><text x="180" y="168" text-anchor="middle" class="a1ht">agents</text></svg>`}
+const etatC=v=>v>=66?"Contents":v<=32?"En colère":v<45?"Agacés":"Calmes";
+function carteA(){const p=P1.fiche(N,gSel),v=P1.humeur(N,p),po=P1.poste(N,gSel),hu=humA(v),C=p.c&&P1.CA[p.c],pr=P1.peutProm(N,gSel),L=Object.keys(P1.PO).filter(k=>N.po[k]!==gSel&&(!P1.PO[k][1]||P1.PO[k][1]==p.u)),bg=UN[p.u][1],tt=UN[p.u][2];
+  return`<button class="a1rt" data-g="ga:">Retour aux agents</button><article class="a1ca" style="--c:${bg};--t:${tt}"><svg viewBox="0 0 360 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${dr(0,0,360,190,bg)}${dc(180,120,104,coulH(v))}${rep(p.g+1,i=>dp("M0-13L4-4 13-4 6 2 9 12 0 6-9 12-6 2-13-4-4-4z","#f0b91e",`transform="translate(${28+i*30} 28)" stroke="#262624" stroke-width="2"`))}${perso(visG(p,hu),180,262,1.72,v>44?1:0)}${N.gx[gSel]?.va?dr(250,18,96,30,"#c22d25")+dt(262,39,"Va partir","#fff",17):""}</svg>
+  <div class="a1cn"><h2>${h(p.pn)} ${h(p.nm)}</h2><p>${h(maj1(p.me))}, ${grade(p).toLowerCase()}. ${p.a?`${nb(p.a,"an")} de maison.`:"Tout juste arrivé"+(p.f?"e":"")+"."}</p></div><blockquote>${h(pense(p,v))}</blockquote>
+  <dl><div><dt>Humeur</dt><dd>${v} sur 100<div class="a1mo"><i style="width:${v}%;background:${v>44?"#197754":v>28?"#e0752d":"#c22d25"}"></i></div></dd></div><div><dt>Caractère</dt><dd>${P1.TR[p.t][0][p.f]}. ${h(P1.TR[p.t][1])}</dd></div><div><dt>Camp</dt><dd>${C?`<b style="color:${C[5]=="#d06a12"?"#a34f08":C[5]}">${C[0]}</b>. ${C[1]}.`:"Aucun. Vote selon le menu du self."}</dd></div>${po?`<div><dt>Poste</dt><dd>${P1.PO[po][0]}</dd></div>`:""}</dl>
+  <div class="a1act"><button data-g="gp" ${pr?"":"disabled"}><strong>${p.g>2?"Au sommet de la grille":`Promouvoir : ${P1.GR[Math.min(3,p.g+1)][p.f].toLowerCase()}`}</strong>${p.g>2?"":`<span class="a1px"><em>4 000 €, puis 300 € par semaine</em></span><span class="a1tx">${(N.pro1||0)>1?"Deux promotions par mois au plus.":`Humeur +30.${C?` ${C[0]} : contents. ${P1.CA[C[4]][0]} : jaloux.`:""}${N.gx[gSel]?.va?" Peut le faire rester.":""}`}</span>`}</button>
+  ${L.map(k=>{const f=P1.peutNom(N,k,gSel),av=N.po[k],e=P1.essaiP(N,k,gSel);return`<button data-g="gn:${k}" ${f?"":"disabled"}><strong>Nommer : ${P1.PO[k][0].toLowerCase()}</strong><span class="a1px">${dj(1)}<em>${po?"Occupe déjà un poste":p.g<1?"Il faut être au moins confirmé":av!=null?`À la place de ${h(P1.fiche(N,av).pn)}, qui le prendra mal`:"Poste vacant"}</em></span><span class="a1et">${effC(e)||"<i>Aucun effet</i>"}</span></button>`}).join("")}</div></article>`}
+function pEq(){if(!N.gens)return`<p class="a1dit">Le trombinoscope arrive au prochain mois.</p>`;if(gSel!=null&&P1.svc(N,gSel))return carteA();gSel=null;
+  const F=N.gens[gU].map(i=>{const p=P1.fiche(N,i);return[p,P1.humeur(N,p)]}).sort((a,b)=>(typeof b[0].id=="string")-(typeof a[0].id=="string")||(b[0].x.va||0)-(a[0].x.va||0)||a[1]-b[1]);
+  return`<h3>Qui pèse à l'hôpital</h3>${hemi()}<div class="a1cp">${P1.CK2.map(c=>{const C=P1.CA[c],v=Math.round(N.cp[c]);return`<div><i style="background:${C[5]}">${P1.nbC(N,c)}</i><div><strong>${C[0]}</strong><p>${C[1]}.</p><div class="a1mo"><i style="width:${v}%;background:${C[5]}"></i></div></div><b>${etatC(v)}</b>${v>=66||v<=32?`<span class="a1et">${effC(C[v>=66?2:3])}</span>`:""}</div>`}).join("")}</div><p class="a1det">Au-dessus de 66, un camp vous aide chaque mois. Sous 33, il vous gêne. Promouvoir ou nommer quelqu'un plaît à son camp et vexe le camp d'en face.</p>
+  <h3>Les postes</h3><div class="a1po">${Object.keys(P1.PO).map(k=>{const i=N.po[k],p=i!=null&&P1.fiche(N,i);return p?`<button data-g="ga:${i}">${minois(p,humA(P1.humeur(N,p)),k=="plan"||k=="form"?"#7fb2d9":UN[P1.PO[k][1]][1])}<span><strong>${P1.PO[k][0]}</strong>${h(p.pn)} ${h(p.nm)}, ${P1.TR[p.t][0][p.f].toLowerCase()}<span class="a1et">${effC(P1.effetP(N,k))||"<i>Aucun effet</i>"}</span></span></button>`:`<div class="va"><strong>${P1.PO[k][0]}</strong><p>Poste vacant. Touchez un agent pour le nommer.</p></div>`}).join("")}</div>
+  <h3>Les agents</h3><div class="a1qu">${UK.map(u=>`<button data-g="gu:${u}" aria-pressed="${gU==u}" style="--c:${UN[u][1]};--t:${UN[u][2]}">${UN[u][0]}</button>`).join("")}</div><div class="a1tr">${F.map(([p,v])=>`<button data-g="ga:${p.id}" ${p.x.va?'class="va"':""} aria-label="${h(p.pn)} ${h(p.nm)}, humeur ${v}">${minois(p,humA(v),coulH(v))}<b>${h(p.pn)}</b></button>`).join("")}</div>
+  ${(N.reg||[]).length?`<h3>Votre règlement</h3><ul class="a1ave">${N.reg.map(([i,j])=>`<li><b>${G.RG[i].t}</b><span>${h(G.RG[i].c[j][0])} <span class="a1et">${quoiR(G.RG[i].c[j][2])}</span></span></li>`).join("")}</ul>`:""}`}
+function clicA(k,v){const nt=M.nt;if(k=="gu"){const y=$("a1pan").scrollTop;gU=v;panneau();$("a1pan").scrollTop=y;return 1}
+  if(k=="ga"){const id=v===""?null:isNaN(v)?v:+v;if(id!=null)gRet=$("a1pan").scrollTop;gSel=id;panneau();$("a1pan").scrollTop=id==null?gRet:0;bruit("page");return 1}
+  const p=P1.fiche(N,gSel);if(k=="gp"&&P1.promeut(N,gSel,nt)){dit=`${p.pn} ${p.nm} est ${p.f?"promue":"promu"}. Tout le service a compté les étoiles.`;bruit("fin")}else if(k=="gn"&&P1.nomme(N,v,gSel)){dit=`${p.pn} ${p.nm} : ${P1.PO[v][0].toLowerCase()}. La clé du bureau est sous le ficus.`;bruit("bien")}else return 1;
+  (N.log??=[]).push("agents");refait();panneau();maj();garde();return 1}
+/* que sont-ils devenus */
+const devenus=()=>Object.keys(G.AG).filter(k=>N.age?.[k]).map(k=>[`${P1.FX[k][0]} ${P1.FX[k][1]}`,N.age[k],k]);
+/* l'agent qu'on croise dans un service, avec ce qu'il pense */
+function croise(u){if(!N.gens)return"";const L=N.gens[u].filter(i=>typeof i=="string");if(!L.length)return"";const k=L[N.mo%L.length],p=P1.fiche(N,k),v=P1.humeur(N,p),t=G.AG[k][v>44?3:4],l=t.split(/(?<=[.?!]) /).reduce((L,s)=>{const d=L[L.length-1];d&&(d+s).length<25?L[L.length-1]=d+" "+s:L.push(s);return L},[]),w=Math.max(...l.map(s=>s.length))*11.4+26,H=l.length*23+13,x=404,y=196;return`<g data-g="gc:${k}" role="button" tabindex="0" aria-label="${p.pn} ${p.nm}">${dp(`M${x-9} ${y-1}l9 15 11-15z`,"#fff")}${dr(x-w/2,y-H,w,H,"#fff")}${l.map((s,i)=>`<text x="${x}" y="${y-H+25+i*23}" text-anchor="middle" class="a1pt">${h(s)}</text>`).join("")}${perso(visG(p,humA(v)),x,y+96,.62,1)}</g>`}
 /* ---------- la revue de fin d'année : Hélène Castaing reprend les douze mois, page après page */
 const moyC=c=>c.reduce((a,b)=>a+b,0)/c.length,CKR=["P","E","D","K","J"],moisN=i=>MOIS[i].toLowerCase();
 /* le registre de l'année : ce que chaque tour a fait bouger, cause par cause */
@@ -4580,6 +4965,7 @@ function pagesR(){
   P.push({h:"Votre équipe",t:N.entre>N.part?"Plus d'arrivées que de départs : l'équipe a grandi.":N.entre<N.part?"Plus de départs que d'arrivées : l'équipe a rétréci.":"Autant d'arrivées que de départs.",s:()=>dr(0,0,360,200,"#8fc0e4")+hopK(116,34,"#e9e8e4","#f0b91e",5)+dr(0,168,360,32,"#55554f")+rep(ne,i=>entre(.2+i*.3,-150,blouse(i,112-i*32,192,.78,"gai"),1.1))+rep(np,i=>sort(.8+i*.35,190,blouse(i+1,226+i*34,192,.78,"triste")+valiseS(246+i*34,194,"#23479a"),2.4)),
     x:[[`${nb(N.entre,"arrivée")}, ${nb(N.part,"départ")}`,rs?`Première raison des départs : ${RSM[rs[0]]}.`:N.part?"Chaque départ laisse un poste à pourvoir.":"Personne n'est parti."],...(re?[[`${nb(re,"soignant")} ${re>1?"voulaient partir et sont restés":"voulait partir et est resté"}`,"Vous avez répondu à leur raison, ou le problème s'est réglé."]]:[]),...(N.tenues?[[`${nb(N.tenues,"promesse")} ${N.tenues>1?"tenues":"tenue"}`,"Ceux à qui vous l'aviez promis s'en souviennent."]]:[])]});
   const mt=momentsA();if(mt.length)P.push({h:"Ce qu'on retiendra",t:"",s:()=>dr(0,0,360,200,"#a35a18")+dr(10,10,340,180,"#c98d63")+mt.map((m,i)=>photoR(i,mt.length,m.sv,m.q)).join(""),x:mt.map(m=>[m.t,m.d])});
+  const dv=devenus();if(dv.length)P.push({h:"Que sont-ils devenus ?",t:"",s:()=>dr(0,0,360,200,"#197754")+dr(0,166,360,34,"#0f5139")+dv.slice(0,6).map(([,,k],i,L)=>entre(.2+i*.25,-200,gn(k,180+(i-(L.length-1)/2)*56,194,.8,["gai","neutre"][i%2]),.8)).join(""),x:dv.map(z=>z.slice(0,2))});
   const F=ba(C[C.length-1]),bas=F[0],haut=F[4],s=Math.round(moyC(C[C.length-1])),n=bas[1]>=50?2:s>=50?1:0,cb=causeA(bas[0],-1),ch=causeA(haut[0],1);
   P.push({cl:"krv",co:n?0:1,h:["Une année fragile","Une année correcte","Une très bonne année"][n],n,t:`${qui} : « ${["L'hôpital est debout, mais il penche. Vous savez par où commencer.","Il y a du bon travail ici. Et une jauge qui m'inquiète.","Je n'ai rien à redire. Notez la date, cela n'arrive pas souvent."][n]} »`,s:()=>chefS({R:[haut,bas].map(([k,v])=>[k,50,v]),n,mois:11,tut:N.tutf,st:["FRAGILE","CORRECT","TRÈS BIEN"]}),
     x:[[`Votre force : ${JG[haut[0]][0]}, ${haut[1]} sur 100`,ch?`Ce qui l'a le plus aidée : ${ch}.`:"C'est la plus haute de vos cinq jauges."],[`${n>1?"À surveiller":"À reprendre"} : ${JG[bas[0]][0]}, ${bas[1]} sur 100`,`${cb?`Ce qui l'a le plus fait baisser : ${cb}. `:""}${AIDJ[bas[0]]}`]]});
@@ -4807,6 +5193,10 @@ helico:()=>aube("#f2c9a7","#55554f")+dc(180,176,44,"#23479a")+dr(162,156,8,40,"#
 prison:()=>dr(0,0,360,200,"#9c9b95")+rep(4,i=>dr(24+i*84,104,66,38,"#fff")+dc(38+i*84,102,9,["#c98d63","#8a5a3c","#f0c9a8","#c98d63"][i])+dr(48+i*84,110,36,20,"#7fb2d9"))+rep(13,i=>dr(8+i*29,0,7,200,"#262624"))+dr(0,56,360,8,"#262624")+dr(150,58,54,34,"#f0b91e")+dc(177,72,6,"#262624"),
 eau:()=>dr(0,0,360,200,"#44443f")+dr(0,50,360,26,"#8a4b12")+dr(96,50,26,150,"#8a4b12")+dr(236,50,26,150,"#8a4b12")+rep(4,i=>dr([60,150,200,300][i],44,12,38,"#6b3a0d"))+rep(5,i=>dp(`M${176} ${84}q-6 12 0 17 6-5 0-17z`,"#7fb2d9",`class="a1chute" style="animation-duration:1.8s;animation-delay:${-i*.36}s"`))+ovale(176,188,40,8,"#7fb2d9"),
 tri:()=>dr(0,0,360,200,"#0a1536")+dr(128,24,104,120,"#44443f")+dr(138,34,84,60,"#4fae88",'class="neon"')+dc(162,60,8,"#0a1536")+dc(198,60,8,"#0a1536")+dl("M160 80h40","#0a1536",5)+dr(150,104,60,10,"#c22d25",'class="led"')+rep(4,i=>fig(["yanis","francoise","patrice","kevin"][i],[36,92,268,324][i],204,.72,0,"neutre")),
+fantome:()=>nuitK("#33436f","#17264f")+dr(112,14,136,152,"#0a1230")+dr(104,8,152,10,"#8a4b12")+dt(133,34,"SERVICE 12","#f0b91e",16)+`<g opacity=".55" class="a1vent">${lit(122,150,"#cfe0ee",1,"#e9e8e4",112)}${dp("M160 100Q160 58 182 58T204 100V122l-8-8-7 8-7-8-7 8-7-8-8 8z","#fff")}${dc(175,82,3,"#17264f")}${dc(190,82,3,"#17264f")}</g>`+rep(4,i=>dl(`M112 ${22+i*9}Q${126+i*5} ${24+i*7} ${128+i*10} 14`,"#9c9b95",1.5))+fig("victor",50,196,.92,0,"inquiet")+fig("josiane",312,196,.92,0,"neutre"),
+bocaux:()=>dr(0,0,360,200,"#3a2a1c")+rep(2,j=>dr(0,86+j*84,360,8,"#6b3a0d")+rep(8,i=>i==4&&j?"":`<g transform="translate(${26+i*44} ${86+j*84})">${dr(-15,-50,30,50,["#7fb89a","#c9b45a","#8fb3c9"][(i+j)%3],'opacity=".85"')}${dr(-17,-56,34,8,"#9c9b95")}<g class="a1vent" style="animation-delay:${-i*.4-j}s">${[dc(0,-24,8,"#f0c9a8")+dc(2,-24,3,"#262624"),ovale(0,-22,9,14,"#e58a94"),dl("M-6-34q14 8 0 14t4 14","#e9e8e4",5)][(i+j*2)%3]}</g></g>`))+dr(182,112,44,58,"#f0b91e",'opacity=".5" class="lampe"')+`<g transform="translate(204 170) scale(.42)">${perso((QUI.boc=["#c98d63","court","#3a2418","#23479a","#fff","","gai"],"boc"),0,0,1,0)}</g>`+dr(182,112,44,58,"none",'stroke="#fff" stroke-width="3"')+dr(180,106,48,8,"#9c9b95"),
+champagne:()=>dr(0,0,360,200,"#f2c9a7")+dr(0,160,360,40,"#55554f")+hopK(-40,44,"#e9e8e4","#f0b91e",4)+dr(236,34,130,126,"#fff")+dr(236,34,130,16,"#6a3f9c")+dr(268,102,60,58,"#c22d25")+dp("M262 100l10-20h52l10 20z","#6a3f9c")+rep(3,i=>entre(.2+i*.3,-90,fig(["bernard","francoise","patrice"][i],122+i*44,194,.68,0,"gai")+dl(`M${142+i*44} 146L${148+i*44} 194`,"#8a4b12",4),1.8))+rep(3,i=>dp(`M${248+i*34} 62h14l-3 14h-8z`,"#f0b91e")+dl(`M${255+i*34} 76v10`,"#f0b91e",3)),
+puree:()=>salleS("#cfe6da","#8fc0a6")+rep(3,i=>fig(["castaing","thomas","odile"][i],66+i*114,178,.86,0,["neutre","triste","dur"][i]))+table(136,"#8a4b12")+rep(3,i=>ovale(66+i*114,136,36,9,"#fff")+dp(`M${42+i*114} 134q8-24 24-20t24 20z`,i==1?"#b9b45a":"#f0d48a"))+dl("M180 116V84","#9c9b95",5)+dr(228,150,44,40,"#fff")+rep(4,i=>dr(233,156+i*8,[32,28,34,20][i],3,"#c22d25")),
 nuits:()=>nuitK()+hopK(20,30,"#26335c","#0a1230",5)+dr(174,76,160,90,"#17264f")+rep(5,i=>dr(184+i*30,100,24,18,"#33436f")+dc(190+i*30,98,4,"#c98d63"))+dp("M250 166l-50-60h100z","#f0b91e",'opacity=".25" class="lampe"')+fig("marthe",250,200,.75,0,"las"),
 tient:()=>nuitK()+hopK(116,34,"#e9e8e4","#f0b91e",5)+rep(5,i=>dl(`M180 34L${40+i*70} -40`,"#f0b91e",i%2?5:9,'opacity=".5" class="lampe"'))+ambuK(60,192)+ambuK(270,192,.5),
 riche:()=>dr(0,0,360,200,"#f0b91e")+rep(5,i=>rep(3+i%3,j=>ovale(54+i*62,180-j*13,24,8,j%2?"#d9a514":"#fff",'stroke="#8a4b12" stroke-width="2"')))+dr(0,186,360,14,"#8a4b12")+fig("victor",180,120,.8,0,"gai"),
@@ -4838,6 +5228,7 @@ function special(){ // un rendez-vous entre deux mois
   if(t=="ratio"){bruit("mal");return m("",SCF.ratio(),"Trop de malades par infirmier",`${n.map(([u,r])=>`${UN[u][0]} : 1 infirmier pour ${r}, la limite est à ${M.rat({mo:N.mo-1},u)}`).join(". ")}. L'ARS le note. Droit −${3*n.length}. Recrutez, ou fermez des lits.`,ok("Compris"),"#8f1f19")}
   if(t=="vote"){bruit(n>=52?"fin":"mal");return m("",SCF.vote(n),n>=52?"Ils ont voté pour le calme":"Ils ont voté contre vous",n>=52?`${n} % pour les listes qui acceptent de négocier. Nadia Ferhat vous serre la main sans la broyer. Dialogue +6.`:`${n} % seulement pour les listes qui acceptent de négocier. La première réunion durera sept heures. Dialogue −8.`,ok("Continuer"),n>=52?"#197754":"#8f1f19")}
   if(t=="dos"){const D=A1N.DOS[n];musique("moniteurs",.2);bruit("tel");return m("",SCF[n](),D.t,D.s,`<div class="krc kdo">${D.c.map((c,i)=>{const k=+((c[2].match(/(?:^| )K-(\d+)/)||[])[1]||0);return`<button data-g="spd:${i}" ${k>40&&k>N.k+60?"disabled":""}><strong>${c[0]}</strong><span>${c[1]}</span></button>`}).join("")}</div>`,"#262624")}
+  if(t=="ag")return episodeS(n);if(t=="reg")return regleS(n);
   if(t=="tut"){musique("serveur",.5);bruit("alarme");apprend("tut");return m("",SCF.tut(),"Hôpital sous tutelle",`Sous −100 000 €, l'ARS prend la main. Hélène Castaing perd son poste. Un administrateur provisoire s'installe jusqu'à fin ${MOIS[Math.min(11,N.tut-1)].toLowerCase()}. Il verse une avance, bloque les chantiers et les emplois, et valide tout, ce qui vous coûte une action par mois. Pour en sortir : 50 000 € en réserve à cette date. Sinon, c'est fini.`,ok("Se mettre au travail"),"#c22d25")}
   if(t=="levee"){musique("pediatrie",.1);bruit("fin");return m("",SCF.levee(),"La tutelle est levée","Les comptes tiennent. L'administrateur rend les clés, et les équipes sont descendues dans le hall. Dialogue +10, Équipes +8, quatre postes de plus.",ok("Continuer"),"#197754")}
   if(t=="presque"){musique("nuit",.3);bruit("mal");return m("",SCF.presque(),"Le feu est passé au vert trois fois","Vous vous êtes endormi au volant, à l'arrêt. Quelqu'un a tapé à la vitre. C'était votre dernier avertissement : rentrez dîner, laissez des actions de côté, dormez.",ok("Compris"),"#262624")}
@@ -4861,6 +5252,11 @@ inspec:()=>dr(0,0,360,90,"#8fa3c4")+dr(64,14,84,70,"#fff")+rep(5,i=>dr(74,24+i*1
 ehpad:()=>dr(0,0,360,90,"#cfe6da")+dr(0,74,360,16,"#4fae88")+["marthe","francoise","patrice"].map((k,i)=>pt(k,150+i*50)+dr(166+i*50,72,14,16,"#8a4b12")).join("")+dr(28,24,80,50,"#fff")+dp("M20 26l48-20 48 20z","#c22d25"),
 rattrap:()=>dr(0,0,360,90,"#c22d25")+`<g transform="rotate(-6 180 45)">${dr(110,12,140,66,"#fff")}${dt(126,52,"−28 000","#c22d25",26)}</g>`,
 medecins:()=>aube("#f2a7c0","#4fae88")+rep(3,i=>dr(60+i*90,52,46,5,"#8a4b12")+dr(66+i*90,57,4,16,"#44443f")+dr(98+i*90,57,4,16,"#44443f"))+dr(0,72,360,18,"#4fae88")+["bernard","patrice","roche"].map((k,i)=>fig(k,82+i*90,86,.38,0,"gai")).join(""),
+cafe:()=>dr(0,0,360,90,"#6b3f22")+dr(148,10,64,80,"#262624")+dr(158,20,44,24,"#c22d25")+dt(164,38,"R.I.P.","#fff",14)+dr(166,56,28,30,"#44443f")+["marthe","kevin","patrice","odile"].map((k,i)=>fig(k,[36,96,262,322][i],104,.5,0,"triste")).join(""),
+tournage:()=>dr(0,0,360,90,"#17264f")+dp("M60 0L10 90H150z","#f0b91e",'opacity=".4"')+dr(214,30,50,32,"#262624")+dc(226,22,11,"#262624")+dc(250,22,11,"#262624")+dp("M214 40l-18-9v28z","#262624")+dl("M238 62L222 90M238 62L254 90","#262624",4)+lit(36,92,"#c22d25",1,"#f0c9a8",90)+fig("yanis",306,104,.5,1,"gai"),
+corbeau:()=>dr(0,0,360,90,"#c22d25")+rep(4,i=>`<g class="a1vent" style="animation-delay:${-i*.5}s">${dr(24+i*84,34,56,38,"#fff")}${dl(`M${24+i*84} 34l28 20 28-20`,"#9c9b95",3)}</g>`)+dp("M150 40q4-26 28-26 14 0 18 10l16 4-16 4q-2 22-26 22-12 0-32 10z","#262624")+dc(186,24,2.4,"#f0b91e"),
+motards:()=>dr(0,0,360,90,"#f0b98a")+dr(0,74,360,16,"#55554f")+rep(4,i=>`<g transform="translate(${40+i*88} 74)">${dc(0,0,12,"#262624")}${dc(42,0,12,"#262624")}${dc(0,0,5,"#9c9b95")}${dc(42,0,5,"#9c9b95")}${dp("M0-2L14-20H34L44-2z",["#c22d25","#23479a","#197754","#6a3f9c"][i])}${dl("M36-16L30-34","#262624",4)}${dc(16,-42,8,"#262624")}${dp("M6-20l4-14h12l4 14z","#262624")}${i==2?dr(6,-14,24,9,"#fff"):""}</g>`),
+goelands:()=>dr(0,0,360,90,"#8fc0e4")+dr(0,72,360,18,"#55554f")+rep(3,i=>`<g transform="translate(${62+i*116} 84) scale(.82)">${autoK(0,0,["#c22d25","#f0b91e","#23479a"][i])}${rep(3,k=>dc(-10+k*12,-34+k*4,4,"#fff"))}</g>`)+rep(6,i=>`<g class="a1vent" style="animation-delay:${-i*.4}s">${dp(`M${16+i*60} ${20+i%2*12}q12-12 20 0 8-12 20 0-12-3-20 6-8-9-20-6z`,"#fff")}</g>`),
 reportage:()=>dr(0,0,360,90,"#152a63")+dr(60,28,54,34,"#262624")+dc(126,45,13,"#7fb2d9",'stroke="#262624" stroke-width="6"')+dc(70,20,10,"#262624")+dc(96,20,10,"#262624")+dc(66,36,4,"#c22d25",'class="led"')+dp("M140 45L300 6v80z","#f0b91e",'opacity=".3"')+pt("samira",250,.52)};
 /* un grand dossier est tranché : on applique, puis on dit ce que ça change */
 function tranche(i){const id=N.sp[0][1],D=A1N.DOS[id],c=D.c[i];mesure(c[0],()=>appl(A1N.dure(N,c[2]),"med"),"med");(N.dch??=[]).push([id,i]);const r=N.rep;N.rep=null;N.sp.shift();garde();bruit("page");ecr="sp";
@@ -4981,7 +5377,7 @@ function clic(e){
   scrollTo(0,0);
 }
 const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
-return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,debut,scenes:SCK,fins:SCF,alea:SAL,imp:SIM,special,bilan2:bilanL};
+return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,debut,scenes:SCK,fins:SCF,agents:{...SCA,...SCR},alea:SAL,imp:SIM,special,bilan2:bilanL};
 })();
 
 /* Deviner les choix d'un ami, à partir du code qu'il a envoyé */
@@ -5010,7 +5406,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="ba5274c2";$("version").textContent="Version "+VERSION+".";
+const VERSION="f44f08e0";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
