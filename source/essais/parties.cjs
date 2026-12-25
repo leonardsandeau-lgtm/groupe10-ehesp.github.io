@@ -13,7 +13,7 @@ for(const mode of["neuf","libre"])for(const m of["bon","hasard"]){const L=[];for
   if(q(".kfin")){ver("crisefin");vus.finK=(vus.finK||0)+1;ck(q("[data-g=kfin]"));continue}
   if(q('[data-g^="rv:"]')){vus.revue=(vus.revue||0)+1;ver("revue");ck(q('[data-g^="rv:"]'));continue}
   if(q('[data-g="pcx"]')){vus.cas=(vus.cas||0)+1;ver('cas');const r=qa('[data-g^="pch:"]:not([disabled])');ck(r.length&&Math.random()<.8?au(r):q('[data-g="pcx"]'));continue}
-  if(q('[data-a^="an2:"]')){vus.offre=(vus.offre||0)+1;ver('offre');ck(au(qa('[data-a^="an2:"]')));continue}
+  if(q('[data-a^="ou:"]')){vus.ou=(vus.ou||0)+1;ver('ou');ck(au(qa('[data-a^="ou:"]')));continue}if(q('[data-a^="an2:"]')){vus.offre=(vus.offre||0)+1;ver('offre');ck(au(qa('[data-a^="an2:"]')));continue}
   if(q("[data-g=spn]")){ver("tranche");ck(q("[data-g=spn]"));continue}
   if(q("[data-g=spok]")||q('[data-g^="spr:"]')||q('[data-g^="spd:"]')||q('[data-g^="spa:"]')||q('[data-g^="spg:"]')){const z=N.sp[0];vus[z[0]+(z[1]??"")]=(vus[z[0]+(z[1]??"")]||0)+1;ver("sp");ck(au(qa('[data-g=spok],[data-g^="spr:"],[data-g^="spd:"]:not([disabled]),[data-g^="spa:"]:not([disabled]),[data-g^="spg:"]:not([disabled])')));continue}
   if(v=="passe"){await new Promise(r=>setTimeout(r,5));continue}ver(v+N.mo);if(v=="bilan"||v=="annee"){if(v=="annee"){ver("annee");if(q("[data-a=an2]")&&(N.an||1)<4){vus.an2=(vus.an2||0)+1;ck(q("[data-a=an2]"));continue}if(N.an>1)vus["an "+N.an+" "+(N.mt||"")+(N.nv||"")]=1;const z=N.fin||N.fb;vus["fin "+z]=(vus["fin "+z]||0)+1}L.push([N.mo-1,N.s,N.fin||""]);break}if(v=="perdu"){L.push([N.mo-1,0,N.fin]);break}

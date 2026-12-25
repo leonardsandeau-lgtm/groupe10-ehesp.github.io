@@ -44,7 +44,7 @@ function fiche(N,id){const x=N.gx?.[id]||{},u=svc(N,id);if(typeof id=="string"){
 /* l'humeur d'un agent : le climat, la fatigue de son service, son caractère, et ce que vous avez fait pour lui */
 const humeur=(N,p)=>{const q=N.U[p.u]||{us:50};return Math.round(bn(54+(N.x.E-50)*.45-(q.us-50)*.45+(typeof p.id=="string"?6:H(N,p.id,13)%31-15)+(p.x.h||0)-(p.t=="ambitieux"&&!p.x.pr?10:0)+(p.t=="fidele"?8:0)+(p.c?(N.cp[p.c]-50)*.2:0)))};
 const poste=(N,id)=>Object.keys(PO).find(k=>N.po[k]===id);
-function init(N,r){N.gs=1+Math.floor(r()*9e5);N.gid=0;N.gens={urg:[],med:[],ger:[],blo:[]};N.gx={};N.po={};N.cp={heures:46,anciens:52,modernes:48,comptes:50};for(const k in FX)N.gens[FX[k][3]].push(k);aligne(N);
+function init(N,r){N.gs=1+Math.floor(r()*9e5);N.gid=0;N.gens={urg:[],med:[],ger:[],blo:[]};N.gx={};N.po={};N.cp={heures:46,anciens:52,modernes:48,comptes:50};for(const k in FX)if(!(N.hop>1&&(N.agv||[]).includes(k)))N.gens[FX[k][3]].push(k);aligne(N);
   const bon=(u,no)=>{const L=N.gens[u].filter(i=>typeof i=="number"&&!no.includes(i));return L.sort((a,b)=>fiche(N,b).g-fiche(N,a).g||H(N,a,20)-H(N,b,20))[0]};const pris=[];for(const k in PO){const i=bon(PO[k][1]||(k=="plan"?"med":"ger"),pris);pris.push(i);N.po[k]=i}}
 /* autant de fiches que d'agents dans le modèle */
 function aligne(N){const s=[];for(const u of UK){const n=Math.max(1,Math.round(N.U[u].o)),L=N.gens[u];while(L.length<n){const id=++N.gid;L.push(id);if(N.gsv)N.gx[id]={neuf:1}}

@@ -130,7 +130,7 @@
 .a1sty button{padding-right:128px}.a1sty svg{inset:auto 6px auto auto;top:50%;translate:0 -50%;width:112px;height:88px}.a1adj button em{color:inherit;opacity:.85}
 .a1ale{padding:0 0 12px}.a1ale svg{width:100%;height:84px;display:block;margin-bottom:9px}.a1ale b,.a1ale span{padding:0 14px}
 @media(min-width:1000px){.a1ale svg{height:110px}}
-.a1val .ok2{background:#c22d25!important;color:#fff!important}.a1enc{margin:0;background:#f0b91e;padding:12px 14px;font-weight:700;line-height:1.35}.a1ech{padding-top:12px;background:#f0b91e}
+.a1val .ok2{background:#c22d25!important;color:#fff!important}.a1txt h2{font:800 22px/1.1 Jost,sans-serif;margin:18px 0 8px}.a1ou button:first-child{background:#fff}.a1enc{margin:0;background:#f0b91e;padding:12px 14px;font-weight:700;line-height:1.35}.a1ech{padding-top:12px;background:#f0b91e}
 .kos.kim{padding-top:0}.kim svg{width:calc(100% + 28px);margin:0 -14px 4px;height:150px;display:block}.kim h2{font-size:21px}
 
 .a1jx{display:grid;gap:3px}

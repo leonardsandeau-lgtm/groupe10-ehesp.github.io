@@ -90,12 +90,19 @@ const etat=(libre,id="port",dur=0,sty="terrain",gr=0,mt)=>{if(gr)graine(gr);cons
 const dossiers=(an,vu=[])=>{const l=mel(Object.keys(VN.DOS).filter(k=>!VN.DOS[k].h&&!vu.includes(k)));return(an>1?[2,6,10]:[5,9]).map((m,i)=>l[i]&&[m,l[i]]).filter(Boolean)};
 /* l'année 2 : le même hôpital, d'autres règles */
 function an2(N){const gr=N.gr;if(gr)graine(gr+777);const v=[...new Set([...(N.dv||[]),...N.dos.map(z=>z[1])])];
-  N.crv1=(N.cri||[]).filter(c=>c.vrai).map(c=>c.id);Object.assign(N,{an:(N.an||1)+1,w:1,t:0,mo:1,la:null,pr1:null,ret1:N.ret||0,dch1:(N.dch||[]).length,tenues:0,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee","cadrenuit","arret"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.an>1?Math.max(N.tarif,1)*1.012:N.tarif*.99,indice:N.an>1?N.indice*.5:N.indice,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},int:[],part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
+  N.crv1=(N.cri||[]).filter(c=>c.vrai).map(c=>c.id);Object.assign(N,{mu:N.mu==2?2:0,an:(N.an||1)+1,w:1,t:0,mo:1,la:null,pr1:null,ret1:N.ret||0,dch1:(N.dch||[]).length,tenues:0,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee","cadrenuit","arret"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.an>1?Math.max(N.tarif,1)*1.012:N.tarif*.99,indice:N.an>1?N.indice*.5:N.indice,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},int:[],part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
   N.al={tarif:pio([-.008,-.004,0,.004]),indice:R()<.7,eco:R()<.8,degel:R()<.4};
   for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);(N.agf||[]).forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
   N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);{const k=Math.round(N.k);N.k=Math.max(k>90?90+(k-90)*.5:k,N.an>2?120:N.mt?80:-1e3);N.rp=k-Math.round(N.k);N.dpt=0;for(const u of UK){const n=u=="blo"?2:3;N.U[u].o-=n;N.dpt+=n}N.part=0}N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
+/* changer d'hôpital : V est une partie neuve dans le nouvel hôpital, A celle qu'on quitte. On emporte sa carrière, pas ses bâtiments ni ses dettes */
+function mute(V,A){const k=V.k,d=V.dette,E1=JSON.parse(JSON.stringify(V.emp));for(const z of["an","dv","dos","cri","crb","courbe","agv","age","som","nv","pid","rec"])if(A[z]!=null)V[z]=A[z];V.tarif=A.tarif;V.indice=A.indice;V.hop=(A.hop||1)+1;V.filv=A.filv;an2(V);V.k=Math.max(k,V.an>2?110:70);V.dette=d;V.emp=E1;V.rp=0;V.dpt=0;V.mu=1;V.agf=[];return V}
 /* les seuils de l'année 2, inventés pour le jeu : malades par infirmier le matin */
 const RAT={med:12,ger:15},rat=(N,u)=>RAT[u]-Math.min(3,Math.floor((N.mo-1)/3)),ratio=(N,u,p,l)=>l/Math.max(.5,p*.24*(u=="med"?.42:.34));
+/* année 2 et suivantes : le nombre de soignants présents qu'il faut pour tenir la limite de l'ARS */
+const norme=(N,u,l)=>N.an>1&&RAT[u]?l/((rat(N,u)+.4)*.24*(u=="med"?.42:.34)):0;
+/* les postes que la limite impose en plus du besoin. Ils s'ajoutent au tableau des emplois : personne ne peut les refuser */
+const imposes=N=>N.an>1&&N.mm?["med","ger"].reduce((s,u)=>s+Math.max(0,Math.ceil((N.mm[u][1]-(N.mm[u][3]??N.mm[u][1]))/.87)),0):0,plafond=N=>N.tper?N.tper+imposes(N):0;
+const arrive=(N,u)=>N.mm[u][0]+N.att.filter(a=>a[1]==u).reduce((s,a)=>s+a[2],0)*.85,sousR=(N,u)=>!!N.mm&&!!RAT[u]&&N.an>1&&N.mm[u][1]>(N.mm[u][3]??1e9)&&arrive(N,u)<N.mm[u][1];
 const reste=N=>{const C=JSON.parse(JSON.stringify(N));C.w=2;for(let i=0;i<63;i++){pas(C);if(C.t>=21)C.t=0}UK.forEach(u=>{N.U[u].p=C.U[u].p;N.U[u].load=C.U[u].load;N.U[u].pres=C.U[u].pres});N.sej=C.sej;N.mm=C.mm;return N};
 /* l'EPRD voté en janvier : ce qu'on prévoit pour l'année, par titre, en milliers d'euros */
 const eprd=N=>{const b=budget({...N,sej:null}),o={};for(const k in b.R)o[k]=Math.round(b.R[k]*52);for(const k in b.C)o[k]=Math.round(b.C[k]*52*(k=="t1"?1.02:1));o.int=60;return o};
@@ -117,11 +124,11 @@ const TF={urg:.056,med:1.72,ger:2.7,blo:.86}; // recette moyenne par passage ou 
 const AILE={urg:6,med:10,ger:10,blo:6};
 /* une réserve pleine : l'ARS réduit les aides à la contractualisation, qui sont discrétionnaires */
 /* un service qui a déjà plus de 120 % de ce qu'il lui faut, arrivées comprises : le contrôle de gestion refuse */
-const trop=(N,u)=>!!N.mm&&N.mm[u][0]+N.att.filter(a=>a[1]==u).reduce((s,a)=>s+a[2],0)*.85>N.mm[u][1]*1.2;
+const trop=(N,u)=>!!N.mm&&arrive(N,u)>N.mm[u][1]*1.2;
 const reprise=N=>N.libre?Math.round(bn((N.k-120)*.2,0,60)):0,EQ=60;
 function budget(N){const s=N.sej||{},c=N.tarif*(1+.03*on(N,"codage"));const t2a=UK.reduce((a,u)=>a+(s[u]??REF[u])*TF[u]*c,0);
   const ent=Object.keys(N.PJ).reduce((a,i)=>a+(on(N,i)?PJ[i][4]:0),0),int=UK.reduce((a,u)=>a+N.U[u].renf*(N.libre?2.9+.45*Math.min(6,N.nint||0):2.4),0);
-  const R={t2a,migac:(N.libre?((N.dur?72:83)-(N.an>1?8:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
+  const R={t2a,migac:.6*imposes(N)+(N.libre?((N.dur?72:83)-(N.an>1?8:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
   const r=Object.values(R).reduce((a,b)=>a+b),d=Object.values(C).reduce((a,b)=>a+b);return{R,C,r,d,res:r-d}}
 const REF={urg:213,med:61,ger:28,blo:71};
 const flux=N=>budget(N).res;
@@ -171,7 +178,7 @@ function pas(N){ // huit heures
   N.F.odile=bn(N.F.odile+(N.x.E*.5+N.x.P*.3+14-N.F.odile)*.004);N.F.roche=bn(N.F.roche+(N.x.P-N.q*2-N.F.roche)*.004);N.F.victor=bn(N.F.victor+(38+N.k*.18-N.F.victor)*.005);
   {const b=budget(N);N.k+=b.res/21;if(N.libre){N.cu??={};for(const k in b.R)N.cu[k]=(N.cu[k]||0)+b.R[k]/21;for(const k in b.C)N.cu[k]=(N.cu[k]||0)+b.C[k]/21}}if(N.greve>0)N.greve--;
   N.my??=Object.fromEntries(UK.map(u=>[u,[0,0,0]]));UK.forEach(u=>{const y=N.my[u];y[0]+=p[u]/21;y[1]+=N.U[u].load*Math.max(1,p[u])/21;y[2]+=N.U[u].p/21});
-  N.t++;if(N.t>=21){N.mm=N.my;N.my=null;N.sej=N.sj;N.sj=null;N.cum.t2a+=budget(N).R.t2a;N.pp??=N.x.P;N.ifaq+=(bn((N.x.P-38)/40,0,1.35)*7+bn((N.x.P-N.pp)*.12,0,3)-N.ifaq)*.25;if(N.w%12==0)N.pp=N.x.P}return ev}
+  N.t++;if(N.t>=21){N.mm=N.my;for(const u of UK){const m=N.mm[u];m[3]=m[1];m[1]=Math.max(m[1],norme(N,u,m[2]))}N.my=null;N.sej=N.sj;N.sj=null;N.cum.t2a+=budget(N).R.t2a;N.pp??=N.x.P;N.ifaq+=(bn((N.x.P-38)/40,0,1.35)*7+bn((N.x.P-N.pp)*.12,0,3)-N.ifaq)*.25;if(N.w%12==0)N.pp=N.x.P}return ev}
 /* un tour : une semaine dans le trimestre, un mois dans l'année (4, 4 puis 5 semaines) */
 const tl=N=>N.libre?[4,4,5][(N.mo-1)%3]:1;
 function semaineS(N){ // ce qui arrive un lundi. N.w est déjà la semaine qui commence
@@ -207,7 +214,7 @@ function tour(N){ // le nouveau tour commence : promesses, candidats, actions
   if(N.mens)for(const k in N.mens){N.x[k]=bn(N.x[k]+N.mens[k]);nt(N,k,"regle",N.mens[k])}
   if(N.gens)A1P.aligne(N);intentions(N);N.nint=UK.some(u=>N.U[u].renf)||N.dernint>=N.w-tl(N)-1&&N.dernint?(N.nint||0)+1:0;N.nbouge=0;
   if(N.libre){N.mod=(N.ale||[])[N.mo]||null;if(N.w==40&&!N.voisin)N.voisin=0;N.k+=mo(N,"k")||0;if(mo(N,"D")){N.x.D=bn(N.x.D+mo(N,"D"));nt(N,"D","dehors",mo(N,"D"))}N.exo=0;N.tard=0;if([1,4,7].includes(N.mo))N.obj=objectif(N);
-    if(N.mo>3&&N.cu&&N.bud){const d=atter(N).t1;if(d.at>d.pr*1.012&&N.dmv<d.at*.99){N.x.J=bn(N.x.J-5);nt(N,"J","budget",-5);N.F.victor=bn(N.F.victor-5);ev.push(["limit",Math.round(d.at-d.pr)])}}}
+    if(N.mo>3&&N.cu&&N.bud){const d=atter(N).t1;if(d.at>d.pr*(1.012+imposes(N)/venir(N))&&N.dmv<d.at*.99){N.x.J=bn(N.x.J-5);nt(N,"J","budget",-5);N.F.victor=bn(N.F.victor-5);ev.push(["limit",Math.round(d.at-d.pr)])}}}
   const n=(N.libre?1:2)+(mo(N,"cand")||0)+on(N,"creche")+on(N,"loge")+(N.x.E>60?1:0);N.cand=[];N.ordre??=CD.map((_,i)=>i).sort(()=>R()-.5);while(N.cand.length<n){const c=N.ordre.shift();N.ordre.push(c);N.cand.push(c)}
   N.pro=null;if(N.mo>=(N.libre?2:4)&&N.dem.length<2){const c=DEM.map((m,i)=>i).filter(i=>!N.dem.some(d=>d.i==i)&&!(N.demv||[]).slice(-3).includes(i)&&DEM[i].si(N));if(c.length){N.pro=c.sort((a,b)=>hF(N,DEM[a].q)-hF(N,DEM[b].q))[0];(N.demv??=[]).push(N.pro)}}
   if(N.libre&&N.x.D<26&&N.w-N.greveW>8){N.greve=9;N.greveW=N.w;ev.push(["greve"])}
@@ -245,8 +252,8 @@ function peut(N,k,v,w){const q=N.U[v];
   if(k=="interim")return N.k>=10&&(N.libre?q.renf<3&&N.jet>0:q.renf<6);
   if(k=="tard")return N.som>0&&(N.tard||0)<(adj(N,"fatou")?1:2);if(k=="adj")return N.jet>0&&N.adj.length<VN.maxA(N)&&!N.adj.includes(v)&&!N.tut&&N.mo>1;if(N.jet<prixJ(N,k))return false;
   if(k=="visite")return !N.fait.includes("v"+v);if(k=="fir")return !N.fir||N.w-N.fir>12;if(k=="ac")return N.k<60&&!N.ac;if(k=="heures")return N.k>=18&&N.dette>=800;
-  if(k=="tard")return N.som>0&&(N.tard||0)<(adj(N,"fatou")?1:2);if(k=="diner")return N.som<96&&!N.fait.includes("di");if(k=="poste")return !N.tut&&N.F.victor>=45&&flux(N)>=0&&!N.fait.includes("p");if(k=="dm")return N.cu&&N.mo>3&&atter(N).t1.at>N.bud.t1*1.008&&!N.fait.includes("d");if(k=="emprunt")return !N.tut&&N.emp.length<2&&N.F.victor>=35&&marge(N).m>=1.5;if(k=="four")return !N.four;if(k=="achat")return N.jet>=(N.sty=="compte"?1:2)&&(N.ach||0)<3;if(k=="chp")return !N.chp;if(k=="exo")return N.k>=6&&(N.pret||0)<2&&!N.exo;
-  if(k=="bouge")return N.U[w]&&q.o>20;if(k=="recrute")return N.F.victor>=25&&!(UK.includes(w)&&trop(N,w))&&!(N.gelm>=N.mo)&&N.cand.includes(v)&&(!N.tper||venir(N)+CD[v][1]<=N.tper);if(k=="josiane")return !N.fait.includes("j");return true}
+  if(k=="tard")return N.som>0&&(N.tard||0)<(adj(N,"fatou")?1:2);if(k=="diner")return N.som<96&&!N.fait.includes("di");if(k=="poste")return !N.tut&&N.F.victor>=45&&flux(N)>=0&&!N.fait.includes("p");if(k=="dm")return N.cu&&N.mo>3&&atter(N).t1.at>N.bud.t1*(1.008+imposes(N)/venir(N))&&!N.fait.includes("d");if(k=="emprunt")return !N.tut&&N.emp.length<2&&N.F.victor>=35&&marge(N).m>=1.5;if(k=="four")return !N.four;if(k=="achat")return N.jet>=(N.sty=="compte"?1:2)&&(N.ach||0)<3;if(k=="chp")return !N.chp;if(k=="exo")return N.k>=6&&(N.pret||0)<2&&!N.exo;
+  if(k=="bouge")return N.U[w]&&q.o>20;if(k=="recrute"){const s=UK.includes(w)&&sousR(N,w);return(s||N.F.victor>=25&&!(N.gelm>=N.mo))&&!(UK.includes(w)&&trop(N,w))&&N.cand.includes(v)&&(!N.tper||venir(N)+CD[v][1]<=plafond(N))}if(k=="josiane")return !N.fait.includes("j");return true}
 function fait(N,k,v,w){if(!peut(N,k,v,w))return 0;const q=N.U[v];
   if(k=="ferme"){q.li=AILE[v];N.x.P=bn(N.x.P-2);N.F.roche=bn(N.F.roche-4);return 1}
   if(k=="ouvre"){q.li=0;N.F.roche=bn(N.F.roche+2);return 1}
@@ -268,7 +275,7 @@ function fait(N,k,v,w){if(!peut(N,k,v,w))return 0;const q=N.U[v];
   if(k=="ac"){N.ac=N.w;N.k+=70;N.gelm=N.mo+(N.libre?1:4);N.x.D=bn(N.x.D-7);N.F.victor=bn(N.F.victor+8)}
   if(k=="josiane"){N.fait.push("j");N.pr=N.w+1}
   if(k=="bouge"){N.nbouge=(N.nbouge||0)+1;q.o-=2;N.U[w].o+=2;N.U[w].us=bn(N.U[w].us-1);const d=on(N,"plan")?4:1.5;q.us=bn(q.us+2);N.x.D=bn(N.x.D-d);N.x.E=bn(N.x.E-.6)}
-  if(k=="recrute"){const c=CD[v];N.cand=N.cand.filter(i=>i!=v);const f=c[4]*(on(N,"tuteur")?1.8:1);N.att.push([N.w+Math.max(1,c[3]-on(N,"tuteur")),w,c[1],c[5]==w?f*1.3:f]);N.F.victor=bn(N.F.victor-1.2*c[1])}
+  if(k=="recrute"){const c=CD[v],sr=sousR(N,w);N.cand=N.cand.filter(i=>i!=v);const f=c[4]*(on(N,"tuteur")?1.8:1);N.att.push([N.w+Math.max(1,c[3]-on(N,"tuteur")),w,c[1],c[5]==w?f*1.3:f]);if(!sr)N.F.victor=bn(N.F.victor-1.2*c[1])}
   return 1}
 
 function avis(N,id){const p=PJ[id],a=p[6].split(" ").filter(Boolean),c=p[7].split(" ").filter(Boolean),f=k=>k=="nadia"?N.x.D:N.F[k];return{pour:a.filter(k=>f(k)>=25),contre:[...c,...a.filter(k=>f(k)<25)]}}
@@ -297,7 +304,7 @@ function clot(N,reste){const L=[],f=N.mo-1;
   N.gst??={};const g=["odile","roche","victor","nadia"].map(k=>[k,hF(N,k)]).filter(([k,v])=>(v>=70||v<=30)&&f-(N.gst[k]||-9)>=4).sort((a,b)=>Math.abs(b[1]-50)-Math.abs(a[1]-50))[0];
   if(g){const[k,v]=g,b=v>=70;N.gst[k]=f;const u=[...UK].sort((a,b)=>N.U[b].us-N.U[a].us)[0];if(k=="odile")N.U[u].us=bn(N.U[u].us+(b?-7:5),5);if(k=="roche")N.k+=b?14:-14;if(k=="victor")N.k+=b?22:-10;if(k=="nadia"){if(b)N.dette=Math.max(0,N.dette-700);else{N.x.E=bn(N.x.E-3)}}L.push(["allie",k,b?1:0,u])}
   if(N.som<=20){if(N.alr)return{fin:"A",L};N.alr=1;N.som+=14;L.push(["presque"])}
-  if(N.an>1){const m=[];for(const u of["med","ger"]){const r=ratio(N,u,N.mm[u][0],N.mm[u][2]);if(r>rat(N,u)+1.5)m.push([u,Math.round(r)])}N.hrt=(N.hrt||0)+m.length;if(m.length){N.x.J=bn(N.x.J-3*m.length);L.push(["ratio",m])}
+  if(N.an>1){const m=[];for(const u of["med","ger"]){const m1={mo:N.mo-1},r=ratio(N,u,N.mm[u][0],N.mm[u][2]);if(Math.round(r)>rat(m1,u)+1)m.push([u,Math.round(r)])}N.hrt=(N.hrt||0)+m.length;if(m.length){N.x.J=bn(N.x.J-3*m.length);L.push(["ratio",m])}
     if(f==11){const v=Math.round(bn(N.x.D*.75+N.x.E*.25));L.push(["vote",v]);N.x.D=bn(N.x.D+(v>=52?6:-8))}}
   for(const z of N.dos||[])if(z[0]==f&&!N.dv.includes(z[1])){N.dv.push(z[1]);L.push(["dos",z[1]])}
   N.som=bn(N.som+3-1.4*Math.max(0,(N.fait||[]).length-3)+5*Math.min(3,Math.max(0,reste||0)));
@@ -311,6 +318,6 @@ function finale(N){const J=["P","E","D","J","K"].map(k=>jv(N,k)),s=J.reduce((a,b
 function filM(N){const d=N.fil.find(f=>f.m<=N.mo);if(d){N.fil.splice(N.fil.indexOf(d),1);return d.id}const L=Object.keys(VN.FIL).filter(k=>VN.FIL[k].de&&!(N.filv||[]).includes(k)&&VN.FIL[k].si(N));if(!L.length||N.mo<2||N.fil.length>2||(N.filv||[]).length>=Math.ceil(N.mo/2)+(N.an>1?6:0))return null;const k=L[(N.cri[0].g+N.mo*31)%L.length];(N.filv??=[]).push(k);return k}
 const filR=(N,id,i)=>{const c=VN.FIL[id].c[i];if(c[3])N.fil.push({id:c[3],m:N.mo+c[4]});return VN.dure(N,c[2])};
 const CF={heures:"payees",visite:"visites",bouge:"bouge",interim:"interim"};
-return{bn,tete,RS,peutR,retient,nt,trop,rat,EQ,an2,ratio,prixP,filM,filR,RCP,recomp:suivi(recomp,()=>"decisions"),clot:suivi(clot,()=>"decisions"),finale,DEP,ALE,atter,marge,jours,venir,choc:suivi(choc,()=>"crise"),DEB,ouvre,gene,reprise,tl,tour,avance,prevoit,budget,AILE,TF,REF,UK,D0,PJ,TER,CD,DEM,etat,on,fx,pas,presents,besoin,ouverts,flux,saison,grippe,chaud,conges,promet,refuse:suivi(refuse,()=>"promesses"),peut,fait:suivi(fait,k=>CF[k]||"decisions"),prixJ,avis,libreT,peutP,lance:suivi(lance,()=>"projets"),perdu};
+return{mute,imposes,plafond,sousR,bn,tete,RS,peutR,retient,nt,trop,rat,EQ,an2,ratio,prixP,filM,filR,RCP,recomp:suivi(recomp,()=>"decisions"),clot:suivi(clot,()=>"decisions"),finale,DEP,ALE,atter,marge,jours,venir,choc:suivi(choc,()=>"crise"),DEB,ouvre,gene,reprise,tl,tour,avance,prevoit,budget,AILE,TF,REF,UK,D0,PJ,TER,CD,DEM,etat,on,fx,pas,presents,besoin,ouverts,flux,saison,grippe,chaud,conges,promet,refuse:suivi(refuse,()=>"promesses"),peut,fait:suivi(fait,k=>CF[k]||"decisions"),prixJ,avis,libreT,peutP,lance:suivi(lance,()=>"projets"),perdu};
 })();
 

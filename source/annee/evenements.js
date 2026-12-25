@@ -1,6 +1,6 @@
 /* Année 1 : les événements. Chacun a une cause mesurable (r : à 1, il arrive), une explication (pq) et une façon de l'éviter (ev).
    Effets : P E D J K comme dans les scènes ; us fatigue du service, o agents ; O R V les alliés. */
-const ch1=(N,u)=>Math.round(N.mm[u][1])<=Math.round(N.mm[u][0])?.8:N.mm[u][1]/Math.max(1,N.mm[u][0]),man1=(N,u)=>`${Math.round(N.mm[u][0])} présents pour ${Math.round(N.mm[u][1])} nécessaires`;
+const ch1=(N,u,b=N.mm[u][3]??N.mm[u][1])=>Math.round(b)<=Math.round(N.mm[u][0])?.8:b/Math.max(1,N.mm[u][0]),man1=(N,u)=>`${Math.round(N.mm[u][0])} présents pour ${Math.round(N.mm[u][1])} nécessaires`;
 const A1F={
 EV:[
 {id:"vitre",u:"urg",q:"ines",t:"Un homme a frappé la vitre de l'accueil, du plat de la main. Il attendait depuis onze heures.",r:N=>N.PJ.garde?.ok?0:N.q/3.2,pq:N=>`${Math.ceil(N.q)} malades attendent un lit sur un brancard`,ev:"libérer des lits en médecine, ou sécuriser l'accueil",c:[["Descendre lui parler",1,"D+2 us-2"],["Payer un agent de sécurité ce mois-ci",0,"K-6"],["Laisser l'équipe gérer",0,"us+4 E-2"]]},
@@ -40,7 +40,7 @@ EV:[
 A1F.LX={
 equi:["Aide d'équilibre","Une aide à la contractualisation que l'ARS peut verser à un hôpital en difficulté. Elle n'est jamais acquise. La règle de calcul est inventée pour le jeu.","60 000 € par semaine tant que votre réserve reste sous 120 000 €. Au-dessus, elle baisse, jusqu'à disparaître vers 420 000 €."],
 tut:["Administration provisoire","Quand un hôpital ne redresse pas ses comptes, le directeur général de l'ARS peut le confier à des administrateurs provisoires, pour douze mois au plus (article L. 6143-3-1 du code de la santé publique).","Trois mois pour revenir à 50 000 € de réserve. Le directeur en place est mis en recherche d'affectation."],
-tper:["Tableau des emplois","Le TPER liste les emplois que l'hôpital peut payer. Il est annexé à l'EPRD.","Au plafond, plus d'embauche. Il monte si vous ouvrez des lits, ou si les comptes permettent de créer des postes."],
+tper:["Tableau des emplois","Le TPER liste les emplois que l'hôpital peut payer. Il est annexé à l'EPRD.","Au plafond, plus d'embauche, sauf les postes imposés par la limite de malades par infirmier. Il monte si vous ouvrez des lits, ou si les comptes permettent de créer des postes."],
 etp:["ETP","Un équivalent temps plein. Tenir un seul poste jour et nuit, toute l'année, demande environ six ETP.","50 ETP présents en médecine, c'est environ douze soignants le matin et quatre la nuit."],
 eprd:["EPRD et atterrissage","L'état des prévisions de recettes et de dépenses est voté en début d'année. L'atterrissage estime où l'on finira en décembre.","Les crédits de personnel sont limitatifs : les dépasser impose une décision modificative."],
 marge:["Marge brute","Les produits courants moins les charges courantes, avant l'emprunt et l'amortissement.","Il faut environ 3 % pour l'investissement courant, et davantage quand il y a une dette à rembourser."],
