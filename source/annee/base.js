@@ -9,9 +9,10 @@ const calmeA=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,bn=(x,a=0
 const garde=()=>{try{N?localStorage.setItem(CLEA,JSON.stringify(N)):localStorage.removeItem(CLEA)}catch{}};
 const maj3=n=>n.libre&&!n.dv?Object.assign(n,{som:n.som??78,avt:n.avt||0,tut:n.tut||0,tutf:n.tutf||0,rc:n.rc||[],an:1,sty:"terrain",adj:[],fil:[],per:{},cap2:{},dos:[],dv:[]}):n;
 const lit1=()=>{try{const n=JSON.parse(localStorage.getItem(CLEA));return n?.v==3&&!(n.libre&&!n.cri)?maj3(n):null}catch{return null}};
-const neuf=(libre,id,du,st,gr)=>({v:3,w:1,vue:"titre",m:[],sc:null,nd:"a",i:0,car:[],ech:[],hist:[],vit:1,...M.etat(libre,id,du,st,gr)});
+const neuf=(libre,id,du,st,gr,mt)=>({v:3,w:1,vue:"titre",m:[],sc:null,nd:"a",i:0,car:[],ech:[],hist:[],vit:1,...M.etat(libre,id,du,st,gr,mt)});
 const a1m=f=>N.m.includes(f),cond=c=>!c||(c[0]=="!"?!a1m(c.slice(1)):a1m(c));
-const niv=k=>k=="K"?bn(N.k/3.5):N.x[k];
+Object.defineProperty(JG,"N",{value:["Patients","#6a3f9c"]});
+const niv=k=>k=="N"?N.pt.n:k=="K"?bn(N.k/3.5):N.x[k];
 let bouge={};
 function effet(e){const x0={...N.x};effet1(e);for(const k in x0)if(M.nt)M.nt(N,k,"scenes",N.x[k]-x0[k])}
 function effet1(e){bouge={};(e||"").split(" ").filter(Boolean).forEach(z=>{const k=z[0],n=+z.slice(1);if(k=="K")N.k+=n;else N.x[k]=bn(N.x[k]+n*(n>0?3*Math.min(1,(108-N.x[k])/52):3));bouge[k]=(bouge[k]||0)+n;if(k=="E")UK.forEach(u=>N.U[u].us=bn(N.U[u].us-n*.9,5))})}
@@ -53,7 +54,7 @@ function decorA(sc,q,parle){
 }
 const nd=()=>S[N.sc].n[N.nd],lignes=()=>nd().q.filter(q=>q[3]?cond(q[3]):1);
 /* ---------- barres du haut */
-const barreH=()=>`<div class="a1haut"><div class="a1sem">${N.libre?`<span>${N.mo>12?"Fin":N.an>1?"An 2":"Mois"}</span>${Math.min(12,N.mo)}`:`<span>Semaine</span>${Math.min(12,N.w)}`}</div><div class="a1jg">${Object.keys(JG).map(k=>`<div role="img" aria-label="${JG[k][0]} : ${Math.round(niv(k))} sur 100" class="${bouge[k]?bouge[k]>0?"plus":"moins":""}"><i style="height:${niv(k)}%;background:${JG[k][1]}"></i><span>${JG[k][0]}</span></div>`).join("")}</div><button data-a="menu" aria-label="Quitter la partie">✕</button></div>`;
+const barreH=()=>`<div class="a1haut"><div class="a1sem">${N.libre?`<span>${N.mo>12?"Fin":N.an>1?"An "+N.an:"Mois"}</span>${Math.min(12,N.mo)}`:`<span>Semaine</span>${Math.min(12,N.w)}`}</div><div class="a1jg">${Object.keys(JG).map(k=>`<div role="img" aria-label="${JG[k][0]} : ${Math.round(niv(k))} sur 100" class="${bouge[k]?bouge[k]>0?"plus":"moins":""}"><i style="height:${niv(k)}%;background:${JG[k][1]}"></i><span>${JG[k][0]}</span></div>`).join("")}</div><button data-a="menu" aria-label="Quitter la partie">✕</button></div>`;
 const P0=()=>$("a1"),pose=(t,cl)=>{P0().className="a1 "+cl;P0().innerHTML=t};
 /* ---------- écrans */
 function accueil(){

@@ -15,6 +15,7 @@ Les essais demandent Chrome et `npm install`. L'appli, elle, n'en a pas besoin.
 |---|---|
 | `page.html` | Le squelette. Les repères `{{fichier}}` fixent l'ordre d'assemblage |
 | `donnees/postes.js` | Postes offerts, établissements, villes, carte, temps de train, logos |
+| `donnees/vraie-vie.js` | Les fiches sourcées de l'onglet « Vraie vie », et le moment du jeu qui y renvoie (`VERS`) |
 | `appli/` | Duels, carte, fiches, profil, parcours, musique, démarrage |
 | `garde/` | Le jeu « Garde » |
 | `annee/` | Le jeu « Année 1 » |
@@ -26,6 +27,8 @@ Dans `annee/` :
 - `moteur.js` : le modèle de l'hôpital, sans dessin. Budget, fatigue, dialogue, départs, projets ;
 - `crises-moteur.js`, `evenements.js`, `histoire.js`, `styles-et-dossiers.js` : les textes et leurs règles ;
 - `agents.js` : les huit agents à suivre, leurs épisodes et le règlement ; `gens-moteur.js` : tous les agents, un par un, avec leur caractère, leur grade, leur camp et les postes de cadre ; `agents-ecran.js` : les scènes dessinées, l'onglet Agents et les cartes ;
+- `patients.js` : les demandes des malades, le plan des lits, la vie du séjour et la note ; `patients-ecran.js` : leurs scènes et l'onglet Patients ;
+- `carriere.js` : les postes, leurs onglets, leurs objectifs et ce que font les collègues ; `carriere-ecran.js` : le choix du poste et la promotion ;
 - `saisons.js` : les couleurs, la météo et le décor de chacun des douze mois ;
 - `tour.js` : le tour de jeu, l'onglet Situation, l'onglet Agir, le compte rendu ;
 - `jauges-et-departs.js` : l'explication des jauges et ceux qui veulent partir ;

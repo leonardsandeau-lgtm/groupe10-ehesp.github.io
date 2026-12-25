@@ -9,7 +9,7 @@ function devine(k){
   D.onclose=null;pose();if(!D.open)D.showModal();D.scrollTop=0;
 }
 
-const VUES={duels:vDuels,postes:vPostes,garde:vGarde,annee:()=>A1.ouvre(),profil:vProfil,parcours:vParcours};
+const VUES={duels:vDuels,postes:vPostes,garde:vGarde,annee:()=>A1.ouvre(),reel:vReel,profil:vProfil,parcours:vParcours};
 function rendu(){
   const neuf=!E.reglages?.dit,h=location.hash.slice(1),v=VUES[h]?h:"duels";
   $("debut").hidden=!(neuf&&v=="duels");

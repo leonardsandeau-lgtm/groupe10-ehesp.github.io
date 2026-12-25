@@ -10,6 +10,7 @@ node essais/saisons.cjs 390 844 service
 node essais/revue.cjs
 node essais/ancienne-partie.cjs
 node essais/onglets.cjs 150
+node essais/jouabilite.cjs
 node essais/parties.cjs 3
 S=attendre,complet node essais/equilibre.js 20
 echo "Tout est bon."
