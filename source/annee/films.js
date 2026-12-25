@@ -1,0 +1,33 @@
+/* ---------- petits films : des personnages qui entrent, agissent et réagissent, dans un cadre de 360 sur 200 */
+const jeu=(nom,del,dur,sv,st="")=>`<g style="animation:${nom} ${dur}s ${del}s both;${st}">${sv}</g>`;
+const entre=(del,x,sv,dur=.9)=>jeu("fgl",del,dur,jeu("fbob",del,.18,sv,`animation-iteration-count:${Math.round(dur/.18)};animation-direction:alternate`),`--x:${x}px`);
+const sort=(del,x,sv,dur=1.4)=>jeu("fpart",del,dur,sv,`--x:${x}px`);
+const saute2=(del,sv)=>jeu("fpop",del,.35,sv,"transform-box:fill-box;transform-origin:50% 100%");
+const bulle=(x,y,t,del,s=14)=>{const w=t.length*s*.56+18;return saute2(del,dp(`M${x-6} ${y+11}l6 11 7-11z`,"#fff")+dr(x-w/2,y-13,w,26,"#fff")+dt(x-w/2+9,y+5,t,"#262624",s))};
+/* un visage, puis un autre au même endroit */
+const humeurs=(k,x,y,s,a,b,del)=>jeu("foff",del,.05,fig(k,x,y,s,0,a))+jeu("fon",del,.05,fig(k,x,y,s,1,b));
+const valiseS=(x,y,c="#8a4b12")=>dr(x-13,y-24,26,22,c)+dr(x-6,y-29,12,6,"none",'stroke="#262624" stroke-width="3"')+dr(x-13,y-15,26,3,"#f0b91e");
+const blouse=(i,x,y,s,hu)=>{const k="fs"+i+hu;QUI[k]=[["#c98d63","#f0c9a8","#8a5a3c"][i%3],["queue","court","afro"][i%3],["#1e1512","#b5651d","#1e1512"][i%3],["#fff","#7fb2d9","#4fae88"][i%3],["#c22d25","#fff","#fff"][i%3],"badge",hu];return perso(k,x,y,s,0)};
+const salleS=(a="#cfe0ee",b="#8fa9c0")=>dr(0,0,360,200,a)+dr(0,164,360,36,b);
+const papiers=(x,n,del)=>rep(n,i=>jeu("fgl",del+i*.11,.25,dr(x+(i*5)%4,158-i*7,46,6,i%3?"#fff":"#f0b91e"),"--y:-150px;--x:0px"));
+const FILM={
+arrivee:()=>dr(0,0,360,200,"#f2a7c0")+jeu("fgl",0,2,dc(292,62,30,"#f0b91e"),"--y:90px;--x:0px")+dr(0,160,360,40,"#55554f")+hopK(150,46,"#e9e8e4","#f0b91e",4)+rep(6,i=>dr(8+i*62,181,30,4,"#fff"))+entre(.3,-190,autoK(66,194,"#23479a"),1.3)+entre(1.5,60,fig("josiane",318,192,.82,1,"gai"),.6)+bulle(270,60,"Bonjour !",2.1,17),
+couloir:()=>dr(0,0,360,200,"#f3d9a4")+dr(0,166,360,34,"#cfae6c")+rep(3,i=>dr(26+i*122,30,72,136,"#fff")+dr(34+i*122,38,56,128,["#7fb2d9","#4fae88","#f2a7c0"][i]))+entre(.2,-130,fig("marthe",64,196,.9,0,"las"))+bulle(66,47,"Trop de nuits.",1)+entre(1.3,150,fig("nadia",180,196,.9,0,"dur"))+bulle(180,18,"Et nos heures ?",2.1)+entre(2.4,140,fig("victor",300,196,.9,0,"inquiet"))+bulle(286,47,"Peu d'argent.",3.2),
+heures:()=>salleS("#dfe3ea","#b9bfcc")+table(164,"#8a4b12")+papiers(156,12,.3)+entre(0,-90,fig("nadia",66,190,.95,0,"dur"),.6)+fig("bernard",300,190,.95,0,"inquiet")+bulle(182,40,"4 200 heures",1.8,16),
+payees:()=>salleS("#cfe6d6","#8fc0a6")+table(164,"#8a4b12")+rep(4,i=>dr(156+(i*5)%4,158-i*7,46,6,i%3?"#fff":"#f0b91e"))+rep(8,i=>sort(.2+i*.08,-220,dr(156+(i*5)%4,130-i*7,46,6,i%3?"#fff":"#f0b91e"),.6))+humeurs("nadia",66,190,.95,"dur","gai",1)+fig("bernard",300,190,.95,0,"gai")+bulle(86,28,"Enfin !",1.1,17),
+valises:()=>salleS()+dr(280,34,62,130,"#fff")+dr(288,42,46,122,"#197754")+dt(289,28,"SORTIE","#197754",13)+rep(2,i=>entre(i*.35,-190,blouse(i,96+i*76,192,.88,i?"triste":"las")+valiseS(126+i*76,194,i?"#c22d25":"#23479a"),1.6)),
+restent:()=>salleS("#cfe6d6","#8fc0a6")+dr(280,34,62,130,"#fff")+dr(288,42,46,122,"#197754")+dt(289,28,"SORTIE","#197754",13)+rep(2,i=>entre(i*.2,120,blouse(i,86+i*82,192,.88,"gai"),1))+rep(2,i=>jeu("fgl",1+i*.15,.3,valiseS(40+i*190,194,i?"#c22d25":"#23479a"),"--y:-40px;--x:0px"))+bulle(128,26,"On reste.",1.3,17),
+bus:()=>dr(0,0,360,200,"#8fc0e4")+hopK(20,60,"#e9e8e4","#f0b91e",3)+dr(0,170,360,30,"#55554f")+entre(0,260,dr(196,76,154,88,"#f0b91e")+rep(4,i=>dr(206+i*36,88,28,30,"#17326f"))+dr(196,130,154,8,"#fff")+dc(230,166,14,"#262624")+dc(316,166,14,"#262624"),1.1)+rep(3,i=>entre(1.2+i*.35,150,blouse(i,46+i*56,194,.8,"gai"),.8)),
+chantier:()=>dr(0,0,360,200,"#7fb2d9")+dr(0,168,360,32,"#b98a55")+dr(296,20,8,150,"#f0b91e")+dr(150,20,190,8,"#f0b91e")+dl("M200 28V60","#262624",3)+rep(4,i=>jeu("fgl",.2+i*.4,.35,dr(120+(i%2)*62,i<2?126:84,60,40,i%3?"#fff":"#e9e8e4")+dr(140+(i%2)*62,i<2?138:96,20,18,"#23479a"),"--y:-120px;--x:0px"))+jeu("fgl",1.9,.35,dp("M112 84L181 50 250 84z","#c22d25"),"--y:-90px;--x:0px")+entre(.1,-80,blouse(1,54,194,.8,"gai"),.7),
+mois:()=>dr(0,0,360,200,"#23479a")+dr(110,26,140,150,"#fff")+dr(110,26,140,36,"#c22d25")+dt(136,52,"JANVIER","#fff",21)+rep(20,i=>saute2(.2+i*.06,dr(122+(i%5)*24,72+(i/5|0)*24,18,17,"#7fb2d9")))+entre(.1,-70,fig("josiane",60,194,.9,1,"gai"),.6),
+rdv:()=>chefS({R:N.obj?N.obj.L.map(([k,s])=>[k,s,Math.round(niv(k))]):[["E",54,50],["D",52,48]],mois:2})};
+const film=(k,cl="a1film")=>`<svg class="${cl}" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FILM[k]()}</svg>`;
+
+/* le bureau d'Hélène Castaing : elle entre, regarde deux jauges, puis tamponne. n : objectifs atteints, vide pour une simple annonce */
+function chefS({R,n,mois,tut}){
+  const ad=hu=>{QUI["adm"+hu]=["#f0c9a8","court","#9b9b95","#262624","#e9e8e4","lunettes",hu];return perso("adm"+hu,206,226,1.28,0)},qui=hu=>tut?ad(hu):fig("castaing",206,226,1.28,0,hu),fin=n==null?"neutre":["dur","neutre","gai"][n],nuit=n===0;
+  const ciel=nuit?"#5b6d94":mois==2?"#8fc0e4":mois<7?"#7fb2d9":"#e0a45c",barre=([k,s,v],i)=>{const x=22+i*66,H=96,y=138,ok=v>=s;return dr(x,y-H,44,H,"#fff")+jeu("fmonte",.9+i*.25,.8,dr(x,y-v*H/100,44,v*H/100,JG[k][1]),"transform-box:fill-box;transform-origin:50% 100%")+saute2(1.6+i*.2,dr(x-5,y-s*H/100-2,54,5,"#262624")+dr(x+12,y-s*H/100-20,30,17,"#262624")+dt(x+17,y-s*H/100-7,String(s),"#fff",14))+dt(x-2,y+17,JG[k][0],"#262624",13)+(n==null?"":saute2(2+i*.15,dc(x+44,y-H,11,ok?"#197754":"#c22d25")+dl(ok?`M${x+39} ${y-H}l4 4 7-8`:`M${x+40} ${y-H-4}l8 8M${x+48} ${y-H-4}l-8 8`,"#fff",3)))};
+  return dr(0,0,360,200,"#cfe0ee")+(n===0||n==2?jeu("fon",2.2,.15,dr(0,0,360,200,nuit?"#8fa3c4":"#f0b91e")):"")+dr(262,20,82,84,ciel,'stroke="#fff" stroke-width="7"')+(nuit?rep(9,i=>dl(`M${268+i*8} 24l-4 12`,"#8fc0e4",2,`class="a1chute" style="animation-duration:1.1s;animation-delay:${-i*.17}s"`)):dc(322,48,12,"#f0b91e")+(mois<7?dp("M266 100q18-26 38 0q16-18 36 0z","#197754"):dp("M266 100q18-26 38 0q16-18 36 0z","#c2571a")))+dl("M303 20V104","#fff",4)+R.map(barre).join("")
+   +entre(0,150,(n==null?qui("neutre"):jeu("foff",2.3,.05,qui("neutre")))+(n==null?"":jeu("fon",2.3,.05,qui(fin))),.8)+table(168,"#6b3a0d")+dr(262,146,78,24,"#fff",'transform="rotate(-3 300 158)"')
+   +(n==null?"":jeu("ftampon",2.15,.3,`<g transform="rotate(-8 300 150)">${dr(248,134,104,30,["#c22d25","#23479a","#197754"][n])}${dt(["256","262","265"][n],155,["AVERTI","À MOITIÉ","ATTEINT"][n],"#fff",[23,18,19][n])}</g>`,"transform-box:fill-box;transform-origin:50% 50%"))
+   +(n==2?jeu("fon",2.4,.2,rep(16,i=>dr((i*47)%350,-8,7,10,["#c22d25","#23479a","#fff","#197754"][i%4],`class="a1chute" style="animation-delay:${-i*.4}s;animation-duration:${3+i%3}s"`))):"")}

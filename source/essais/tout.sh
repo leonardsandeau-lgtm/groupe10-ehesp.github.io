@@ -4,6 +4,7 @@ set -e; cd "$(dirname "$0")/.."
 python3 construire.py
 node essais/code.cjs
 node essais/tutoriel.cjs; node essais/tutoriel.cjs 1440 900
+node essais/rendez-vous.cjs
 node essais/ancienne-partie.cjs
 node essais/onglets.cjs 150
 node essais/parties.cjs 3

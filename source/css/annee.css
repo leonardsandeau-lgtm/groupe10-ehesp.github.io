@@ -178,3 +178,28 @@
 .a1modes .a1tb0{grid-column:1/-1}
 /* le bandeau de nouvelle version ne doit pas recouvrir le bouton Valider */
 body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
+/* petits films */
+@keyframes fgl{from{transform:translate(var(--x,0),var(--y,0))}}
+@keyframes fpart{to{transform:translateX(var(--x))}}
+@keyframes fbob{to{transform:translateY(-3px)}}
+@keyframes fpop{from{transform:scale(0)}70%{transform:scale(1.12)}}
+@keyframes fmonte{from{transform:scaleY(0)}}
+@keyframes ftampon{from{transform:scale(3.2);opacity:0}60%{transform:scale(.92);opacity:1}}
+@keyframes fon{from{opacity:0}}
+@keyframes foff{to{opacity:0}}
+.a1film{display:block;width:min(100%,61dvh);aspect-ratio:360/200;margin:0 0 8px}
+.kfi>svg{animation:none}
+.kfi .a1ps{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;font-size:16px;min-height:44px;align-self:center}
+.kal.krv{animation:kfond 2.3s}
+@keyframes kfond{0%,99%{background:#152a63}}
+.krv .ktx{position:relative}
+.krv .ktx>*{animation:a1monte .4s 2.3s both}
+.krv .ktx>:nth-child(n+3){animation-delay:2.6s}
+.krv .ktx>.kav{position:absolute;top:26px;left:18px;right:18px;font:800 32px/1.1 Jost,sans-serif;pointer-events:none;animation:foff .2s 2.1s both}
+.a1[data-tu] .a1jg{visibility:hidden}
+.a1[data-tu=a] .a1ong,.a1[data-tu=a] .a1val,.a1[data-tu] .a1fil,.a1[data-tu] .a1voir,.a1[data-tu] .a1ent{display:none!important}
+.kft .kgr{font-size:23px}
+.a1ob{grid-template-columns:56px 1fr;align-items:center}
+.a1ob>svg{width:56px;height:56px}
+.a1ob>:nth-child(n+3){grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.kfi,.kfi *,.a1film *,.krv .ktx>*,.krv .ktx>.kav{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#a1pan>*{animation:none!important}}

@@ -376,6 +376,31 @@ dialog::backdrop{background:rgba(38,38,36,.6)}
 .a1modes .a1tb0{grid-column:1/-1}
 /* le bandeau de nouvelle version ne doit pas recouvrir le bouton Valider */
 body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
+/* petits films */
+@keyframes fgl{from{transform:translate(var(--x,0),var(--y,0))}}
+@keyframes fpart{to{transform:translateX(var(--x))}}
+@keyframes fbob{to{transform:translateY(-3px)}}
+@keyframes fpop{from{transform:scale(0)}70%{transform:scale(1.12)}}
+@keyframes fmonte{from{transform:scaleY(0)}}
+@keyframes ftampon{from{transform:scale(3.2);opacity:0}60%{transform:scale(.92);opacity:1}}
+@keyframes fon{from{opacity:0}}
+@keyframes foff{to{opacity:0}}
+.a1film{display:block;width:min(100%,61dvh);aspect-ratio:360/200;margin:0 0 8px}
+.kfi>svg{animation:none}
+.kfi .a1ps{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;font-size:16px;min-height:44px;align-self:center}
+.kal.krv{animation:kfond 2.3s}
+@keyframes kfond{0%,99%{background:#152a63}}
+.krv .ktx{position:relative}
+.krv .ktx>*{animation:a1monte .4s 2.3s both}
+.krv .ktx>:nth-child(n+3){animation-delay:2.6s}
+.krv .ktx>.kav{position:absolute;top:26px;left:18px;right:18px;font:800 32px/1.1 Jost,sans-serif;pointer-events:none;animation:foff .2s 2.1s both}
+.a1[data-tu] .a1jg{visibility:hidden}
+.a1[data-tu=a] .a1ong,.a1[data-tu=a] .a1val,.a1[data-tu] .a1fil,.a1[data-tu] .a1voir,.a1[data-tu] .a1ent{display:none!important}
+.kft .kgr{font-size:23px}
+.a1ob{grid-template-columns:56px 1fr;align-items:center}
+.a1ob>svg{width:56px;height:56px}
+.a1ob>:nth-child(n+3){grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.kfi,.kfi *,.a1film *,.krv .ktx>*,.krv .ktx>.kav{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#a1pan>*{animation:none!important}}
 </style>
 <section id="annee" hidden><div id="a1" class="a1"></div></section>
 
@@ -4254,7 +4279,7 @@ function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z
   <table class="a1tab"><caption>Les effectifs et l'activité</caption><thead><tr><th></th><th>Soignants</th><th>Fatigue</th><th>Lits</th><th>Séjours</th></tr></thead><tbody>${UK.map(u=>{const a=vals(N,u),b=vals(PV,u,1);return`<tr data-g="aller:ag:${u}"><th><button data-g="aller:ag:${u}" style="--c:${UN[u][1]}">${UN[u][0]}</button><small class="a1lit">${auLit(N,u)}</small></th>${cel(a.p,`/ ${a.b}`,ce(a.p,a.b),`${b.p} / ${b.b}`,0,ce(b.p,b.b))}${cel(a.us+" %","",cf(a.us),b.us+" %",0,cf(b.us))}${cel(a.l,`/ ${a.o}`,cl(a.l/a.o),`${b.l} / ${b.o}`,0,cl(b.l/b.o))}${cel(a.sj,"","nu",b.sj,0,"nu")}</tr>`}).join("")}<tr class="to"><th>Total</th>${cel(T.p,`/ ${T.b}`,"nu",`${P.p} / ${P.b}`,0,"nu")}${cel(Math.round(T.us)+" %","","nu",Math.round(P.us)+" %",0,"nu")}${cel(T.l,`/ ${T.o}`,"nu",`${P.l} / ${P.o}`,0,"nu")}${cel(T.sj,"","nu",P.sj,0,"nu")}</tr></tbody></table>
   <p class="a1det">En grand : aujourd'hui. En dessous : ${finT()}, si vous validez maintenant. Soignants : ETP présents, sur ETP nécessaires. <button class="a1li" data-g="mot:etp">Six ETP tiennent un poste jour et nuit toute l'année.</button> Séjours par semaine, passages pour les urgences.</p>
   ${N.libre?`<div class="a1vs"><div class="a1vb"><strong>${N.som<=20?"Vous tombez de sommeil":N.som<35?"Vous dormez trop peu":"Votre sommeil"}</strong><b>${Math.round(N.som)} %</b><i><u style="width:${N.som}%;background:${N.som<=20?"#c22d25":N.som<35?"#e0752d":"#7fb2d9"}"></u></i></div><div class="a1vc"><button data-g="act:tard" ${M.peut(N,"tard")?"":"disabled"}><strong>Rester tard</strong><span>2 actions de plus, sommeil −20</span></button><button data-g="act:diner" ${M.peut(N,"diner")?"":"disabled"}><strong>Rentrer dîner</strong><span>1 action, sommeil +16</span></button></div>${N.som<=20?`<p>${N.alr?"Vous vous êtes déjà endormi au volant une fois. Ne reprenez pas la route comme ça.":"À 20 % ou moins en fin de mois, la route devient dangereuse."}</p>`:""}</div>`:""}
-  ${N.obj?`<div class="a1ob"><strong>Vos objectifs, fin ${MOIS[N.obj.m-1].toLowerCase()}</strong><em>${N.tutf?"L'administrateur provisoire":"Hélène Castaing, votre cheffe,"} vous recevra ce jour-là. Deux jauges doivent monter :</em><p>${N.obj.L.map(([k,s])=>`<span class="${niv(k)>=s?"g":"m"}">${JG[k][0]} : ${Math.round(niv(k))}, objectif ${s}</span>`).join("")}</p><em>Les deux objectifs atteints : vous choisissez une récompense. Un seul : rien ne change. Aucun : ${N.avt?"second avertissement, et vous perdez votre poste":"deux postes en moins et un avertissement. Au second, vous perdez votre poste"}.</em></div>`:""}
+  ${N.obj?`<div class="a1ob"><svg viewBox="-30 -142 60 60" aria-hidden="true">${dr(-30,-142,60,60,"#7fb2d9")}${N.tutf?perso((QUI.admneutre=["#f0c9a8","court","#9b9b95","#262624","#e9e8e4","lunettes","neutre"],"admneutre"),0,0,1,0):fig("castaing",0,0,1,0,"neutre")}</svg><strong>Vos objectifs, fin ${MOIS[N.obj.m-1].toLowerCase()}</strong><em>${N.tutf?"L'administrateur provisoire":"Hélène Castaing, votre cheffe,"} vous recevra ce jour-là. Deux jauges devront atteindre leur objectif :</em><p>${N.obj.L.map(([k,s])=>`<span class="${niv(k)>=s?"g":"m"}">${JG[k][0]} : ${Math.round(niv(k))}, objectif ${s}</span>`).join("")}</p><em>Les deux objectifs atteints : vous choisissez une récompense. Un seul : rien ne change. Aucun : ${N.avt?"second avertissement, et vous perdez votre poste":"deux postes en moins et un avertissement. Au second, vous perdez votre poste"}.</em></div>`:""}
   ${(N.ech||[]).filter(e=>!e[2]&&e[0]-N.w<14).map(e=>`<div class="a1ale a1ech"><b>Échéance de l'ancien emprunt</b><span>${ke(-e[1])} à payer ${du(e[0]-N.w)}.</span></div>`).join("")}${N.gr?`<p class="a1dit">Vous jouez le défi du ${jourD(N.gr)}.</p>`:""}${me.length||veilleK().length?`<h3>Ce qui se prépare</h3><div class="a1men">${veilleK().map(c=>`<div class="va"><strong>${h(A1C.CR[c.id].w)}</strong><span>${c.id=="tempete"?"Deux chances sur trois":"Trois chances sur quatre"} que cela arrive, ${du(c.w-N.w)}. ${N.pret?`Vous avez fait ${nb(N.pret,"exercice")} de crise.`:"Un exercice de crise vous donnerait une équipe de plus."}</span></div>`).join("")}${me.slice(0,4).map(({e,r:x})=>`<div class="${e.bon?"bo":x>=1?"va":"ri"}"><strong>${e.bon?(x>=1?"Bonne nouvelle":"Bientôt"):x>=1?"Va arriver":"Risque"} : ${h(TIT[e.id])}</strong><span>${pcq(e.pq(PV))}.${e.ev?` Pour l'éviter : ${h(e.ev)}.`:""}</span></div>`).join("")}</div>`:""}
   ${pr&&ouv("al")?`<h3>On vous demande</h3><div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,"#23479a")}${fig(pr.q,0,0,1.05,0,hum(nF(pr.q)))}</svg><div><strong>${PERS[pr.q][0]}</strong><p>${h(pr.t)} Avant ${echeance(N.pro)}.</p></div></div><div class="a1choix deux"><button data-g="oui"><span>Je le promets</span></button><button data-g="non"><span>Je ne peux pas</span></button></div>`:""}
   ${av.length?`<h3>À venir</h3><ul class="a1ave">${av.map(([w,t])=>`<li><b>${maj1(du(w-N.w))}</b><span>${h(t)}</span></li>`).join("")}</ul>`:""}`}
@@ -4408,38 +4433,84 @@ function partants(){const L=(N.int||[]).filter(i=>i.f>N.w);if(!L.length)return""
 function repondD(id,k){const i=(N.int||[]).find(z=>z.id==id);if(!i)return;const u=i.u,n=i.n,r=M.retient(N,+id,k);if(r<0)return;(N.log??=[]).push("ret");const P=n>1;
   dit=r==1?`${sg1[n]} ${P?"restent":"reste"} ${aux[u]}.${k=="paie"?" Les collègues demandent la même prime : Dialogue −1.":""}`:r==2?`${P?"Ils ont":"Il a"} parlé. La raison du départ : ${RSM[i.r]}.`:`Cela ne suffit pas. La raison est ailleurs.`;bruit(r==1?"bien":"page")}
 
+/* ---------- petits films : des personnages qui entrent, agissent et réagissent, dans un cadre de 360 sur 200 */
+const jeu=(nom,del,dur,sv,st="")=>`<g style="animation:${nom} ${dur}s ${del}s both;${st}">${sv}</g>`;
+const entre=(del,x,sv,dur=.9)=>jeu("fgl",del,dur,jeu("fbob",del,.18,sv,`animation-iteration-count:${Math.round(dur/.18)};animation-direction:alternate`),`--x:${x}px`);
+const sort=(del,x,sv,dur=1.4)=>jeu("fpart",del,dur,sv,`--x:${x}px`);
+const saute2=(del,sv)=>jeu("fpop",del,.35,sv,"transform-box:fill-box;transform-origin:50% 100%");
+const bulle=(x,y,t,del,s=14)=>{const w=t.length*s*.56+18;return saute2(del,dp(`M${x-6} ${y+11}l6 11 7-11z`,"#fff")+dr(x-w/2,y-13,w,26,"#fff")+dt(x-w/2+9,y+5,t,"#262624",s))};
+/* un visage, puis un autre au même endroit */
+const humeurs=(k,x,y,s,a,b,del)=>jeu("foff",del,.05,fig(k,x,y,s,0,a))+jeu("fon",del,.05,fig(k,x,y,s,1,b));
+const valiseS=(x,y,c="#8a4b12")=>dr(x-13,y-24,26,22,c)+dr(x-6,y-29,12,6,"none",'stroke="#262624" stroke-width="3"')+dr(x-13,y-15,26,3,"#f0b91e");
+const blouse=(i,x,y,s,hu)=>{const k="fs"+i+hu;QUI[k]=[["#c98d63","#f0c9a8","#8a5a3c"][i%3],["queue","court","afro"][i%3],["#1e1512","#b5651d","#1e1512"][i%3],["#fff","#7fb2d9","#4fae88"][i%3],["#c22d25","#fff","#fff"][i%3],"badge",hu];return perso(k,x,y,s,0)};
+const salleS=(a="#cfe0ee",b="#8fa9c0")=>dr(0,0,360,200,a)+dr(0,164,360,36,b);
+const papiers=(x,n,del)=>rep(n,i=>jeu("fgl",del+i*.11,.25,dr(x+(i*5)%4,158-i*7,46,6,i%3?"#fff":"#f0b91e"),"--y:-150px;--x:0px"));
+const FILM={
+arrivee:()=>dr(0,0,360,200,"#f2a7c0")+jeu("fgl",0,2,dc(292,62,30,"#f0b91e"),"--y:90px;--x:0px")+dr(0,160,360,40,"#55554f")+hopK(150,46,"#e9e8e4","#f0b91e",4)+rep(6,i=>dr(8+i*62,181,30,4,"#fff"))+entre(.3,-190,autoK(66,194,"#23479a"),1.3)+entre(1.5,60,fig("josiane",318,192,.82,1,"gai"),.6)+bulle(270,60,"Bonjour !",2.1,17),
+couloir:()=>dr(0,0,360,200,"#f3d9a4")+dr(0,166,360,34,"#cfae6c")+rep(3,i=>dr(26+i*122,30,72,136,"#fff")+dr(34+i*122,38,56,128,["#7fb2d9","#4fae88","#f2a7c0"][i]))+entre(.2,-130,fig("marthe",64,196,.9,0,"las"))+bulle(66,47,"Trop de nuits.",1)+entre(1.3,150,fig("nadia",180,196,.9,0,"dur"))+bulle(180,18,"Et nos heures ?",2.1)+entre(2.4,140,fig("victor",300,196,.9,0,"inquiet"))+bulle(286,47,"Peu d'argent.",3.2),
+heures:()=>salleS("#dfe3ea","#b9bfcc")+table(164,"#8a4b12")+papiers(156,12,.3)+entre(0,-90,fig("nadia",66,190,.95,0,"dur"),.6)+fig("bernard",300,190,.95,0,"inquiet")+bulle(182,40,"4 200 heures",1.8,16),
+payees:()=>salleS("#cfe6d6","#8fc0a6")+table(164,"#8a4b12")+rep(4,i=>dr(156+(i*5)%4,158-i*7,46,6,i%3?"#fff":"#f0b91e"))+rep(8,i=>sort(.2+i*.08,-220,dr(156+(i*5)%4,130-i*7,46,6,i%3?"#fff":"#f0b91e"),.6))+humeurs("nadia",66,190,.95,"dur","gai",1)+fig("bernard",300,190,.95,0,"gai")+bulle(86,28,"Enfin !",1.1,17),
+valises:()=>salleS()+dr(280,34,62,130,"#fff")+dr(288,42,46,122,"#197754")+dt(289,28,"SORTIE","#197754",13)+rep(2,i=>entre(i*.35,-190,blouse(i,96+i*76,192,.88,i?"triste":"las")+valiseS(126+i*76,194,i?"#c22d25":"#23479a"),1.6)),
+restent:()=>salleS("#cfe6d6","#8fc0a6")+dr(280,34,62,130,"#fff")+dr(288,42,46,122,"#197754")+dt(289,28,"SORTIE","#197754",13)+rep(2,i=>entre(i*.2,120,blouse(i,86+i*82,192,.88,"gai"),1))+rep(2,i=>jeu("fgl",1+i*.15,.3,valiseS(40+i*190,194,i?"#c22d25":"#23479a"),"--y:-40px;--x:0px"))+bulle(128,26,"On reste.",1.3,17),
+bus:()=>dr(0,0,360,200,"#8fc0e4")+hopK(20,60,"#e9e8e4","#f0b91e",3)+dr(0,170,360,30,"#55554f")+entre(0,260,dr(196,76,154,88,"#f0b91e")+rep(4,i=>dr(206+i*36,88,28,30,"#17326f"))+dr(196,130,154,8,"#fff")+dc(230,166,14,"#262624")+dc(316,166,14,"#262624"),1.1)+rep(3,i=>entre(1.2+i*.35,150,blouse(i,46+i*56,194,.8,"gai"),.8)),
+chantier:()=>dr(0,0,360,200,"#7fb2d9")+dr(0,168,360,32,"#b98a55")+dr(296,20,8,150,"#f0b91e")+dr(150,20,190,8,"#f0b91e")+dl("M200 28V60","#262624",3)+rep(4,i=>jeu("fgl",.2+i*.4,.35,dr(120+(i%2)*62,i<2?126:84,60,40,i%3?"#fff":"#e9e8e4")+dr(140+(i%2)*62,i<2?138:96,20,18,"#23479a"),"--y:-120px;--x:0px"))+jeu("fgl",1.9,.35,dp("M112 84L181 50 250 84z","#c22d25"),"--y:-90px;--x:0px")+entre(.1,-80,blouse(1,54,194,.8,"gai"),.7),
+mois:()=>dr(0,0,360,200,"#23479a")+dr(110,26,140,150,"#fff")+dr(110,26,140,36,"#c22d25")+dt(136,52,"JANVIER","#fff",21)+rep(20,i=>saute2(.2+i*.06,dr(122+(i%5)*24,72+(i/5|0)*24,18,17,"#7fb2d9")))+entre(.1,-70,fig("josiane",60,194,.9,1,"gai"),.6),
+rdv:()=>chefS({R:N.obj?N.obj.L.map(([k,s])=>[k,s,Math.round(niv(k))]):[["E",54,50],["D",52,48]],mois:2})};
+const film=(k,cl="a1film")=>`<svg class="${cl}" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${FILM[k]()}</svg>`;
+
+/* le bureau d'Hélène Castaing : elle entre, regarde deux jauges, puis tamponne. n : objectifs atteints, vide pour une simple annonce */
+function chefS({R,n,mois,tut}){
+  const ad=hu=>{QUI["adm"+hu]=["#f0c9a8","court","#9b9b95","#262624","#e9e8e4","lunettes",hu];return perso("adm"+hu,206,226,1.28,0)},qui=hu=>tut?ad(hu):fig("castaing",206,226,1.28,0,hu),fin=n==null?"neutre":["dur","neutre","gai"][n],nuit=n===0;
+  const ciel=nuit?"#5b6d94":mois==2?"#8fc0e4":mois<7?"#7fb2d9":"#e0a45c",barre=([k,s,v],i)=>{const x=22+i*66,H=96,y=138,ok=v>=s;return dr(x,y-H,44,H,"#fff")+jeu("fmonte",.9+i*.25,.8,dr(x,y-v*H/100,44,v*H/100,JG[k][1]),"transform-box:fill-box;transform-origin:50% 100%")+saute2(1.6+i*.2,dr(x-5,y-s*H/100-2,54,5,"#262624")+dr(x+12,y-s*H/100-20,30,17,"#262624")+dt(x+17,y-s*H/100-7,String(s),"#fff",14))+dt(x-2,y+17,JG[k][0],"#262624",13)+(n==null?"":saute2(2+i*.15,dc(x+44,y-H,11,ok?"#197754":"#c22d25")+dl(ok?`M${x+39} ${y-H}l4 4 7-8`:`M${x+40} ${y-H-4}l8 8M${x+48} ${y-H-4}l-8 8`,"#fff",3)))};
+  return dr(0,0,360,200,"#cfe0ee")+(n===0||n==2?jeu("fon",2.2,.15,dr(0,0,360,200,nuit?"#8fa3c4":"#f0b91e")):"")+dr(262,20,82,84,ciel,'stroke="#fff" stroke-width="7"')+(nuit?rep(9,i=>dl(`M${268+i*8} 24l-4 12`,"#8fc0e4",2,`class="a1chute" style="animation-duration:1.1s;animation-delay:${-i*.17}s"`)):dc(322,48,12,"#f0b91e")+(mois<7?dp("M266 100q18-26 38 0q16-18 36 0z","#197754"):dp("M266 100q18-26 38 0q16-18 36 0z","#c2571a")))+dl("M303 20V104","#fff",4)+R.map(barre).join("")
+   +entre(0,150,(n==null?qui("neutre"):jeu("foff",2.3,.05,qui("neutre")))+(n==null?"":jeu("fon",2.3,.05,qui(fin))),.8)+table(168,"#6b3a0d")+dr(262,146,78,24,"#fff",'transform="rotate(-3 300 158)"')
+   +(n==null?"":jeu("ftampon",2.15,.3,`<g transform="rotate(-8 300 150)">${dr(248,134,104,30,["#c22d25","#23479a","#197754"][n])}${dt(["256","262","265"][n],155,["AVERTI","À MOITIÉ","ATTEINT"][n],"#fff",[23,18,19][n])}</g>`,"transform-box:fill-box;transform-origin:50% 50%"))
+   +(n==2?jeu("fon",2.4,.2,rep(16,i=>dr((i*47)%350,-8,7,10,["#c22d25","#23479a","#fff","#197754"][i%4],`class="a1chute" style="animation-delay:${-i*.4}s;animation-duration:${3+i%3}s"`))):"")}
 /* ---------- le tutoriel : un mois de janvier guidé, dans les vrais écrans */
+/* f : le film. v : les seules cases montrées. n : ce qui entoure ("a" rien, "b" les onglets o et la barre des actions, vide tout). ok : les gestes permis */
 const TU=[
-{c:".a1ver",t:"Bonjour, je suis Josiane, votre assistante. Voici l'hôpital en janvier. Le bandeau bleu dit toujours ce qui presse le plus."},
-{c:".a1jx",t:"Vos cinq jauges, chacune sur 100. En grand, leur niveau aujourd'hui. À côté, leur niveau à la fin du mois si vous ne faites rien. Si l'une d'elles tombe presque à zéro, vous perdez votre poste."},
-{c:'[data-g="jg:D"]',ok:/^jg:D$/,t:"Le dialogue mesure la confiance des agents. Touchez-le pour voir ce qui le fait bouger."},
-{c:'.a1jd [data-g="act:heures"]',ok:/^act:heures$/,t:"L'hôpital doit des heures à ses agents. C'est ce qui fait le plus baisser le dialogue. Payez-en 800."},
-{c:".a1dep1",ok:/^ret:/,t:"Deux soignants veulent partir, et ils disent pourquoi. Répondez à leur raison. Chaque carré jaune est une action, et vous en avez quelques-unes par mois."},
-{c:'[data-g="ong:ag"]',ok:/^ong:ag$/,va:()=>{sel="ger"},t:"Ils restent. Mais la gériatrie est le service le plus fatigué. Ouvrez Agir pour la renforcer."},
-{c:".a1cds",ok:/^rec:/,t:"Engagez l'un de ces groupes. Une arrivée prend une à quatre semaines : recrutez avant d'en avoir besoin."},
-{c:'[data-g="ong:pj"]',ok:/^ong:pj$/,t:"Il vous reste une action. Ouvrez Projets."},
-{c:'[data-g="pj:repos"]',ok:/^(pj:repos|pose:\d+|annule)$/,fin:g=>/^pose/.test(g),t:"Un projet prend du temps, puis il agit jusqu'à la fin de la partie. Lancez la salle de repos, puis choisissez où la construire."},
-{c:'[data-g="valide"]',ok:/^valide$/,t:"Vous n'avez plus d'action. Validez janvier et regardez le mois passer."},
-{e:"compte",t:"Le mois est fini. Chaque ligne dit ce qui s'est passé, et pourquoi. En dessous, vous lisez ce que vos décisions ont changé."},
-{e:"compte",t:"Vous savez l'essentiel. Ne laissez pas monter les heures dues, et gardez de l'argent : il y aura des crises."}];
+{e:"film",f:"arrivee",h:"Premier jour",t:"Je suis Josiane, votre assistante. Venez, on vous attend.",b:"Entrer"},
+{e:"film",f:"couloir",h:"Ils vous attendaient",t:"Soigner les malades, garder les équipes, tenir le budget. Votre travail tient là.",b:"Commencer"},
+{n:"a",f:"heures",v:['[data-g="jg:D"]'],c:'[data-g="jg:D"]',ok:/^jg:D$/,t:"Une seule jauge pour commencer. Le dialogue est à 48 sur 100, et il baisse. Touchez-le."},
+{n:"a",f:"heures",v:['.a1jd>p','.a1jd [data-g="act:heures"]'],c:'.a1jd [data-g="act:heures"]',ok:/^act:heures$/,t:"Voilà pourquoi il baisse. Payez 800 heures."},
+{n:"a",f:"payees",v:['[data-g="jg:D"]'],t:"Nadia Ferhat, la syndicaliste, retrouve le sourire. Moins d'heures dues, plus de dialogue."},
+{n:"a",f:"valises",v:[".a1dep1"],c:".a1dep1",ok:/^ret:/,va:()=>{jOuv=null},t:"Deux soignants font leurs valises. Ils disent pourquoi : répondez à leur raison."},
+{n:"b",o:["si","ag"],f:"restent",v:[],c:'[data-g="ong:ag"]',ok:/^ong:ag$/,va:()=>{sel="ger"},t:"Ils restent. En bas, les carrés jaunes sont vos actions : il vous en reste deux. Ouvrez Agir."},
+{n:"b",o:["si","ag"],v:[".a1cds"],c:".a1cds",ok:/^rec:/,t:"La gériatrie est fatiguée. Engagez un groupe pour l'aider."},
+{n:"b",o:["si","ag","pj"],f:"bus",v:[],c:'[data-g="ong:pj"]',ok:/^ong:pj$/,t:"Une arrivée prend une à quatre semaines : recrutez toujours en avance. Ouvrez Projets."},
+{n:"b",o:["si","ag","pj"],v:['[data-g="pj:repos"]','[data-g^="pose:"]'],c:'[data-g="pj:repos"]',ok:/^(pj:repos|pose:\d+)$/,fin:g=>/^pose/.test(g),t:"Un projet agit jusqu'à la fin de la partie. Lancez la salle de repos."},
+{n:"b",o:["si","ag","pj"],f:"chantier",v:[],c:'[data-g="valide"]',ok:/^valide$/,t:"Les travaux commencent. Vous n'avez plus d'action : validez janvier."},
+{e:"compte",n:"b",v:["h2",".a1cq"],t:"Janvier est passé. Chaque ligne dit ce qui a changé, et pourquoi."},
+{e:"film",f:"rdv",h:"Votre cheffe vous attend fin mars",t:"Hélène Castaing regardera deux jauges. Les deux objectifs atteints : une récompense. Aucun : un avertissement. Au second, vous perdez votre poste.",b:"Voir mon tableau"},
+{pop:1,c:".a1jx",t:"Voici tout votre tableau. Cinq jauges, chacune sur 100. Si l'une tombe presque à zéro, la partie s'arrête."},
+{c:".a1tab",t:"Vos quatre services. En grand, aujourd'hui. En petit, la fin du mois si vous validez maintenant."},
+{c:".a1vs",t:"Et vous. Rester tard donne des actions, mais dormez assez : la route de nuit est dangereuse."},
+{c:".a1ob",t:"Vos objectifs restent ici jusqu'au rendez-vous."},
+{c:".a1ver",t:"Le bandeau bleu dit ce qui presse. Payez les heures, gardez de l'argent pour les crises. À vous."}];
 const CLET=CLEA+"-avant";
 const avantT=()=>{try{return JSON.parse(localStorage.getItem(CLET))}catch{return null}};
 function lanceT(){ // la partie en cours est mise de côté
   try{if(N&&N.tuto==null)localStorage.setItem(CLET,JSON.stringify([N,localStorage.getItem(CLEL),localStorage.getItem(CLEL+"-h")]))}catch{}
-  N=neuf(1,"port",0,"terrain");N.x.D=48;remise();debut();aide=null;N.tuto=0;N.jet=4;jOuv=null;N.cand=[5,1];N.nid=1;N.int=[{id:1,u:"ger",n:2,r:"rythme",f:N.w+M.tl(N),s:0}];N.av0=copie({...N,av0:null});garde();refait();panneau();maj();scrollTo(0,0)}
+  N=neuf(1,"port",0,"terrain");N.x.D=48;remise();debut();aide=null;N.tuto=0;N.jet=4;jOuv=null;N.cand=[5,1];N.nid=1;N.int=[{id:1,u:"ger",n:2,r:"rythme",f:N.w+M.tl(N),s:0}];N.av0=copie({...N,av0:null});garde();refait();etapeT();scrollTo(0,0)}
 function rendT(){const a=avantT();if(!a)return false;try{localStorage.removeItem(CLET);a[1]&&localStorage.setItem(CLEL,a[1]);a[2]&&localStorage.setItem(CLEL+"-h",a[2])}catch{}N=a[0];jOuv=null;remise();garde();vue();return true}
-function finT1(){delete N.tuto;try{localStorage.setItem(CLEA+"-tuto","1")}catch{}garde()}
-function coach(){const s=N?.tuto!=null&&TU[N.tuto];q1(".a1tut")?.remove();qn(".a1cible").forEach(e=>e.classList.remove("a1cible"));if(!s||(s.e||"plan")!=ecr)return;
-  const der=N.tuto==TU.length-1,b=document.createElement("div");b.className="a1tut";b.setAttribute("role","status");
-  b.innerHTML=`<svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,0,"gai")}</svg><p>${h(pose1!=null&&N.tuto==8?"Construisez-la à côté de la gériatrie : le service voisin en profite le plus.":s.t)}</p><div>${der?`<button data-g="tuto:garde">Continuer cette partie</button>${avantT()?`<button data-g="tuto:avant">Reprendre ma partie d'avant</button>`:`<button data-g="tuto:libre">Choisir un autre hôpital</button>`}`:`${s.ok?"":`<button data-g="tuto:suite">Suite</button>`}<button class="a1ps" data-g="tuto:fin">Passer le tutoriel</button>`}</div>`;
-  const v=q1(".a1val"),r=q1(".a1cr");v?v.before(b):r?.prepend(b);
-  const c=s.c&&q1(pose1!=null&&N.tuto==8?'#a1pan [data-g="pose:4"]':s.c);if(c){c.classList.add("a1cible");const p=$("a1pan");if(p?.contains(c)){const y=c.getBoundingClientRect(),z=p.getBoundingClientRect();p.scrollTop+=y.height>z.height?y.top-z.top-8:y.top-z.top-(z.height-y.height)/2}}}
+function finT1(){delete N.tuto;delete P0().dataset.tu;try{localStorage.setItem(CLEA+"-tuto","1")}catch{}garde()}
+/* ne laisse à l'écran que les éléments voulus, et ce qui les contient */
+function montre(p,V){let vu=false;for(const e of p.children){if(e.matches(".a1film,.a1tut")||V.some(s=>e.matches(s))){vu=true;continue}if(V.some(s=>e.querySelector(s))){montre(e,V);vu=true}else e.style.display="none"}return vu}
+function filmT(s){ecr="film";pose(nbs(`<div class="kal ksp kfi kft" style="--c:#152a63;--t:#fff">${film(s.f,"")}<div class="ktx"><h1>${s.h}</h1><p class="kgr">${s.t}</p><button class="kgo" data-g="tuto:suite">${s.b}</button><button class="a1ps" data-g="tuto:fin">Passer le tutoriel</button></div></div>`),"nu k");bruit("page");scrollTo(0,0)}
+/* place l'écran que demande l'étape */
+function etapeT(){const s=TU[N.tuto];if(s.e=="film")return filmT(s);if(s.e=="compte")return ecr=="compte"?coach():compte();if(N.vue=="compte"){N.evq=[];N.sp=[];return debut()}ecr=="plan"?panneau():semaine()}
+function coach(){const s=N?.tuto!=null&&TU[N.tuto];q1(".a1tut")?.remove();q1("#a1pan .a1film")?.remove();qn(".a1cible").forEach(e=>e.classList.remove("a1cible"));if(!s){delete P0().dataset.tu;return}if(s.e=="film")return filmT(s);if((s.e||"plan")!=ecr)return;
+  const der=N.tuto==TU.length-1,b=document.createElement("div"),pz=pose1!=null,p=$("a1pan"),r=q1(".a1cr");b.className="a1tut";b.setAttribute("role","status");if(s.n)P0().dataset.tu=s.n;else delete P0().dataset.tu;
+  if(p&&s.f)p.insertAdjacentHTML("afterbegin",film(s.f));if(s.v)montre(p||r,s.v);qn(".a1ong button").forEach(e=>e.style.display=!s.o||s.o.includes(e.dataset.g.slice(4))?"":"none");
+  if(s.pop&&p)[...p.children].forEach((e,i)=>e.style.animation=`a1monte .45s ${Math.min(i,7)*.16}s both`);
+  b.innerHTML=`<svg viewBox="-34 -142 68 66" aria-hidden="true">${fig("josiane",0,0,1,1,"gai")}</svg><p>${h(pz?"Construisez-la à côté de la gériatrie : le service voisin en profite le plus.":s.t)}</p><div>${der?`<button data-g="tuto:garde">Continuer cette partie</button>${avantT()?`<button data-g="tuto:avant">Reprendre ma partie d'avant</button>`:`<button data-g="tuto:libre">Choisir un autre hôpital</button>`}`:`${s.ok?"":`<button data-g="tuto:suite">Suite</button>`}<button class="a1ps" data-g="tuto:fin">Passer le tutoriel</button>`}</div>`;
+  const v=q1(".a1val");v?v.before(b):r?.prepend(b);
+  const c=s.c&&q1(pz?'#a1pan [data-g="pose:4"]':s.c);if(c){c.classList.add("a1cible");if(p?.contains(c)){const y=c.getBoundingClientRect(),z=p.getBoundingClientRect();p.scrollTop+=y.height>z.height?y.top-z.top-8:Math.max(y.bottom-z.bottom+12,Math.min(0,y.top-z.top-12))}}}
 function clicG(b,d){if(!d.g||N?.tuto==null||ecr=="passe"||ina)return clicG0(b,d);const[k,v]=d.g.split(":"),s=TU[N.tuto];
-  if(k=="tuto"){if(v=="suite")N.tuto++;else{finT1();if(v=="avant")rendT();if(v=="libre")choixL();if(v=="garde"||v=="fin"){coach();if(ecr=="compte")scrollTo(0,0)}return true}garde();coach();return true}
+  if(k=="tuto"){if(v=="suite"){N.tuto++;TU[N.tuto].va?.();garde();etapeT();return true}finT1();if(v=="avant")rendT();else if(v=="libre")choixL();else if(N.vue=="compte")compte();else ecr=="plan"?(panneau(),maj()):semaine();return true}
   if(!s.ok?.test(d.g))return true;
   if(!s.fin||s.fin(d.g)){N.tuto++;TU[N.tuto].va?.()}
-  const r=clicG0(b,d);coach();garde();return r}
-
+  const r=clicG0(b,d);if(ecr=="plan")coach();garde();return r}
 function jauges(){Object.keys(JG).forEach((k,i)=>{const d=qn(".a1haut .a1jg>div")[i];if(d){d.firstChild.style.height=niv(k)+"%";d.setAttribute("aria-label",`${JG[k][0]} : ${Math.round(niv(k))} sur 100`)}})}
 
 function flotte(u,t,c){const g=q1("[data-ev]");if(!g||calmeA()||dedans&&u!=sel)return;const[a,b]=dedans?[400,250]:I(POS[u][0]+3.5,POS[u][1]+3.5,HAU(u)+4.5),e=document.createElementNS("http://www.w3.org/2000/svg","text");e.setAttribute("x",a+22);e.setAttribute("y",b+20);e.setAttribute("fill",c);e.setAttribute("class","a1flot");e.textContent=t;g.append(e);setTimeout(()=>e.remove(),1500)}
@@ -4592,7 +4663,6 @@ const SCF={
 tut:()=>dr(0,0,360,200,"#dfe3ea")+dr(110,26,140,174,"#8a4b12")+dr(120,36,58,164,"#a35a18")+dr(182,36,58,164,"#a35a18")+`<path d="M104 70L256 132M256 70L104 132" stroke="#c22d25" stroke-width="13"/>`+dr(138,86,84,34,"#fff")+dt(146,108,"TUTELLE","#c22d25",17)+fig("victor",62,214,1.05,0,"neutre")+`<g transform="translate(300 196)">${dr(-26,-44,52,40,"#262624")}${dr(-10,-52,20,9,"none",'stroke="#262624" stroke-width="5"')}</g>`,
 levee:()=>aube("#7fb2d9","#4fae88")+dc(290,54,32,"#f0b91e",'class="a1sol"')+hopK(116,44,"#e9e8e4","#7fb2d9",4)+dr(168,14,4,32,"#262624")+`<g class="a1vent">${dp("M172 14h42l-10 10 10 10h-42z","#23479a")}</g>`+rep(6,i=>fig(["nadia","kevin","odile","samira","patrice","ines"][i],26+i*62,212,.62,0,"gai")),
 presque:()=>nuitK("#101a3a","#1b1b1a")+dr(278,40,8,122,"#44443f")+dr(264,30,36,84,"#262624")+dc(282,48,11,"#c22d25",'class="neon"')+dc(282,72,11,"#3a3414")+dc(282,96,11,"#17301f")+dp("M170 164L268 146V184z","#f0b91e",'opacity=".4"')+autoK(128,176,"#23479a")+dt(120,116,"z z z","#fff",26),
-etape:n=>dr(0,0,360,200,n?"#f0b91e":"#55608a")+dr(214,20,104,84,n?"#8fc0e4":"#33436f",'stroke="#fff" stroke-width="7"')+dl("M266 20V104","#fff",4)+fig("castaing",130,226,1.35,1,n>1?"gai":n?"neutre":"dur")+table(166,"#6b3a0d")+dr(220,152,70,16,"#fff"),
 P:()=>aube("#33436f","#17264f")+hopK(200,30,"#55608a","#17264f",5)+dp("M0 0L120 200H0z","#f0b91e",'opacity=".18" class="lampe"')+fig("castaing",168,208,.95,0,"dur")+rep(5,i=>`<g transform="translate(${30+i*22} ${176+(i%2)*10}) rotate(${40-i*8})">${dr(-3,-44,6,44,"#262624")}${dc(0,-50,9,["#c22d25","#f0b91e","#fff","#197754","#e0752d"][i])}</g>`),
 E:()=>dr(0,0,360,200,"#cfe0ee")+dp("M0 200L130 130H230L360 200z","#8fa9c0")+dr(130,46,100,84,"#a9c1c9")+rep(5,i=>dl(`M${34+i*70} 24v12`,"#262624",4)+dp(`M${16+i*70} 52L${28+i*70} 36H${40+i*70}L${52+i*70} 52 ${46+i*70} 60 ${44+i*70} 56V${116}H${24+i*70}V56L${22+i*70} 60z`,"#fff"))+dr(0,18,360,7,"#8a4b12"),
 D:()=>aube("#e0752d","#8f1f19")+rep(4,i=>dl(`M${56+i*82} 196V${54+i%2*14}`,"#6b3a0d",6)+dr(16+i*82,30+i%2*14,80,36,"#fff",`transform="rotate(${[-6,4,-3,7][i]} ${56+i*82} ${48+i%2*14})"`)+dt(36+i*82,55+i%2*14,["STOP","NON","ASSEZ","DEHORS"][i],"#c22d25",[17,20,15,12][i]))+rep(8,i=>fig(["nadia","kevin","samira","patrice","ines","francoise","marthe","yanis"][i],20+i*46,216,.66,0,"dur")),
@@ -4651,10 +4721,10 @@ function special(){ // un rendez-vous entre deux mois
   if(t=="tut"){musique("serveur",.5);bruit("alarme");apprend("tut");return m("",SCF.tut(),"Hôpital sous tutelle",`Sous −100 000 €, l'ARS prend la main. Hélène Castaing perd son poste. Un administrateur provisoire s'installe jusqu'à fin ${MOIS[Math.min(11,N.tut-1)].toLowerCase()}. Il verse une avance, bloque les chantiers et les emplois, et valide tout, ce qui vous coûte une action par mois. Pour en sortir : 50 000 € en réserve à cette date. Sinon, c'est fini.`,ok("Se mettre au travail"),"#c22d25")}
   if(t=="levee"){musique("pediatrie",.1);bruit("fin");return m("",SCF.levee(),"La tutelle est levée","Les comptes tiennent. L'administrateur rend les clés, et les équipes sont descendues dans le hall. Dialogue +10, Équipes +8, quatre postes de plus.",ok("Continuer"),"#197754")}
   if(t=="presque"){musique("nuit",.3);bruit("mal");return m("",SCF.presque(),"Le feu est passé au vert trois fois","Vous vous êtes endormi au volant, à l'arrêt. Quelqu'un a tapé à la vitre. C'était votre dernier avertissement : rentrez dîner, laissez des actions de côté, dormez.",ok("Compris"),"#262624")}
-  musique(n?"pediatrie":"nuit",.1);bruit(n>1?"fin":n?"page":"mal");const J=`<div class="a1obj">${R.map(([k,s,v])=>`<span class="${v>=s?"g":"m"}">${JG[k][0]} : ${v}, objectif ${s}</span>`).join("")}</div>`,qui=N.tutf?"L'administrateur vous reçoit":"Hélène Castaing vous reçoit";
-  if(n>1)return m("",SCF.etape(2),"Objectif atteint",`${qui}. « Je ne le dis pas souvent, donc écoutez bien : c'est du bon travail. Choisissez. »`,J+`<div class="krc">${c.map(k=>`<button data-g="spr:${k}"><strong>${M.RCP[k][0]}</strong><span>${M.RCP[k][1]}</span></button>`).join("")}</div>`);
-  if(n)return m("",SCF.etape(1),"À moitié",`${qui}. « La moitié du chemin. Je ne vous félicite pas, et je ne vous retiens pas. »`,J+ok("Retourner travailler"));
-  return m("",SCF.etape(0),"Avertissement",`${qui}. « C'est écrit, et c'est dans votre dossier. Au prochain, vous videz votre bureau. » Deux postes sont retirés du tableau des emplois.`,J+ok("Sortir sans claquer la porte"),"#8f1f19")}
+  musique(n?"pediatrie":"nuit",.1);bruit("page");setTimeout(()=>ecr=="sp"&&bruit(n>1?"fin":n?"bien":"mal"),calmeA()?0:2150);const sc=chefS({R,n,mois:N.mo-2,tut:N.tutf}),J=`<div class="a1obj">${R.map(([k,s,v])=>`<span class="${v>=s?"g":"m"}">${JG[k][0]} : ${v}, objectif ${s}</span>`).join("")}</div><p class="kav" aria-hidden="true">${N.tutf?"L'administrateur":"Hélène Castaing"} ouvre votre dossier…</p>`,qui=N.tutf?"L'administrateur vous reçoit":"Hélène Castaing vous reçoit";
+  if(n>1)return m("kfi krv",sc,"Objectif atteint",`${qui}. « Je ne le dis pas souvent, donc écoutez bien : c'est du bon travail. Choisissez. »`,J+`<div class="krc">${c.map(k=>`<button data-g="spr:${k}"><strong>${M.RCP[k][0]}</strong><span>${M.RCP[k][1]}</span></button>`).join("")}</div>`);
+  if(n)return m("kfi krv",sc,"À moitié",`${qui}. « La moitié du chemin. Je ne vous félicite pas, et je ne vous retiens pas. »`,J+ok("Retourner travailler"));
+  return m("kfi krv",sc,"Avertissement",`${qui}. « C'est écrit, et c'est dans votre dossier. Au prochain, vous videz votre bureau. » Deux postes sont retirés du tableau des emplois.`,J+ok("Sortir sans claquer la porte"),"#8f1f19")}
 /* les aléas du mois, en bande */
 const mer=(y,c="#3566cc")=>`<g class="a1vent">${dp(`M-30 ${y}q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0V120H-30z`,c)}</g>`,pt=(k,x,s=.42)=>fig(k,x,104,s,0,"neutre");
 const SAL={
@@ -4818,7 +4888,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="ff6278d4";$("version").textContent="Version "+VERSION+".";
+const VERSION="09ec8a90";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();
