@@ -13,7 +13,7 @@ const vals=(S,u,z)=>{const m=S.mm[u],p=Math.round(z?m[0]:M.presents(S)[u]),b=Mat
 const menaces=S=>{const s=M.saison(S.w-1);return F.EV.filter(e=>!(e.un?(N.vus||[]):(N.vus||[]).slice(N.libre?-8:-3)).includes(e.id)&&!(N.libre&&e.id=="chaleur"&&(N.cri||[]).some(c=>c.id=="canicule"))).map(e=>({e,r:e.r(S,s)})).filter(z=>z.r>=.82).sort((a,b)=>(a.e.bon||0)-(b.e.bon||0)||b.r-a.r)};
 function debut(){ // le joueur a la main, une fois ses nouveaux objectifs annoncés
   if(N.libre&&N.obj&&!N.obj.vu){N.sp=[["obj"]];return objectifS()}
-  if(N.vue!="plan"){N.ljp=N.lj||null;N.lj=null;N.lh=null;jOuv=null;N.jet+=N.bonus||0;N.bonus=0;N.av0=null;N.entre0=N.entre;N.log=[];dit=""}
+  if(N.vue!="plan"){cumule();N.ljp=N.lj||null;N.lj=null;N.lh=null;jOuv=null;N.jet+=N.bonus||0;N.bonus=0;N.av0=null;N.entre0=N.entre;N.log=[];dit=""}
   N.vue="plan";N.av0??=copie({...N,av0:null});garde();try{localStorage.setItem(CLEL,JSON.stringify(N));if(N.libre){const H=(JSON.parse(localStorage.getItem(CLEL+"-h")||"[]")).filter(n=>(n.an||1)*20+n.mo<(N.an||1)*20+N.mo&&n.mo>=1);H.push(JSON.parse(JSON.stringify({...N,av0:null})));localStorage.setItem(CLEL+"-h",JSON.stringify(H.slice(-4)))}}catch{}
   ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1&&!(N.an>1)?(pgA=0,"libre"):null;vit=0;semaine()}
 let pgA=0;
@@ -140,7 +140,7 @@ function compte(){
   ${N.rep?`<div class="a1rpn"><b>${h(N.rep.t)}</b><span class="a1et">${N.rep.d.length?N.rep.d.map(([n,v,s,b])=>`<i class="${v*b>0?"bien":"mal"}">${n} ${v>0?"+":"−"}${Math.abs(v)}${s}</i>`).join(""):"<i>Aucun effet mesurable</i>"}</span></div>`:""}
   ${e?`<h3>${e.fil?(e.de?"On frappe à votre porte":"Vous vous souvenez ?"):e.bon?"Une bonne nouvelle":"Une conséquence"}</h3><div class="a1inc"><svg viewBox="-42 -146 84 78" aria-hidden="true">${dr(-42,-146,84,78,UN[e.u][1])}${fig(e.q,0,0,1.05,1,e.bon?"gai":"inquiet")}</svg><div><strong>${PERS[e.q][0]}</strong><p>${h(e.t)}</p></div></div><p class="a1pqe"><b>Pourquoi ?</b> ${h(maj1(ev.pq))}.</p><div class="a1choix">${e.j?`<button data-g="mini"><span>Y aller</span></button>`:""}${(e.c||[]).map((x,i)=>{const k=+((x[2].match(/K-(\d+)/)||[])[1]||0);return`<button data-g="rep:${i}" ${x[1]>N.jet||c.der&&x[1]?"disabled":""}><span>${h(x[0])}</span>${x[1]?dj(x[1]):""}${k?`<em>${ke(k)}</em>`:""}</button>`}).join("")}</div>`:
   `${c.der?"":`<h3>${nomT()} commence avec ${nb(N.jet,"action")}</h3><ul class="a1cre">${N.cred.map(([n,t])=>`<li><b>${n>0?"+":"−"}${Math.abs(n)}</b> ${h(t)}</li>`).join("")}${N.evc?`<li><b>−${N.evc}</b> déjà utilisée${N.evc>1?"s":""} pour répondre</li>`:""}</ul>`}<button class="bt a1go" data-g="suite">${c.der?"Lire le bilan":N.libre?`Passer à ${nomT().toLowerCase()}`:"Semaine suivante"}</button>`}</div>`),"nu cr");coach();scrollTo(0,0)}
-function apresC(){if(N.sp?.length&&!(N.cr.der&&!["etape","dos"].includes(N.sp[0][0])))return special();N.crv=0;N.evc=0;if(N.cr.der)return N.libre?(N.w=52,bilanL()):bilan();if(N.libre)return debut();N.sc=null;N.fx=0;bouge={};titreS()}
+function apresC(){if(N.sp?.length&&!(N.cr.der&&!["etape","dos"].includes(N.sp[0][0])))return special();N.crv=0;N.evc=0;if(N.cr.der)return N.libre?(N.w=52,revue()):bilan();if(N.libre)return debut();N.sc=null;N.fx=0;bouge={};titreS()}
 const appl=(e,u)=>{const s=[];(e||"").split(" ").filter(Boolean).forEach(z=>{const m=z.match(/^([a-zA-Z]+)([+-]\d+)$/),k=m[1],n=+m[2];if(k=="us")N.U[u].us=bn(N.U[u].us+n,5);else if(k=="o"){N.U[u].o+=n;if(n<0)N.part-=n}else if("ORV".includes(k)){const f={O:"odile",R:"roche",V:"victor"}[k];N.F[f]=bn(N.F[f]+n*2)}else s.push(z)});if(s.length)effet(s.join(" "))};
 const sg=(n,s)=>(n<0?"−":s&&n>0?"+":"")+ke(Math.abs(n));
 /* joue une réponse et note ce qu'elle change, pour l'afficher */
@@ -149,6 +149,7 @@ function repJ(r){const e=evT(N.evq[0].id);if(e.j=="nego")N.negw=N.w;mesure(e.jt[
 /* ---------- gestes */
 function clicG0(b,d){
   if(!d.g)return false;const[k,v,w]=d.g.split(":");if(ecr=="crise"||ecr=="crisefin")return clicK(k,v,w);if(ina&&k=="fete"){finIna();return true}
+  if(ecr=="revue"){if(k=="rv")revue(+v);return true}
   if(ecr=="sp"){if(N.sp[0]?.[0]=="obj"){N.sp=[];N.obj.vu=1;debut();scrollTo(0,0);return true}if(k=="spd")return tranche(+v);if(k=="spn"){apresC();return true}if(k=="spr"){M.recomp(N,v);bruit("fin")}N.sp.shift();garde();apresC();scrollTo(0,0);return true}
   if(ecr=="compte"){if(k=="suite")apresC();if(k=="mini"){mini(evT(N.evq[0].id).j);scrollTo(0,0)}if(k=="rep"){const e=evT(N.evq[0].id),c=e.c[+v];if(c[1]>N.jet)return true;N.jet-=c[1];N.evc=(N.evc||0)+c[1];mesure(c[0],()=>appl(e.fil?M.filR(N,e.fil,+v):c[2],e.u),e.u);N.evq.shift();N.crv=1;garde();compte()}return true}
   if(ecr=="passe"){if(k=="saute")pas1?.();return true}

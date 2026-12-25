@@ -27,7 +27,7 @@ Dans `annee/` :
 - `crises-moteur.js`, `evenements.js`, `histoire.js`, `styles-et-dossiers.js` : les textes et leurs règles ;
 - `tour.js` : le tour de jeu, l'onglet Situation, l'onglet Agir, le compte rendu ;
 - `jauges-et-departs.js` : l'explication des jauges et ceux qui veulent partir ;
-- `tutoriel.js` : le mois guidé, étape par étape ; `films.js` : les petites scènes animées, dont les rendez-vous avec la cheffe ;
+- `tutoriel.js` : le mois guidé, étape par étape ; `films.js` : les petites scènes animées, dont les rendez-vous avec la cheffe ; `revue.js` : le bilan de fin décembre ;
 - les autres : cartes, graphiques, crises, fins.
 
 ## Règles à garder

@@ -11,6 +11,7 @@ for(const mode of["neuf","libre"])for(const m of["bon","hasard"]){const L=[];for
    for(let z=0;z<24&&q('[data-g^="ke:"]');z++){const c=qa(".kf").filter(e=>!e.classList.contains("ok"));if(!c.length)break;ck(au(qa('[data-g^="ke:"]')));ck((m=="bon"?c[0]:au(c)).querySelector(".kp"))}
    if(m!="bon"&&Math.random()<.3)ck(q('[data-g^="kx:"]'));ck(q("[data-g=kva]"));continue}
   if(q(".kfin")){ver("crisefin");vus.finK=(vus.finK||0)+1;ck(q("[data-g=kfin]"));continue}
+  if(q('[data-g^="rv:"]')){vus.revue=(vus.revue||0)+1;ver("revue");ck(q('[data-g^="rv:"]'));continue}
   if(q("[data-g=spn]")){ver("tranche");ck(q("[data-g=spn]"));continue}
   if(q("[data-g=spok]")||q('[data-g^="spr:"]')||q('[data-g^="spd:"]')){const z=N.sp[0];vus[z[0]+(z[1]??"")]=(vus[z[0]+(z[1]??"")]||0)+1;ver("sp");ck(au(qa('[data-g=spok],[data-g^="spr:"],[data-g^="spd:"]:not([disabled])')));continue}
   if(v=="passe"){await new Promise(r=>setTimeout(r,5));continue}ver(v+N.mo);if(v=="bilan"||v=="annee"){if(v=="annee"){ver("annee");if(q("[data-a=an2]")&&(N.an||1)<2){vus.an2=(vus.an2||0)+1;ck(q("[data-a=an2]"));continue}if(N.an>1)vus["an2 fini"]=(vus["an2 fini"]||0)+1;const z=N.fin||N.fb;vus["fin "+z]=(vus["fin "+z]||0)+1}L.push([N.mo-1,N.s,N.fin||""]);break}if(v=="perdu"){L.push([N.mo-1,0,N.fin]);break}

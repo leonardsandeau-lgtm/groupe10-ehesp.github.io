@@ -208,3 +208,7 @@ body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
 .kob p{margin:4px 0 0;font-weight:600;font-size:16px;line-height:1.3}
 .fneige{animation:fneige 3.4s linear infinite}
 @keyframes fneige{to{transform:translate(-8px,82px)}}
+@keyframes ftrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.kob.kpe{background:#c22d25;color:#fff}
+.krl .kob strong{font-size:19px}
+.a1bilan>.a1suite{margin-top:16px}
