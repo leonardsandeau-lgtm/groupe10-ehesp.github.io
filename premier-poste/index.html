@@ -4230,10 +4230,10 @@ const CD=[
 const CAP={med10:["med",10,9],ger8:["ger",8,7],salle:["blo",6,8],uhcd:["urg",8,5],...A1X.CAP};
 /* quatre hôpitaux de départ. f transforme l'état */
 const DEP={
-port:["Port-Clair, comme on vous l'a laissé","Des équipes moyennes, une petite réserve.",N=>{}],
-caisse:["La caisse vide","70 000 € en réserve et un vieil emprunt. Les équipes, elles, vont bien.",N=>{N.k=70;N.emp.push({k:4,f:60});N.ech=[[12,-55],[34,-45]];N.F.victor=42;N.x.D=60;UK.forEach(u=>N.U[u].us-=8)}],
-bout:["Les équipes à bout","Dix postes vides, 6 000 heures dues, une réserve correcte.",N=>{N.k=270;N.dette=6000;N.x.D=41;N.x.E=42;for(const[u,n]of[["urg",3],["med",3],["ger",3],["blo",1]]){N.U[u].o-=n;N.U[u].us+=9}}],
-flux:["La ville grossit","8 % de malades en plus toute l'année. Il faudra ouvrir des lits.",N=>{N.flux=1.08;N.k=230;N.F.roche=60}]};
+port:["Port-Clair","Des équipes moyennes, une petite réserve.",N=>{}],
+caisse:["Saint-Fauché","La caisse est vide : 70 000 € en réserve et un vieil emprunt. Les équipes, elles, vont bien.",N=>{N.k=70;N.emp.push({k:4,f:60});N.ech=[[12,-55],[34,-45]];N.F.victor=42;N.x.D=60;UK.forEach(u=>N.U[u].us-=8)}],
+bout:["Soupirs-sur-Mer","Les équipes sont à bout : dix postes vides, 6 000 heures dues, une réserve correcte.",N=>{N.k=270;N.dette=6000;N.x.D=41;N.x.E=42;for(const[u,n]of[["urg",3],["med",3],["ger",3],["blo",1]]){N.U[u].o-=n;N.U[u].us+=9}}],
+flux:["Pleine-Marée","La ville grossit : 8 % de malades en plus toute l'année. Il faudra ouvrir des lits.",N=>{N.flux=1.08;N.k=230;N.F.roche=60}]};
 /* les aléas du mois : [nom, effet écrit, durée d'un tour, effets]. Tirés au début de l'année, annoncés au début du mois */
 const ALE={
 fete:["La fête des gens de mer","12 % de passages en plus aux urgences",{urg:1.12}],
@@ -5065,7 +5065,7 @@ function pSi(){const v=verdict(),me=menaces(PV),tot=S=>UK.reduce((s,u)=>{const z
   ${av.length?pli("av","À venir",`${maj1(du(av[0][0]-N.w))} : ${h(minP2(av[0][1]))}`,`<ul class="a1ave">${av.map(([w,t])=>`<li><b>${maj1(du(w-N.w))}</b><span>${h(t)}</span></li>`).join("")}</ul>`):""}`}
 const evT=id=>{if(!id.startsWith("f:"))return F.EV.find(z=>z.id==id);const e=A1N.FIL[id.slice(2)];return{...e,id,fil:id.slice(2),bon:e.c.length<2}};
 const GST={odile:[u=>`Odile Marchetti ne prévient plus des absences. L'équipe s'épuise ${u} : fatigue +5 %.`,u=>`Odile Marchetti a réorganisé les nuits ${u}, sans qu'on le lui demande. Fatigue −7 %.`],roche:[()=>"Le docteur Roche annule les opérations du vendredi. 14 000 € en moins.",()=>"Le docteur Roche opère deux samedis de plus. 14 000 € en plus."],victor:[()=>"Victor Salins paie une vieille facture sans vous le dire. 10 000 € en moins.",()=>"Victor Salins a retrouvé 22 000 € de factures jamais envoyées. Il sourit, presque."],nadia:[()=>"Nadia Ferhat affiche la liste des heures dues à l'entrée du self. Équipes −3.",()=>"Nadia Ferhat fait accepter un calendrier aux équipes : 700 heures dues en moins."]};
-const pcq=s=>h((/^[aeiouéèê]/i.test(s)?"Parce qu'":"Parce que ")+s),nbs=s=>(N?.hop>1&&N.dep!="port"?s.replaceAll("Port-Clair",nomH(N)):s).replace(/ ([%€»:;?!])/g,"\u00a0$1").replace(/« /g,"«\u00a0");
+const pcq=s=>h((/^[aeiouéèê]/i.test(s)?"Parce qu'":"Parce que ")+s),nbs=s=>(N?.libre&&NH[N.dep]&&N.dep!="port"&&!/^(ou|accueil|depart)$/.test(ecr)?s.replaceAll("Port-Clair",nomH(N)):s).replace(/ ([%€»:;?!])/g,"\u00a0$1").replace(/« /g,"«\u00a0");
 const TIT={vitre:"un malade s'énerve aux urgences",repos:"un planning illégal",medecin:"un médecin veut partir",h52:"52 heures en une semaine",cadre:"une cadre s'épuise",plainte:"une plainte de famille",bus:"un résident se perd",toilettes:"trois arrêts le même matin",froid:"les vestiaires gelés",arret:"un arrêt de travail douteux",cadrenuit:"le poste de cadre de nuit à pourvoir",preavis:"un préavis de grève",assigne:"la grève",chaleur:"la canicule",pince:"un geste violent au bloc",clinique:"la clinique débauche",retard:"les opérations prennent du retard",interim:"les titulaires se comparent aux intérimaires",demitour:"une ambulance fait demi-tour",recrues:"des recrues livrées à elles-mêmes",tract:"un tract sur la dette sociale",chaises:"des agents déplacés de trop",journal:"la presse s'en mêle",serviette:"une offre douteuse",rose:"l'anniversaire de Rose",spontanee:"des candidatures spontanées",goutte:"il pleut dans un couloir",perroquet:"un héritage à plumes",mariage:"un mariage au bloc",corbillard:"un corbillard mal garé",legs:"un testament imprécis",faux:"un remplaçant trop parfait"};
 const echeance=i=>{let m=N.mo;for(let k=0;k<(N.libre?M.DEM[i].s>=6?3:2:M.DEM[i].s);k++)m++;return N.libre?`le début ${/^[AO]/.test(MOIS[(m-1)%12])?"d'":"de "}${MOIS[(m-1)%12].toLowerCase()}`:`la semaine ${m}`};
 /* ---------- agir sur un service : chaque action montre son effet avant d'être jouée */
@@ -5467,7 +5467,7 @@ const nomP=n=>`Année ${n.an||1}, ${n.mo>12?"terminée":MOIS[Math.max(0,n.mo-1)]
 function listeP(){const L=parties().filter(n=>n.pid!=N?.pid);return L.length?`<h2>Vos autres parties</h2><div class="a1modes a1ptg">${L.map(n=>`<button data-a="partie:${n.pid}"><strong>${nomP(n)}</strong><span>${h(quoiP(n))}</span></button>`).join("")}</div>`:""}
 function rouvre(id){const n=parties().find(z=>z.pid==id);if(!n)return accueil();range();N=maj3(n);jOuv=null;gSel=null;mQ=null;if(N.vue!="annee")N.vue="plan";remise();garde();vue()}
 /* les noms des quatre hôpitaux */
-const NH={port:"Port-Clair",caisse:"Saint-Fauché-les-Flots",bout:"Soupirs-sur-Mer",flux:"Pleine-Marée"},nomH=n=>NH[n.dep]||NH.port;
+const NH=Object.fromEntries(Object.entries(M.DEP).map(([k,d])=>[k,d[0]])),nomH=n=>NH[n.dep]||NH.port;
 /* ---------- la revue de fin d'année : Hélène Castaing reprend les douze mois, page après page */
 const moyC=c=>c.reduce((a,b)=>a+b,0)/c.length,CKR=["P","E","D","K","J"],moisN=i=>MOIS[i].toLowerCase();
 /* le registre de l'année : ce que chaque tour a fait bouger, cause par cause */
@@ -5935,7 +5935,7 @@ $("inst").hidden=!/iPhone|iPad/.test(navigator.userAgent)||navigator.standalone=
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Version : affichée dans Parcours, vérifiée à l'ouverture et à chaque retour dans l'appli
-const VERSION="66d27103";$("version").textContent="Version "+VERSION+".";
+const VERSION="498389ad";$("version").textContent="Version "+VERSION+".";
 const verifie=async()=>{try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/C=P\+"([0-9a-f]{8})"/);if(m)$("neuve").hidden=m[1]==VERSION}catch{}};
 $("neuve").onclick=()=>location.reload();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verifie()});verifie();

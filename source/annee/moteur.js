@@ -53,10 +53,10 @@ const CD=[
 const CAP={med10:["med",10,9],ger8:["ger",8,7],salle:["blo",6,8],uhcd:["urg",8,5],...A1X.CAP};
 /* quatre hôpitaux de départ. f transforme l'état */
 const DEP={
-port:["Port-Clair, comme on vous l'a laissé","Des équipes moyennes, une petite réserve.",N=>{}],
-caisse:["La caisse vide","70 000 € en réserve et un vieil emprunt. Les équipes, elles, vont bien.",N=>{N.k=70;N.emp.push({k:4,f:60});N.ech=[[12,-55],[34,-45]];N.F.victor=42;N.x.D=60;UK.forEach(u=>N.U[u].us-=8)}],
-bout:["Les équipes à bout","Dix postes vides, 6 000 heures dues, une réserve correcte.",N=>{N.k=270;N.dette=6000;N.x.D=41;N.x.E=42;for(const[u,n]of[["urg",3],["med",3],["ger",3],["blo",1]]){N.U[u].o-=n;N.U[u].us+=9}}],
-flux:["La ville grossit","8 % de malades en plus toute l'année. Il faudra ouvrir des lits.",N=>{N.flux=1.08;N.k=230;N.F.roche=60}]};
+port:["Port-Clair","Des équipes moyennes, une petite réserve.",N=>{}],
+caisse:["Saint-Fauché","La caisse est vide : 70 000 € en réserve et un vieil emprunt. Les équipes, elles, vont bien.",N=>{N.k=70;N.emp.push({k:4,f:60});N.ech=[[12,-55],[34,-45]];N.F.victor=42;N.x.D=60;UK.forEach(u=>N.U[u].us-=8)}],
+bout:["Soupirs-sur-Mer","Les équipes sont à bout : dix postes vides, 6 000 heures dues, une réserve correcte.",N=>{N.k=270;N.dette=6000;N.x.D=41;N.x.E=42;for(const[u,n]of[["urg",3],["med",3],["ger",3],["blo",1]]){N.U[u].o-=n;N.U[u].us+=9}}],
+flux:["Pleine-Marée","La ville grossit : 8 % de malades en plus toute l'année. Il faudra ouvrir des lits.",N=>{N.flux=1.08;N.k=230;N.F.roche=60}]};
 /* les aléas du mois : [nom, effet écrit, durée d'un tour, effets]. Tirés au début de l'année, annoncés au début du mois */
 const ALE={
 fete:["La fête des gens de mer","12 % de passages en plus aux urgences",{urg:1.12}],

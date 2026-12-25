@@ -12,4 +12,4 @@ const nomP=n=>`Année ${n.an||1}, ${n.mo>12?"terminée":MOIS[Math.max(0,n.mo-1)]
 function listeP(){const L=parties().filter(n=>n.pid!=N?.pid);return L.length?`<h2>Vos autres parties</h2><div class="a1modes a1ptg">${L.map(n=>`<button data-a="partie:${n.pid}"><strong>${nomP(n)}</strong><span>${h(quoiP(n))}</span></button>`).join("")}</div>`:""}
 function rouvre(id){const n=parties().find(z=>z.pid==id);if(!n)return accueil();range();N=maj3(n);jOuv=null;gSel=null;mQ=null;if(N.vue!="annee")N.vue="plan";remise();garde();vue()}
 /* les noms des quatre hôpitaux */
-const NH={port:"Port-Clair",caisse:"Saint-Fauché-les-Flots",bout:"Soupirs-sur-Mer",flux:"Pleine-Marée"},nomH=n=>NH[n.dep]||NH.port;
+const NH=Object.fromEntries(Object.entries(M.DEP).map(([k,d])=>[k,d[0]])),nomH=n=>NH[n.dep]||NH.port;
