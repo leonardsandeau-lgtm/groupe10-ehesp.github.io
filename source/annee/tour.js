@@ -11,7 +11,8 @@ const cf=v=>v<46?"ok":v<60?"mo":v<74?"fo":"gr",ce=(p,b)=>p>=b?"ok":p>=b*.93?"mo"
 const vals=(S,u,z)=>{const m=S.mm[u],p=Math.round(z?m[0]:M.presents(S)[u]),b=Math.round(m[1]),o=M.ouverts(S,u);return{p,b,us:Math.round(S.U[u].us),l:Math.min(Math.round(m[2]),u=="urg"?99:o),o,sj:Math.round((S.sej||M.REF)[u]),a:Math.round(S.U[u].a*100)}};
 /* les événements que la situation prépare */
 const menaces=S=>{const s=M.saison(S.w-1);return F.EV.filter(e=>!(e.un?(N.vus||[]):(N.vus||[]).slice(N.libre?-8:-3)).includes(e.id)&&!(N.libre&&e.id=="chaleur"&&(N.cri||[]).some(c=>c.id=="canicule"))).map(e=>({e,r:e.r(S,s)})).filter(z=>z.r>=.82).sort((a,b)=>(a.e.bon||0)-(b.e.bon||0)||b.r-a.r)};
-function debut(){ // le joueur a la main
+function debut(){ // le joueur a la main, une fois ses nouveaux objectifs annoncés
+  if(N.libre&&N.obj&&!N.obj.vu){N.sp=[["obj"]];return objectifS()}
   if(N.vue!="plan"){N.ljp=N.lj||null;N.lj=null;N.lh=null;jOuv=null;N.jet+=N.bonus||0;N.bonus=0;N.av0=null;N.entre0=N.entre;N.log=[];dit=""}
   N.vue="plan";N.av0??=copie({...N,av0:null});garde();try{localStorage.setItem(CLEL,JSON.stringify(N));if(N.libre){const H=(JSON.parse(localStorage.getItem(CLEL+"-h")||"[]")).filter(n=>(n.an||1)*20+n.mo<(N.an||1)*20+N.mo&&n.mo>=1);H.push(JSON.parse(JSON.stringify({...N,av0:null})));localStorage.setItem(CLEL+"-h",JSON.stringify(H.slice(-4)))}}catch{}
   ong="si";aide=!N.libre?{1:"si",2:"pj",3:"al"}[N.mo]:N.mo==1&&!(N.an>1)?(pgA=0,"libre"):null;vit=0;semaine()}
@@ -148,7 +149,7 @@ function repJ(r){const e=evT(N.evq[0].id);if(e.j=="nego")N.negw=N.w;mesure(e.jt[
 /* ---------- gestes */
 function clicG0(b,d){
   if(!d.g)return false;const[k,v,w]=d.g.split(":");if(ecr=="crise"||ecr=="crisefin")return clicK(k,v,w);if(ina&&k=="fete"){finIna();return true}
-  if(ecr=="sp"){if(k=="spd")return tranche(+v);if(k=="spn"){apresC();return true}if(k=="spr"){M.recomp(N,v);bruit("fin")}N.sp.shift();garde();apresC();scrollTo(0,0);return true}
+  if(ecr=="sp"){if(N.sp[0]?.[0]=="obj"){N.sp=[];N.obj.vu=1;debut();scrollTo(0,0);return true}if(k=="spd")return tranche(+v);if(k=="spn"){apresC();return true}if(k=="spr"){M.recomp(N,v);bruit("fin")}N.sp.shift();garde();apresC();scrollTo(0,0);return true}
   if(ecr=="compte"){if(k=="suite")apresC();if(k=="mini"){mini(evT(N.evq[0].id).j);scrollTo(0,0)}if(k=="rep"){const e=evT(N.evq[0].id),c=e.c[+v];if(c[1]>N.jet)return true;N.jet-=c[1];N.evc=(N.evc||0)+c[1];mesure(c[0],()=>appl(e.fil?M.filR(N,e.fil,+v):c[2],e.u),e.u);N.evq.shift();N.crv=1;garde();compte()}return true}
   if(ecr=="passe"){if(k=="saute")pas1?.();return true}
   const re=()=>{refait();panneau();maj();garde()},vb=()=>{const j=q1("[data-jet]"),c=innerWidth>999&&q1(`[data-b="${sel}"]`);if(j&&c)vole(j,c)},haut=()=>{$("a1pan").scrollTop=0},note=t=>{(N.log??=[]).push(t)};

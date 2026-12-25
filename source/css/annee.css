@@ -203,3 +203,8 @@ body:has(.a1.gest) #neuve,body:has(.kr) #neuve{display:none}
 .a1ob>svg{width:56px;height:56px}
 .a1ob>:nth-child(n+3){grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){.kfi,.kfi *,.a1film *,.krv .ktx>*,.krv .ktx>.kav{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#a1pan>*{animation:none!important}}
+.kob{background:#fff;color:#262624;padding:12px 14px}
+.kob strong{font:800 20px/1.15 Jost,sans-serif}
+.kob p{margin:4px 0 0;font-weight:600;font-size:16px;line-height:1.3}
+.fneige{animation:fneige 3.4s linear infinite}
+@keyframes fneige{to{transform:translate(-8px,82px)}}

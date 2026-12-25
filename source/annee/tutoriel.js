@@ -23,7 +23,7 @@ const CLET=CLEA+"-avant";
 const avantT=()=>{try{return JSON.parse(localStorage.getItem(CLET))}catch{return null}};
 function lanceT(){ // la partie en cours est mise de côté
   try{if(N&&N.tuto==null)localStorage.setItem(CLET,JSON.stringify([N,localStorage.getItem(CLEL),localStorage.getItem(CLEL+"-h")]))}catch{}
-  N=neuf(1,"port",0,"terrain");N.x.D=48;remise();debut();aide=null;N.tuto=0;N.jet=4;jOuv=null;N.cand=[5,1];N.nid=1;N.int=[{id:1,u:"ger",n:2,r:"rythme",f:N.w+M.tl(N),s:0}];N.av0=copie({...N,av0:null});garde();refait();etapeT();scrollTo(0,0)}
+  N=neuf(1,"port",0,"terrain");N.x.D=48;remise();if(N.obj)N.obj.vu=1;debut();aide=null;N.tuto=0;N.jet=4;jOuv=null;N.cand=[5,1];N.nid=1;N.int=[{id:1,u:"ger",n:2,r:"rythme",f:N.w+M.tl(N),s:0}];N.av0=copie({...N,av0:null});garde();refait();etapeT();scrollTo(0,0)}
 function rendT(){const a=avantT();if(!a)return false;try{localStorage.removeItem(CLET);a[1]&&localStorage.setItem(CLEL,a[1]);a[2]&&localStorage.setItem(CLEL+"-h",a[2])}catch{}N=a[0];jOuv=null;remise();garde();vue();return true}
 function finT1(){delete N.tuto;delete P0().dataset.tu;try{localStorage.setItem(CLEA+"-tuto","1")}catch{}garde()}
 /* ne laisse à l'écran que les éléments voulus, et ce qui les contient */

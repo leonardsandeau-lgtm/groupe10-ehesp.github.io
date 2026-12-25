@@ -92,6 +92,6 @@ function clic(e){
   scrollTo(0,0);
 }
 const init=()=>{for(const e of["pointermove","pointerdown"])$("a1").addEventListener(e,infoB);addEventListener("resize",()=>{const d=ecr=="plan"&&q1(".a1def");if(d){d.style.height=d.style.width="";d.firstElementChild.style.height=d.firstElementChild.style.width="";taille()}});addEventListener("hashchange",()=>{if(location.hash!="#annee"){clearTimeout(minut);stopG()}});const s=$("a1");s.onclick=clic;s.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("g[role=button]")){e.preventDefault();clic(e)}}};
-return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,scenes:SCK,fins:SCF,alea:SAL,imp:SIM,special,bilan2:bilanL};
+return{init,ouvre:()=>{if(ecr&&ecr!="accueil"&&N){setTimeout(()=>{if(location.hash!="#annee")return;ecr=="titre"?titreS():musique(ecr=="plan"?"calme":S[N.sc]?.th||"calme",N.sc?tensionA():.1)},30);return}accueil()},quitte:()=>{clearTimeout(minut);stopG();ecr="accueil"},etat:()=>N,vue,valide,saute:()=>pas1?.(),prevoit:()=>PV,force:n=>{N=n},NBFIN,S,ecr:()=>ecr,debut,scenes:SCK,fins:SCF,alea:SAL,imp:SIM,special,bilan2:bilanL};
 })();
 
