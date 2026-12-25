@@ -1,0 +1,1 @@
+{"name":"premier-poste","private":true,"description":"Outils d'essai. L'appli elle-même n'a aucune dépendance.","scripts":{"construire":"python3 construire.py","essais":"bash essais/tout.sh"},"devDependencies":{"eslint":"^9","globals":"^16","puppeteer-core":"^24"}}

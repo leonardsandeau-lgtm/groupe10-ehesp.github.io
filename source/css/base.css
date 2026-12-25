@@ -1,0 +1,15 @@
+
+:root{color-scheme:light dark;--craie:light-dark(#f6f6f3,#1f1f1e);--clair:light-dark(#e9e8e4,#2b2b29);--beton:light-dark(#d2d1cc,#44443f);--ardoise:light-dark(#55554f,#a9a8a2);--fer:light-dark(#262624,#ecebe7);--mur:#23479a;--rouge:#c22d25;--jaune:#f0b91e;--vert:#197754;--ht:env(safe-area-inset-top,0px);--pied:env(safe-area-inset-bottom,0px);--bas:calc(68px + var(--pied))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--craie);color:var(--fer);font:400 16px/1.5 "Nunito Sans","Avenir Next",sans-serif;overflow-x:clip;padding:var(--ht) 0 calc(var(--bas) + 16px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--ht);background:var(--craie);z-index:4}
+h1,h2,h3{font-family:Jost,Futura,sans-serif;margin:0;line-height:1;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(36px,9vw,64px);line-height:.95}h2{font-size:28px;margin:42px 0 12px}h3{font-size:20px;letter-spacing:0;line-height:1.15;font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+select,input,textarea{width:100%;min-height:48px;font-size:16px;background:var(--craie);border:2px solid var(--fer);padding:8px 10px}
+.bt{border:0;min-height:52px;padding:10px 20px;background:var(--mur);color:#fff;font-weight:700}
+.bt.gris{background:var(--beton);color:var(--fer)}.bt[disabled]{background:var(--clair);color:var(--ardoise)}
+:focus-visible{outline:3px solid #6f8fdb;outline-offset:2px}[hidden]{display:none!important}
+.page{max-width:900px;margin:0 auto;padding:26px 16px}ul{list-style:none;margin:0;padding:0}p{margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

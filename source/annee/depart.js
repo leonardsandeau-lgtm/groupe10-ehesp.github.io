@@ -1,0 +1,6 @@
+const lexiqueB=()=>{const L=N.lx||[],T=Object.keys(F.LX).length;return L.length?`<h2>Les mots du métier</h2><div class="a1carnet">${L.map(k=>`<details><summary>${F.LX[k][0]}</summary><p>${h(F.LX[k][1])}</p></details>`).join("")}</div><p>${nb(L.length,"notion")} ${L.length>1?"rencontrées":"rencontrée"} sur ${T}.</p>`:""};
+
+const CHU={P:"« Trois plaintes ce matin, et deux services sans médecin. Je reprends le dossier. »",E:"« Il n'y a plus personne à diriger. Rentrez chez vous, reposez-vous. »",D:"« Ils ne veulent plus s'asseoir dans la même pièce que vous. »",K:"« L'ARS impose un plan de redressement. Elle veut voir les comptes, et quelqu'un d'autre que vous. »"};
+function chute(){stopG();ecr="perdu";N.vue="perdu";garde();musique("serveur",.2);bruit("mal");
+  pose(`<div class="a1chu"><svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${dr(0,0,360,300,"#152a63")}${dp("M0 0H120L0 150z","#c22d25")}${fig("castaing",180,316,1.9,1,"dur")}</svg><div class="a1txt"><h1>C'est fini, semaine ${N.w-1}</h1><p>${CHU[N.fin]}</p><button class="bt a1go" data-a="lundi">Rejouer la semaine</button><button class="bt gris" data-a="neuf">Recommencer</button></div></div>`,"nu")}
+function retourL(){try{const n=JSON.parse(localStorage.getItem(CLEL));if(n?.v==3)N=maj3(n)}catch{}remise();N.vue="plan";garde();semaine()}

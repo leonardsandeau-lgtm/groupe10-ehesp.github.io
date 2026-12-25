@@ -1,0 +1,10 @@
+
+.frise li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0;margin-bottom:4px;background:var(--clair)}
+.frise li>b{font:800 26px/1 Jost,sans-serif;background:var(--mur);color:#fff;padding:14px 10px}.frise li>div{padding:12px}.frise li.moi>b{background:var(--vert)}
+.frise p{margin:4px 0 0}.frise button{border:0;background:none;text-decoration:underline;padding:0;min-height:44px}
+.tache{display:flex;gap:12px;background:var(--clair);padding:12px;margin-bottom:4px;min-height:52px;align-items:center;cursor:pointer}.tache input{appearance:none;flex:none;width:28px;height:28px;min-height:0;padding:0}.tache input:checked{background:var(--vert);border-color:var(--vert)}
+.tache:has(:checked) span{text-decoration:line-through;color:var(--ardoise)}
+.ajout{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;margin-top:12px}.ajout .bt{grid-column:1/-1}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.dates label{font-weight:600}
+.src{background:var(--clair);padding:16px;margin-top:42px;font-size:15px}.src a{color:inherit}.src summary{font-weight:700;min-height:32px;cursor:pointer}
+#etat{position:fixed;inset:0 0 auto;background:var(--rouge);color:#fff;padding:calc(10px + var(--ht)) 16px 10px;z-index:9;font-weight:600}
