@@ -7,7 +7,9 @@ const HUM={};
 let N=null,ecr="",minut=0;
 const calmeA=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,bn=(x,a=0,b=100)=>Math.max(a,Math.min(b,x)),h=t=>esc(t);
 const garde=()=>{try{N?localStorage.setItem(CLEA,JSON.stringify(N)):localStorage.removeItem(CLEA)}catch{}};
-const maj3=n=>n.libre&&!n.dv?Object.assign(n,{som:n.som??78,avt:n.avt||0,tut:n.tut||0,tutf:n.tutf||0,rc:n.rc||[],an:1,sty:"terrain",adj:[],fil:[],per:{},cap2:{},dos:[],dv:[]}):n;
+/* avant le 25 décembre 2026, acheter l'IRM, la maternité ou la piste ne construisait rien : on construit, et on retire l'ancien effet */
+const bat3=n=>{if(!n.libre||n.bat3)return n;n.bat3=1;n.per??={};n.cap2??={};const P=n.per,a=(k,v)=>P[k]=(P[k]||0)+v;for(const[d,i]of n.dch||[]){if(d=="irm"){if(i)(n.non??={}).irm=1;else if(!n.PJ.irm){A1X.donne(n,"irm");n.PJ.irm.ok=1;a("k",-4)}}if(d=="mater"&&!i&&!n.PJ.mat){A1X.donne(n,"mat");n.PJ.mat.ok=1;a("k",-2);n.cap2.med=(n.cap2.med||0)-6}if(d=="helico"&&i<2&&!n.PJ.heli){A1X.donne(n,"heli");n.PJ.heli.ok=1;a("urg",-4);a("blo",-9)}}return n};
+const maj3=n=>bat3(maj2(n)),maj2=n=>n.libre&&!n.dv?Object.assign(n,{som:n.som??78,avt:n.avt||0,tut:n.tut||0,tutf:n.tutf||0,rc:n.rc||[],an:1,sty:"terrain",adj:[],fil:[],per:{},cap2:{},dos:[],dv:[]}):n;
 const lit1=()=>{try{const n=JSON.parse(localStorage.getItem(CLEA));return n?.v==3&&!(n.libre&&!n.cri)?maj3(n):null}catch{return null}};
 const neuf=(libre,id,du,st,gr,mt)=>({v:3,w:1,vue:"titre",m:[],sc:null,nd:"a",i:0,car:[],ech:[],hist:[],vit:1,...M.etat(libre,id,du,st,gr,mt)});
 const a1m=f=>N.m.includes(f),cond=c=>!c||(c[0]=="!"?!a1m(c.slice(1)):a1m(c));

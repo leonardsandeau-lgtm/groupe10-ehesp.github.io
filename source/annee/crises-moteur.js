@@ -40,7 +40,8 @@ const alea=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 function cree(N,id,sev,g,pres){ // sev : 0,85 à 1,25
   const r=alea(g%2147483646+1),c=CR[id],T={};UK.forEach(u=>{T[u]=Math.max(1,Math.round((pres?pres[u]:N.U[u].o*.88)/29))});
   const B=c.f.map(f=>f[2].map(b=>b?Math.max(1,Math.round(b*sev*1.2+(r()-.5)*1.3)):0));
-  return{id,sev,g,r:0,T,plus:0,plusn:0,pl:[[],[],[],[]],B,ret:[0,0,0,0],dm:[0,0,0,0],jo:[],ou:[],cr:1+((N.pret||0)>1?1:0),ko:0,us:0,h:0,pr:N.pret||0,bo:(N.sty=="nuit"?1:0)+((N.adj||[]).includes("fatou")?1:0),J:[]}}
+  const aid=(A1X.CRISE[id]||[]).filter(z=>A1X.ok(N,z[0]));aid.forEach(([,i,n])=>{B[i]=B[i].map(b=>b?Math.max(n<0?1:0,b+n):0)});
+  return{id,sev,g,aid:aid.map(z=>[z[3],z[2]]),r:0,T,plus:0,plusn:0,pl:[[],[],[],[]],B,ret:[0,0,0,0],dm:[0,0,0,0],jo:[],ou:[],cr:1+((N.pret||0)>1?1:0),ko:0,us:0,h:0,pr:N.pret||0,bo:(N.sty=="nuit"?1:0)+((N.adj||[]).includes("fatou")?1:0),J:[]}}
 /* les équipes : quatre couleurs, plus les renforts, qui valent 1 partout */
 const equipes=C=>[...UK.flatMap(u=>Array(C.T[u]).fill(u)),...Array(C.plus+(C.pr>0?1:0)+(C.bo||0)).fill("ren")];
 const libres=C=>{const L=equipes(C);C.pl.flat().forEach(u=>{const i=L.indexOf(u);if(i>=0)L.splice(i,1)});return L};
@@ -57,7 +58,7 @@ function outil(C,k){if(!peutO(C,k))return 0;C.cr--;C.ou.push(k);C.ko+=OU[k][2];
 /* fin d'un temps : ce qui manque se reporte pour moitié, et coûte selon la gravité */
 function resout(C){const f=CR[C.id].f,R=f.map((z,i)=>{const b=besoin(C,i),c=couvre(C,i),m=Math.max(0,b-c);C.dm[i]+=m*z[3];return{b,c,m}});C.J.push(R);C.ret=R.map(z=>C.r<3?Math.ceil(z.m/2):0);C.jo.push(C.pl);C.pl=[[],[],[],[]];C.r++;C.plus+=C.plusn;C.plusn=0;C.cr=1;return R}
 function bilan0(C){const d=C.dm.reduce((a,b)=>a+b,0),v=CR[C.id].v,tard=Math.min(v,Math.round(d*.85)),n=d<1.6?3:d<10?2:d<22?1:0;
-  return{d,tard,v,n,P:n==3?4:n==2?-1:-Math.round(5+28*tard/v),E:n==3?5:n==2?1:-Math.round(3+15*tard/v),D:n==3?4:n==2?1:-Math.round(2+11*tard/v),J:n==3?2:n==0?-Math.round(3+9*tard/v):0,k:-Math.round(C.ko+8+d*.6)+(n==3?12:0),us:C.us+3+Math.round(Math.min(8,d*.25)),h:C.h+150,pire:C.dm.indexOf(Math.max(...C.dm))}}
+  return{id:C.id,d,tard,v,n,P:n==3?4:n==2?-1:-Math.round(5+28*tard/v),E:n==3?5:n==2?1:-Math.round(3+15*tard/v),D:n==3?4:n==2?1:-Math.round(2+11*tard/v),J:n==3?2:n==0?-Math.round(3+9*tard/v):0,k:-Math.round(C.ko+8+d*.6)+(n==3?12:0),us:C.us+3+Math.round(Math.min(8,d*.25)),h:C.h+150,pire:C.dm.indexOf(Math.max(...C.dm))}}
 function bilan(C){const b=bilan0(C),x=C.xt||{};for(const k in x)b[k]=(b[k]||0)+x[k];return b}
 const FR=(C,u)=>CR[C.id].f.findIndex(f=>f[1]==u);
 /* un seul imprévu par crise, au deuxième temps */

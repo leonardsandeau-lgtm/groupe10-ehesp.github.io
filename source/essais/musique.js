@@ -1,0 +1,6 @@
+// La musique : chaque air fait 32 croches, reste jouable, et ses temps forts sonnent avec l'accord
+const fs=require("fs"),s=fs.readFileSync(__dirname+"/../appli/musique.js","utf8");const{NOTES,ACC,THEMES,BASSES,SONS,PLANS,croche,midi}=eval("(()=>{"+s.slice(0,s.indexOf("function musique("))+";return{NOTES,ACC,THEMES,BASSES,SONS,PLANS,croche,midi}})()".replace(/^/,""));
+let mal=0;const non=(...z)=>{mal++;console.log("NON",...z)};
+for(const[n,T]of Object.entries(THEMES)){if(T.d.length!=16||T.a.length!=8||!BASSES[T.b]||!SONS[T.l])non(n,"accompagnement");const ac=T.ac.split(" "),c=(T.c||"").split(" ");if(ac.length!=8||c.length!=4)non(n,"accords");
+  for(const[p,A]of[["A",ac.slice(0,4)],["B",ac.slice(4)],["C",c]]){const L=(T[p]||"").split(" ");if(L.length!=32){non(n,p,L.length+" croches");continue}let bon=0,tot=0;L.forEach((z,i)=>{if(z=="-")return;const h=z.slice(0,-1),m=midi(z);if(!(h in NOTES)||m<62||m>90)non(n,p,z);if(i%4==0){tot++;if(ACC[A[i>>3]]?.split(" ").includes(h))bon++}});if(!A.every(a=>ACC[a]))non(n,p,"accord inconnu");if(bon/tot<.6)non(n,p,`temps forts ${bon}/${tot}`)}}
+console.log(Object.keys(THEMES).length+" thèmes,",PLANS.flat().length+" parties par thème,",mal?mal+" défauts":"tout est juste");if(mal)process.exit(1);

@@ -30,7 +30,7 @@ tanguy:["Yvon Tanguy",58,"med","Veut partir tout de suite",["#c98d63","barbe","#
  ["Envoyer quelqu'un courir",0,"us+2 note-2","Deux infirmiers et un vigile. Il a gagné. Le bus aussi."]]],
 puree:["Hervé Le Dantec",49,"blo","Genou",["#f0c9a8","court","#b5651d","#e0752d","#fff","lunettes"],"Hervé a envoyé la purée au laboratoire. Le laboratoire a trouvé de la purée, mais il demande à refaire le test.",[
  ["Descendre goûter avec lui",1,"note+4 D+1","Vous avez goûté. Vous êtes en observation dans la chambre voisine."],
- ["Lui donner du sel",0,"note+1","Il l'a mis sur le verglas du parking. C'est plus utile."],
+ ["Lui donner du sel",0,"note+1","Il l'a mis sur les limaces du parking. C'est plus utile."],
  ["Lui dire que c'était du poisson",0,"note-4","Il est allergique au poisson. Il a fallu lui avouer la purée."]]],
 mer:["Jeanne Abalain",79,"ger","Va mourir cette semaine, et le sait",["#e8b28c","long","#d2d1cc","#f0b91e","#fff",""],"Jeanne voudrait voir la mer une dernière fois. Et fumer une cigarette.",[
  ["Trouver une ambulance et une plage",1,"K-2 note+6 E+4","Elle a fumé la moitié de sa cigarette. L'ambulancier a gardé l'autre moitié."],
@@ -73,7 +73,7 @@ vinaigre:["Kevin Bothorel",34,"med","Se soigne avec des vidéos",["#e8b28c","afr
  ["Lui prendre son téléphone",0,"J-3 note-2","La fièvre est tombée. Son père, sa mère et ses abonnés ont appelé le standard."],
  ["Attendre que ça passe",0,"P-3 note-1","Il a essayé la vidéo suivante. C'était de l'ail."]]],
 clown:["Pipo, clown",55,"blo","Appendice",["#fff","afro","#23479a","#4fae88","#f2a7c0",""],"Un clown est hospitalisé au bloc. Il fait peur à tout l'étage, surtout quand il ne sourit pas.",[
- ["L'envoyer en pédiatrie, sur ordonnance",0,"note+3 E+2","Les enfants l'adorent. Les parents gardent une main sur la porte."],
+ ["Le présenter aux enfants des urgences",0,"note+3 E+2","Les enfants l'adorent. Les parents gardent une main sur la porte."],
  ["Le démaquiller",0,"note-1 P+1","C'était son vrai visage."],
  ["Prévenir les autres malades",0,"note-3","L'affichette disait : « Ne pas s'inquiéter ». Onze sorties contre avis médical."]]],
 jambe:["Albert Stervinou",74,"ger","A perdu une jambe chez nous",["#f0c9a8","court","#d2d1cc","#197754","#fff",""],"On a perdu la jambe d'Albert. L'artificielle. L'autre va bien.",[
@@ -91,7 +91,32 @@ gueguen:["Alain Guéguen",67,"med","41 pages de réclamation",["#f0c9a8","ras","
 nedelec:["Guy Nédélec",59,"blo","S'est trompé d'hôpital",["#e8b28c","court","#6b3f22","#c22d25","#fff","montre"],"Guy devait se faire opérer à la clinique. Il est entré ici, il a suivi les flèches, et on l'a opéré. Il est ravi.",[
  ["Prévenir la clinique",0,"J+3 D+1","Elle cherche toujours l'homme qu'elle a opéré à sa place."],
  ["Changer toutes les flèches",0,"K-5 note+3","Les malades trouvent leur service. Deux visiteurs ont retrouvé leur voiture, garée en 2019."],
- ["Garder Guy, et la recette",0,"K+4 J-4","La clinique a envoyé sa facture. Guy a payé les deux."]]]};
+ ["Garder Guy, et la recette",0,"K+4 J-4","La clinique a envoyé sa facture. Guy a payé les deux."]]],
+nolwenn:["Nolwenn Tréguer",31,"blo","Vient accoucher d'un bébé",["#e8b28c","long","#b5651d","#23479a","#fff",""],"Nolwenn attend un bébé. On vient de lui en annoncer trois. Le père est parti chercher la voiture. Ils sont venus à pied.",[
+ ["Lui donner la grande chambre, et une aide",1,"note+6 E+3","Trois berceaux, trois prénoms. Le père est revenu. Avec une voiture plus grande."],
+ ["Prêter deux berceaux",0,"K-2 note+3","Les bébés dorment. Les parents ont signé pour une chambre d'amis au service."],
+ ["Lui rappeler qu'elle avait dit un seul",0,"note-5 J-1","Elle a proposé d'en laisser deux."]]],
+gerard:["Gérard Pennec",62,"med","Collé à l'appareil",["#f0c9a8","ras","#9b9b95","#23479a","#fff",""],"L'IRM est un aimant géant. On a demandé à Gérard s'il avait du métal sur lui. Il a dit non. Il avait oublié la ceinture, les clés et la poêle.",[
+ ["Arrêter l'appareil et tout déclarer",0,"K-8 J+4 P+2 note+2","Gérard est tombé. La poêle est au musée de l'hôpital, avec un dossier de quatre pages."],
+ ["Le décrocher à la main",1,"us+2 note+3","Quatre agents, vingt minutes. Il a demandé si l'image était nette quand même."],
+ ["Faire l'examen avec la poêle",0,"P-3 J-4 note-3","Le compte rendu mentionne une masse de 28 centimètres, avec un manche."]]],
+huguette:["Huguette Mével",70,"med","Vient trois fois par semaine",["#f0c9a8","chignon","#d2d1cc","#f0b91e","#fff","lunettes"],"Huguette vient trois fois par semaine depuis l'ouverture. Elle a changé les fauteuils de place, les horaires, et le petit ami de l'infirmière.",[
+ ["L'inviter au conseil des usagers",1,"note+5 P+2 D+1","Elle a pris la présidence en vingt minutes. Le fauteuil aussi."],
+ ["Lui laisser choisir les horaires",0,"note+4 us+1","Tout le monde commence à 6 heures. Elle, à 10."],
+ ["Remettre les fauteuils comme avant",0,"note-4 E-1","Elle a attendu que vous partiez."]]],
+didier:["Didier Cloarec",45,"urg","Venu en hélicoptère, pour une cheville",["#c98d63","court","#3a2418","#e0752d","#fff","montre"],"Didier s'est tordu la cheville sur la plage. Il a appelé l'hélicoptère. Il demande maintenant s'il peut repartir par le même moyen.",[
+ ["Lui expliquer à quoi sert l'hélicoptère",1,"J+2 note+2","Il a compris. Il a demandé s'il existait un bateau."],
+ ["Lui appeler un taxi",0,"note+1","Le taxi a coûté plus cher. Didier a noté le vol cinq étoiles."],
+ ["Le laisser remonter pour une photo",0,"note+3 P-2 R-2","La photo a fait le tour de la région. Onze chevilles se sont tordues le week-end suivant."]]],
+fernande:["Fernande Quillien",82,"ger","Fleurit votre statue",["#f0c9a8","chignon","#d2d1cc","#6a3f9c","#fff","lunettes"],"Fernande dépose des fleurs devant votre statue, chaque matin. Elle vous croit mort. Elle dit que vous étiez quelqu'un de bien.",[
+ ["Aller la détromper",1,"note+3 E+3","Elle vous a regardé longtemps. Elle préfère la statue."],
+ ["La laisser faire",0,"note+3","D'autres viennent maintenant. Quelqu'un a laissé une bougie, et une facture."],
+ ["Ajouter une date sur le socle",0,"E+4 J-3 V-2","Trois personnes ont demandé votre poste."]]]};
+const LIEU={nolwenn:"à la maternité",gerard:"à l'IRM",huguette:"au centre de dialyse",fernande:"venue de la gériatrie"};
+/* quand une histoire est possible. Sans condition : toujours. Les dernières n'existent que si le bâtiment est ouvert */
+const hiver=N=>[1,2,3,11,12].includes(N.mo),NEUF={nolwenn:"mat",gerard:"irm",huguette:"dial",didier:"heli",fernande:"statue"};
+const SI={remi:hiver,puree:N=>!N.pt.sj.repas,marcel:N=>N.q>.4||N.U.med.p>N.U.med.cap*.88};
+const possible=(N,k)=>NEUF[k]?!!N.PJ[NEUF[k]]?.ok:!SI[k]||SI[k](N);
 /* la vie du séjour : cinq réglages, trois niveaux. [nom, [niveau, coût par semaine en milliers d'euros, note]×3] */
 const SJ={
 accueil:["L'accueil",[["Un ticket et un écran. L'écran est en panne",0,0],["Quelqu'un explique l'attente",2,5],["Un médecin dès l'entrée",4,9]]],
@@ -100,7 +125,7 @@ chambre:["La chambre",[["À deux, avec un rideau troué",0,0],["Un rideau neuf e
 sortie:["La sortie",[["On apprend qu'on sort en voyant son lit partir",0,0],["Papiers prêts la veille, départ avant midi",1,4],["Quelqu'un appelle le lendemain",3,8]]],
 fin:["La fin de vie",[["Derrière un paravent",0,0],["Une chambre calme, la famille dort là",1,4],["Une équipe de soins palliatifs",3,8]]]};
 /* les avis : [condition, étoiles, texte] */
-const n1=N=>N.pt.sj,AV=[
+const b1=(N,i)=>N.PJ[i]?.ok,n1=N=>N.pt.sj,AV=[
 [N=>N.q>2,1,"J'ai attendu si longtemps que ma maladie est partie."],[N=>N.q>4,1,"Brancard confortable. Couloir bruyant. Très bon voisinage."],
 [N=>N.U.urg.us>62,2,"L'infirmière s'est endormie avant moi. Je lui ai mis une couverture."],[N=>!n1(N).repas,2,"La purée était froide. La glace était chaude. Tout s'équilibre."],
 [N=>n1(N).repas>1,5,"J'ai fait semblant d'avoir mal pour rester jusqu'au couscous."],[N=>!n1(N).accueil,1,"Mon ticket portait le numéro 312. L'écran affichait 14. Depuis 2022."],
@@ -108,7 +133,7 @@ const n1=N=>N.pt.sj,AV=[
 [N=>n1(N).chambre>1,4,"Silence total. J'ai demandé si j'étais mort. On m'a dit non."],[N=>!n1(N).sortie,2,"On m'a rendu mes affaires et le pyjama de quelqu'un d'autre."],
 [N=>n1(N).sortie>1,5,"On m'a appelé le lendemain. Mes enfants, non."],[N=>n1(N).fin>1,5,"Mon mari est parti en paix. Merci. Il aurait mis quatre étoiles, il était difficile."],
 [N=>N.x.P>72,5,"Entré avec un genou, sorti avec deux."],[N=>N.x.P<48,1,"Ils ont soigné l'autre jambe. Elle allait très bien."],[N=>N.x.E>62,4,"L'équipe rit beaucoup. J'espère que ce n'est pas mon dossier."],
-[N=>N.x.E<42,2,"Personnel charmant, mais transparent. On voyait le mur à travers."],[N=>N.greve>0,2,"Soigné par un gréviste. Il m'a posé la perfusion et un tract."],[()=>1,3,"Le parking est cher. Je recommande d'y mourir le moins longtemps possible."],
+[N=>N.x.E<42,2,"Personnel charmant, mais transparent. On voyait le mur à travers."],[N=>N.greve>0,2,"Soigné par un gréviste. Il m'a posé la perfusion et un tract."],[N=>b1(N,"mat"),5,"Entrés à deux, sortis à trois. Le troisième crie."],[N=>b1(N,"irm"),4,"Vingt minutes dans un tube qui tape. Comme chez mon voisin."],[N=>b1(N,"smr"),5,"Je remarche. Heureusement, car le taxi n'est jamais venu."],[N=>b1(N,"statue"),1,"La statue est plus accueillante que le modèle."],[N=>b1(N,"cardio"),5,"Ils m'ont débouché le cœur. Ma femme dit qu'il était temps."],[()=>1,3,"Le parking est cher. Je recommande d'y mourir le moins longtemps possible."],
 [()=>1,4,"Très bien. Je reviendrai, malheureusement."],[()=>1,3,"Le chirurgien ne m'a pas parlé. Il a parlé à mon genou, avec respect."]];
 const FE="Yvonne Marthe Denise Simone Fatima Rozenn Thi Germaine Aline Colette Aïssata Paulette Janine Nicole Louise Hélène Zohra Bernadette".split(" "),HO="Roger Lucien Jean Ahmed Yves Marcel René Bao André Pierre Moussa Émile Guy Michel Claude Joseph Henri Antoine".split(" "),
 MO={med:["Pneumonie","Diabète capricieux","Cœur qui saute des étapes","Fièvre sans explication","Foie fatigué","Malaise à la messe","Essoufflement","Jambe gonflée"],ger:["Chute dans l'escalier","Chute dans le même escalier","Confusion, surtout le dimanche","Déshydratation","Ne mange plus","Grippe","Fatigue générale","Hanche"]},
@@ -128,7 +153,7 @@ const lit=(N,u,n)=>{const q=N.U[u];if(n>0){const l=Math.min(n,Math.max(0,q.p-4))
 function mois(N,nt,nb){if(!N.pt)init(N);const p=N.pt;p.n0=p.n;p.n=bn(p.n+(cible(N)-p.n)*.35);p.vi=0;p.sb={med:0,ger:0};p.no={};
   const a=bn((p.n-52)*.07,-2.5,2.5);N.x.P=bn(N.x.P+a);nt(N,"P","avis",a);N.k+=Math.round((p.n-52)*.18);if(p.n<34){N.x.J=bn(N.x.J-2);nt(N,"J","avis",-2)}
   const s=p.sj;if(s.fin){N.x.E=bn(N.x.E+s.fin*.5);nt(N,"E","avis",s.fin*.5)}
-  const L=Object.keys(CP).filter(k=>!p.vu.includes(k)).sort((x,y)=>H(N,x.charCodeAt(0)*7+x.charCodeAt(1),1)-H(N,y.charCodeAt(0)*7+y.charCodeAt(1),1));if(L.length<nb){p.vu=[];}
+  const L=Object.keys(CP).filter(k=>!p.vu.includes(k)&&possible(N,k)).sort((x,y)=>(NEUF[y]?1:0)-(NEUF[x]?1:0)||H(N,x.charCodeAt(0)*7+x.charCodeAt(1),1)-H(N,y.charCodeAt(0)*7+y.charCodeAt(1),1));if(L.length<nb){p.vu=[];}
   p.cas=L.slice(0,nb);p.vu.push(...p.cas)}
 /* ce qui se passe quand personne ne s'en occupe */
 const ferme=N=>{const L=(N.pt?.cas||[]).map(k=>[k,CP[k][6].length-1]);if(N.pt)N.pt.cas=[];return L};
@@ -137,4 +162,4 @@ const baisse=(N,k)=>{const s=N.pt.sj,i=s[k],L=SJ[k][1];if(!i)return 0;(N.per??={
 const place=(N,u)=>{const n=Math.min(4,bloque(N,u));if(n<1||N.jet<1)return 0;N.jet--;N.pt.sb[u]+=n;lit(N,u,n);N.k+=2;note(N,1.5);return n};
 const visite=(N,c)=>{if(N.pt.vi>2||N.pt.no[c])return 0;N.pt.vi++;N.pt.no[c]=1;note(N,1);return 1};
 const avis=N=>{const L=AV.filter(a=>{try{return a[0](N)}catch{return 0}}),v=L.slice(0,-3),g=L.slice(-3),h=H(N,5,5),o=[];for(const T of[v,v,g])if(T.length)o.push(T.splice(h%T.length,1)[0]);return o.map(a=>[a[1],a[2]])};
-return{CP,SJ,init,mois,ferme,monte,baisse,place,visite,avis,malade,bloque,note,lit,cible}})();
+return{possible,NEUF,LIEU,CP,SJ,init,mois,ferme,monte,baisse,place,visite,avis,malade,bloque,note,lit,cible}})();

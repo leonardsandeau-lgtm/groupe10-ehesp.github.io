@@ -30,8 +30,9 @@ salle:["Une salle d'opération de plus",100,2,7,4,1,"roche victor","","Six place
 uhcd:["Lits courts aux urgences",55,2,4,3,1,"roche odile","victor","Huit lits pour 24 heures, et cinq postes. Moins de brancards."],
 had:["Hospitalisation à domicile",42,2,5,6,0,"roche","","Les malades de médecine et de gériatrie rentrent chez eux plus tôt."],
 codage:["Codage avec le DIM",16,2,3,2,0,"victor","roche","Chaque séjour est mieux décrit, donc mieux payé."]};
+Object.assign(PJ,A1X.PJ);
 /* terrains : deux par service, l'effet est plus fort chez le voisin */
-const TER=[["med",-5.6,1.5],["med",1.5,-5.6],["urg",12,-5.6],["urg",18.6,1.5],["ger",-5.6,12],["ger",1.5,18.6],["blo",18.6,12],["blo",12,18.6]];
+const TER=[["med",-5.6,1.5],["med",1.5,-5.6],["urg",12,-5.6],["urg",18.6,1.5],["ger",-5.6,12],["ger",1.5,18.6],["blo",18.6,12],["blo",12,18.6],...A1X.TER];
 /* candidats : [qui, combien, fatigue apportée, semaines d'attente, fidélité, services où ils excellent, mot] */
 const CD=[
 ["4 infirmières",4,0,3,.6,"","Même promotion. Elles veulent rester ensemble."],
@@ -49,7 +50,7 @@ const CD=[
 ["3 infirmiers",3,0,3,.9,"med","Ils habitent à une heure de route."],
 ["2 aides de bloc",2,0,3,1.1,"blo","Elles connaissent déjà le chirurgien."]];
 /* ce que chaque ouverture ajoute : service, lits, postes au tableau des emplois */
-const CAP={med10:["med",10,9],ger8:["ger",8,7],salle:["blo",6,8],uhcd:["urg",8,5]};
+const CAP={med10:["med",10,9],ger8:["ger",8,7],salle:["blo",6,8],uhcd:["urg",8,5],...A1X.CAP};
 /* quatre hôpitaux de départ. f transforme l'état */
 const DEP={
 port:["Port-Clair, comme on vous l'a laissé","Des équipes moyennes, une petite réserve.",N=>{}],
@@ -92,10 +93,10 @@ const dossiers=(an,vu=[])=>{const l=mel(Object.keys(VN.DOS).filter(k=>!VN.DOS[k]
 function an2(N){const gr=N.gr;if(gr)graine(gr+777);const v=[...new Set([...(N.dv||[]),...N.dos.map(z=>z[1])])];
   N.crv1=(N.cri||[]).filter(c=>c.vrai).map(c=>c.id);Object.assign(N,{mu:N.mu==2?2:0,an:(N.an||1)+1,w:1,t:0,mo:1,la:null,pr1:null,ret1:N.ret||0,dch1:(N.dch||[]).length,tenues:0,mod:null,cu:null,hrt:0,rc:N.rc.filter(z=>z=="adj"||z=="bras"),fin:null,fb:null,sp:[],evq:[],vus:(N.vus||[]).filter(i=>["rose","spontanee","cadrenuit","arret"].includes(i)),ifaq:Math.max(3,N.ifaq*.7),tarif:N.an>1?Math.max(N.tarif,1)*1.012:N.tarif*.99,indice:N.an>1?N.indice*.5:N.indice,eco:0,voisin:0,urgX:1.06,chir:0,fir:0,firA:0,ac:0,gelm:0,four:0,negw:-20,greveW:-20,greve:0,exo:0,dem:[],pro:null,avt:0,alr:0,dernint:0,nint:0,dmv:0,tutf:0,tut:0,cum:{t2a:0},int:[],part1:N.part,part:0,entre:0,entre0:0,crb1:N.crb||[],crb:[],courbe1:N.courbe,courbe:[],hu:[],hb:[],log:[],ouvr:0});
   N.al={tarif:pio([-.008,-.004,0,.004]),indice:R()<.7,eco:R()<.8,degel:R()<.4};
-  for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);(N.agf||[]).forEach(f=>f.m-=12);UK.forEach(u=>{N.U[u].vu=-9});
+  for(const i in N.PJ)N.PJ[i].f-=52,N.PJ[i].w-=52;N.att.forEach(a=>a[0]-=52);N.emp.forEach(e=>e.f-=52);N.fil.forEach(f=>f.m-=12);(N.agf||[]).forEach(f=>f.m-=12);(N.sui||[]).forEach(z=>z.f-=52);UK.forEach(u=>{N.U[u].vu=-9});
   N.dette=Math.round(N.dette*.55);N.x.D=bn(Math.max(N.x.D,46)+3);N.plr=0;N.cri=tirage(N,N.dur).map(c=>({...c,sev:c.sev+.07}));const a=mel(Object.keys(ALE));let j=0;N.ale=Array(14).fill(null);for(let m=2;m<=12;m++)if(R()<.8)N.ale[m]=a[j++];N.dos=dossiers(2,v);N.som=bn(N.som+25);{const k=Math.round(N.k);N.k=Math.max(k>90?90+(k-90)*.5:k,N.an>2?120:N.mt?80:-1e3);N.rp=k-Math.round(N.k);N.dpt=0;for(const u of UK){const n=u=="blo"?2:3;N.U[u].o-=n;N.dpt+=n}N.part=0}N.bud=eprd(N);if(gr)R=()=>Math.random();return N}
 /* changer d'hôpital : V est une partie neuve dans le nouvel hôpital, A celle qu'on quitte. On emporte sa carrière, pas ses bâtiments ni ses dettes */
-function mute(V,A){const k=V.k,d=V.dette,E1=JSON.parse(JSON.stringify(V.emp));for(const z of["an","dv","dos","cri","crb","courbe","agv","age","som","nv","pid","rec"])if(A[z]!=null)V[z]=A[z];V.tarif=A.tarif;V.indice=A.indice;V.hop=(A.hop||1)+1;V.filv=A.filv;an2(V);V.k=Math.max(k,V.an>2?110:70);V.dette=d;V.emp=E1;V.rp=0;V.dpt=0;V.mu=1;V.agf=[];return V}
+function mute(V,A){const k=V.k,d=V.dette,E1=JSON.parse(JSON.stringify(V.emp));for(const z of["an","dv","dos","cri","crb","courbe","agv","age","som","nv","pid","rec","tt","nve"])if(A[z]!=null)V[z]=A[z];V.tarif=A.tarif;V.indice=A.indice;V.hop=(A.hop||1)+1;V.filv=A.filv;an2(V);V.k=Math.max(k,V.an>2?110:70);V.dette=d;V.emp=E1;V.rp=0;V.dpt=0;V.mu=1;V.agf=[];V.nve=A1X.niveau(A);if(V.nve>1)V.PJ[A1X.DEJA[V.dep]]={f:0,w:0,pl:6,ok:1};return V}
 /* les seuils de l'année 2, inventés pour le jeu : malades par infirmier le matin */
 const RAT={med:12,ger:15},rat=(N,u)=>RAT[u]-Math.min(3,Math.floor((N.mo-1)/3)),ratio=(N,u,p,l)=>l/Math.max(.5,p*.24*(u=="med"?.42:.34));
 /* année 2 et suivantes : le nombre de soignants présents qu'il faut pour tenir la limite de l'ARS */
@@ -106,15 +107,16 @@ const arrive=(N,u)=>N.mm[u][0]+N.att.filter(a=>a[1]==u).reduce((s,a)=>s+a[2],0)*
 const reste=N=>{const C=JSON.parse(JSON.stringify(N));C.w=2;for(let i=0;i<63;i++){pas(C);if(C.t>=21)C.t=0}UK.forEach(u=>{N.U[u].p=C.U[u].p;N.U[u].load=C.U[u].load;N.U[u].pres=C.U[u].pres});N.sej=C.sej;N.mm=C.mm;return N};
 /* l'EPRD voté en janvier : ce qu'on prévoit pour l'année, par titre, en milliers d'euros */
 const eprd=N=>{const b=budget({...N,sej:null}),o={};for(const k in b.R)o[k]=Math.round(b.R[k]*52);for(const k in b.C)o[k]=Math.round(b.C[k]*52*(k=="t1"?1.02:1));o.int=60;return o};
-const mo=(N,k)=>N.mod?ALE[N.mod][2][k]:undefined;
+const mo=(N,k)=>{const v=N.mod?ALE[N.mod][2][k]:undefined;return v&&N.mod=="panne"&&on(N,"irm")?(1+v)/2:v};
 const etat0=(libre)=>({w:1,k:libre?200:260,x:{P:62,E:50,D:50,J:50},dette:4212,t:0,q:0,mo:1,al:{tarif:pio([-.004,0,0,.006,.01]),indice:R()<.6,eco:R()<.7,degel:R()<.55},PJ:{},cand:[],att:[],dem:[],F:{odile:56,roche:52,victor:54},courbe:[],tarif:1,indice:0,ifaq:5,cum:{t2a:0},vus:[],greve:0,greveW:-9,part:0,entre:0,libre:libre?1:0,
   U:Object.fromEntries(UK.map(u=>{const d=D0[u];return[u,{c:d[0],o:d[1],a:u=="ger"?.13:.09,us:u=="ger"?60:44,cap:d[2],p:d[2]*.86,li:0,renf:0,vu:0,load:1,fid:1}]}))});
 const on=(N,id)=>N.PJ[id]&&N.PJ[id].ok?1:0,fx=(N,id,u)=>on(N,id)?(PJ[id][5]?(TER[N.PJ[id].pl][0]==u?1.7:.7):1):0;
 const tete=N=>UK.reduce((s,u)=>s+N.U[u].o,0);
 const saison=w=>{const s=(w-1)%52+1;return s<10||s>49?"hiver":s<23?"printemps":s<36?"ete":"automne"};
 const grippe=w=>{const s=(w-1)%52+1;return s>=4&&s<=8||s>=50?1:0},chaud=w=>{const s=(w-1)%52+1;return s>=29&&s<=32?1:0},conges=w=>{const s=(w-1)%52+1;return s>=27&&s<=35?1:0};
-const ouverts=(N,u)=>Math.max(4,N.U[u].cap-N.U[u].li+((N.cap2||{})[u]||0)+(N.PJ.med10?.ok&&u=="med"?10:0)+(N.PJ.ger8?.ok&&u=="ger"?8:0)+(N.PJ.salle?.ok&&u=="blo"?6:0)+(N.PJ.uhcd?.ok&&u=="urg"?8:0)-(u=="blo"&&N.F.roche<25?8:0));
-const besoin=(N,u)=>Math.max(N.U[u].p,ouverts(N,u)*.6)*D0[u][0]*.9/D0[u][2]*(on(N,"douze")?.955:1)*(1-.03*on(N,"maq"))*(1-.01*on(N,"logi"))*(N.libre?.965:1);
+const litsP=(N,u)=>{let r=0;for(const i in CAP)if(N.PJ[i]?.ok&&CAP[i][0]==u)r+=CAP[i][1];return r};
+const ouverts=(N,u)=>Math.max(4,N.U[u].cap-N.U[u].li+((N.cap2||{})[u]||0)+litsP(N,u)-(u=="blo"&&N.F.roche<25?8:0));
+const besoin=(N,u)=>Math.max(N.U[u].p,ouverts(N,u)*.6)*D0[u][0]*.9/D0[u][2]*(on(N,"douze")?.955:1)*(1-.03*on(N,"maq"))*(1-.01*on(N,"logi"))*(N.libre?.965*A1X.prod(N,"be",u):1);
 const propres=(N,u)=>{const q=N.U[u];return q.o*(1-q.a-(mo(N,"abs")||0))*(conges(N.w)?.88:1)*(N.greve>0?.72:1)};
 function presents(N){ // l'équipe de remplacement va là où il manque du monde
   const p={};UK.forEach(u=>p[u]=propres(N,u)+N.U[u].renf);let r=on(N,"pool")?6:0;N.poolou={};
@@ -127,8 +129,8 @@ const AILE={urg:6,med:10,ger:10,blo:6};
 const trop=(N,u)=>!!N.mm&&arrive(N,u)>N.mm[u][1]*1.2;
 const reprise=N=>N.libre?Math.round(bn((N.k-120)*.2,0,60)):0,EQ=60;
 function budget(N){const s=N.sej||{},c=N.tarif*(1+.03*on(N,"codage"));const t2a=UK.reduce((a,u)=>a+(s[u]??REF[u])*TF[u]*c,0);
-  const ent=Object.keys(N.PJ).reduce((a,i)=>a+(on(N,i)?PJ[i][4]:0),0),int=UK.reduce((a,u)=>a+N.U[u].renf*(N.libre?2.9+.45*Math.min(6,N.nint||0):2.4),0);
-  const R={t2a,migac:.6*imposes(N)+(N.libre?((N.dur?72:83)-(N.an>1?8:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
+  const ent=Object.keys(N.PJ).reduce((a,i)=>a+(on(N,i)?Math.max(0,PJ[i][4]):0),0),int=UK.reduce((a,u)=>a+N.U[u].renf*(N.libre?2.9+.45*Math.min(6,N.nint||0):2.4),0);
+  const R={t2a,migac:.6*imposes(N)+(N.libre?((N.dur?72:83)-(N.an>1?8:0)):60)-(N.eco||0)-(N.libre?EQ+N.w*.16:0),...(N.libre?{equi:EQ-reprise(N)}:{}),ifaq:N.ifaq,fir:6,autres:62+A1X.gain(N)+(N.chp?3.5:0)+Math.max(0,per(N,"k"))},C={t1:tete(N)*.95*(1+N.indice)*(1+(N.libre?N.w*.0004:0))+58,int,t2:(N.libre?29:52)+t2a*(N.libre?.22:.13)-(N.ach||0)+(mo(N,"t2")||0),t3:42+ent-Math.min(0,per(N,"k"))+(N.adj||[]).reduce((a,k)=>a+VN.ADJ[k][4],0)-(adj(N,"maxence")?3:0)-(N.ach||0)+(N.libre?N.w*.28:0)+(mo(N,"t3")||0),t4:27+(N.emp||[]).reduce((a,e)=>a+e.k,0)};
   const r=Object.values(R).reduce((a,b)=>a+b),d=Object.values(C).reduce((a,b)=>a+b);return{R,C,r,d,res:r-d}}
 const REF={urg:213,med:61,ger:28,blo:71};
 const flux=N=>budget(N).res;
@@ -157,24 +159,24 @@ function pas(N){ // huit heures
   const lib={med:0,ger:0};
   UK.forEach(u=>{const q=N.U[u],d=D0[u];q.load=besoin(N,u)/Math.max(1,p[u]);q.pres=p[u];
     let ar=d[4]*(u=="urg"?(h==2?.53:1.18)*(1+.13*grippe(N.w)+.12*chaud(N.w)):u=="ger"?1+.12*grippe(N.w)+.2*chaud(N.w):u=="blo"?(j>4?0:h==2?0:2.1):1);if(on(N,"jour"))ar*=u=="blo"?1.14:u=="med"?.93:1;
-    if(u=="urg")ar*=N.urgX||1;if(u=="blo"&&N.chir>N.w)ar*=.62;ar*=1+(N.x.P-62)*(u=="urg"?(N.libre?.0035:0):N.libre?.0065:.0052);if(N.voisin&&(u=="med"||u=="ger"))ar*=1.28;ar*=(1+Math.min(N.w,60)*.0009)*(N.flux||1)*(mo(N,u)||1)*(1+per(N,u)/100)*(u=="blo"&&on(N,"salle")?1.5:1);const place=ouverts(N,u);const s=q.p/d[3]/(1+Math.max(0,q.load-1)*1.3)*(u=="blo"&&on(N,"jour")?1.2:1)*(1+.07*fx(N,"sortie",u))*(mo(N,"dms")||1)*(on(N,"had")&&(u=="med"||u=="ger")?1.05:1)*(on(N,"uhcd")&&u=="urg"?1.1:1);q.p-=s;N.sj??={urg:0,med:0,ger:0,blo:0};N.sj[u]+=s;
+    if(u=="urg")ar*=N.urgX||1;if(u=="blo"&&N.chir>N.w)ar*=.62;ar*=1+(N.x.P-62)*(u=="urg"?(N.libre?.0035:0):N.libre?.0065:.0052);if(N.voisin&&(u=="med"||u=="ger"))ar*=1.28;ar*=(1+Math.min(N.w,60)*.0009)*(N.flux||1)*(mo(N,u)||1)*(1+per(N,u)/100)*(u=="blo"&&on(N,"salle")?1.5:1)*A1X.prod(N,"ar",u);const place=ouverts(N,u);const s=q.p/d[3]/(1+Math.max(0,q.load-1)*1.3)*(u=="blo"&&on(N,"jour")?1.2:1)*(1+.07*fx(N,"sortie",u))*(mo(N,"dms")||1)*(on(N,"had")&&(u=="med"||u=="ger")?1.05:1)*(on(N,"uhcd")&&u=="urg"?1.1:1)*A1X.prod(N,"so",u);q.p-=s;N.sj??={urg:0,med:0,ger:0,blo:0};N.sj[u]+=s;
     if(u=="urg"){N.adm=s*.225;q.p+=ar}else{const v=Math.max(0,place-q.p),e=Math.min(ar,v);q.p+=e;lib[u]=place-q.p}
     N.pass=(N.pass||0)+ar});
   let a=N.adm+N.q;const m=Math.min(a*.76,Math.max(0,lib.med)),g=Math.min(a*.24,Math.max(0,lib.ger));N.U.med.p+=m;N.U.ger.p+=g;a-=m+g;
   const m2=Math.min(a,Math.max(0,lib.med-m));N.U.med.p+=m2;a-=m2;N.q=Math.min(26,a);
-  N.U.urg.p=Math.min(N.U.urg.p,on(N,"uhcd")?46:38);
+  N.U.urg.p=Math.min(N.U.urg.p,38+8*on(N,"uhcd")+10*on(N,"eturg"));
   UK.forEach(u=>{const q=N.U[u],l=q.load+(u=="urg"?N.q*.004:0),d=Math.max(-.22,Math.min(.34,l-1));li+=q.li;
     const rec=1+.35*fx(N,"repos",u);
     q.us+=(d>0?d*2.1*(on(N,"douze")?1.3:1):d*.85*rec); q.us-=(q.us-52)*.014+.06*fx(N,"self",u)+.05*fx(N,"creche",u)+.09*fx(N,"repos",u)+(u=="urg"?.12*on(N,"garde"):0)-.06*on(N,"douze");q.us=bn(q.us,5);
     const ca=.05+.018*grippe(N.w)+Math.pow(q.us/100,1.6)*.24-.018*on(N,"plan")-.01*on(N,"prime")-.022*on(N,"retour")-.008*fx(N,"creche",u)+.01*on(N,"douze");q.a+=(ca-q.a)*.035;q.a=bn(q.a,.03,.4);
     if(d>.03){const v=(besoin(N,u)-p[u])*1.15*(on(N,"logi")?.5:1);N.dette+=v;(N.lh??={})[u]=(N.lh[u]||0)+v}
     sL+=Math.max(0,l-.97);sU+=q.us});
-  const tP=90-sL/4*150-N.q*1.1-li*.45,tE=112-sU/4*1.12;
-  {const v=N.libre&&tP>N.x.P?(N.ap>N.w?.003:.009):N.libre&&!N.dur?.0085:.013;nt(N,"P","temps",(90-N.x.P)*v);nt(N,"P","monde",-sL/4*150*v);nt(N,"P","attente",-N.q*1.1*v);nt(N,"P","lits",-li*.45*v);N.x.P=bn(N.x.P+(tP-N.x.P)*v)}
-  nt(N,"E","temps",(56-N.x.E)*.013);nt(N,"E","fatigue",(56-sU/4*1.12)*.013);N.x.E=bn(N.x.E+(tE-N.x.E)*.013);
-  nt(N,"D","temps",(68-N.x.D)*.0035);nt(N,"D","heures",-N.dette/190*.0035);nt(N,"D","projets",((on(N,"plan")?6:0)+(on(N,"prime")?4:0))*.0035);
-  N.x.D=bn(N.x.D+(68-N.dette/190+(on(N,"plan")?6:0)+(on(N,"prime")?4:0)-N.x.D)*.0035);
-  if(N.libre){let ex=0;UK.forEach(u=>ex+=Math.max(0,N.U[u].load-1));const tJ=Math.max(15,80-ex*50-N.dette/260-(UK.some(u=>N.U[u].renf)?6:0)+8*on(N,"maq")+8*on(N,"logi")+4*on(N,"plan")-8*on(N,"douze"));const v=(mo(N,"droit")?2:1)*(tJ<N.x.J?.0042:.007),it=UK.some(u=>N.U[u].renf)?6:0,pj=8*on(N,"maq")+8*on(N,"logi")+4*on(N,"plan")-8*on(N,"douze");nt(N,"J","temps",(80-N.x.J)*v);nt(N,"J","monde",-ex*50*v);nt(N,"J","heures",-N.dette/260*v);nt(N,"J","interim",-it*v);nt(N,"J","projets",pj*v);N.x.J=bn(N.x.J+(tJ-N.x.J)*v)}
+  const xP=A1X.som(N,"p"),xE=A1X.som(N,"e"),xD=A1X.som(N,"d")+(on(N,"plan")?6:0)+(on(N,"prime")?4:0),tP=90-sL/4*150-N.q*1.1-li*.45+xP,tE=112-sU/4*1.12+xE;
+  {const v=N.libre&&tP>N.x.P?(N.ap>N.w?.003:.009):N.libre&&!N.dur?.0085:.013;nt(N,"P","temps",(90-N.x.P)*v);nt(N,"P","monde",-sL/4*150*v);nt(N,"P","attente",-N.q*1.1*v);nt(N,"P","lits",-li*.45*v);nt(N,"P","projets",xP*v);N.x.P=bn(N.x.P+(tP-N.x.P)*v)}
+  nt(N,"E","temps",(56-N.x.E)*.013);nt(N,"E","fatigue",(56-sU/4*1.12)*.013);nt(N,"E","projets",xE*.013);N.x.E=bn(N.x.E+(tE-N.x.E)*.013);
+  nt(N,"D","temps",(68-N.x.D)*.0035);nt(N,"D","heures",-N.dette/190*.0035);nt(N,"D","projets",xD*.0035);
+  N.x.D=bn(N.x.D+(68-N.dette/190+xD-N.x.D)*.0035);
+  if(N.libre){let ex=0;UK.forEach(u=>ex+=Math.max(0,N.U[u].load-1));const tJ=Math.max(15,80-ex*50-N.dette/260-(UK.some(u=>N.U[u].renf)?6:0)+8*on(N,"maq")+8*on(N,"logi")+4*on(N,"plan")-8*on(N,"douze")+A1X.som(N,"j"));const v=(mo(N,"droit")?2:1)*(tJ<N.x.J?.0042:.007),it=UK.some(u=>N.U[u].renf)?6:0,pj=8*on(N,"maq")+8*on(N,"logi")+4*on(N,"plan")-8*on(N,"douze")+A1X.som(N,"j");nt(N,"J","temps",(80-N.x.J)*v);nt(N,"J","monde",-ex*50*v);nt(N,"J","heures",-N.dette/260*v);nt(N,"J","interim",-it*v);nt(N,"J","projets",pj*v);N.x.J=bn(N.x.J+(tJ-N.x.J)*v)}
   N.F.odile=bn(N.F.odile+(N.x.E*.5+N.x.P*.3+14-N.F.odile)*.004);N.F.roche=bn(N.F.roche+(N.x.P-N.q*2-N.F.roche)*.004);N.F.victor=bn(N.F.victor+(38+N.k*.18-N.F.victor)*.005);
   {const b=budget(N);N.k+=b.res/21;if(N.libre){N.cu??={};for(const k in b.R)N.cu[k]=(N.cu[k]||0)+b.R[k]/21;for(const k in b.C)N.cu[k]=(N.cu[k]||0)+b.C[k]/21}}if(N.greve>0)N.greve--;
   N.my??=Object.fromEntries(UK.map(u=>[u,[0,0,0]]));UK.forEach(u=>{const y=N.my[u];y[0]+=p[u]/21;y[1]+=N.U[u].load*Math.max(1,p[u])/21;y[2]+=N.U[u].p/21});
@@ -187,6 +189,7 @@ function semaineS(N){ // ce qui arrive un lundi. N.w est déjà la semaine qui c
   N.att=N.att.filter(([w,u,n,f])=>{if(w>N.w)return 1;const q=N.U[u];q.fid=bn((q.fid*q.o+f*n)/(q.o+n),.4,2);q.o+=n;N.entre+=n;ev.push(["arrive",u,n]);return 0});
   const partis=i=>{if(resteD(N,i)){N.ret=(N.ret||0)+i.n;ev.push(["reste",i.u,i.r,i.n]);return}N.U[i.u].o-=i.n;N.part+=i.n;(N.pr1??={})[i.r]=(N.pr1[i.r]||0)+i.n;for(let k=0;k<i.n;k++)ev.push(["part",i.u,i.r])};
   for(const i in N.PJ){const p=N.PJ[i];if(!p.ok&&p.f<=N.w){p.ok=1;ev.push(["pret",i]);if(i=="plan"||i=="prime")N.x.D=bn(N.x.D+4);if(CAP[i]&&N.tper)N.tper+=CAP[i][2]}}
+  if(N.sui)N.sui=N.sui.filter(z=>{if(z.f>N.w)return 1;const S=A1X.SUITE[z.i];N.cap2[S[0]]+=S[1];ev.push(["rouvre",z.i]);return 0});
   if(N.int)N.int=N.int.filter(i=>i.f>N.w||(partis(i),0));
   if(on(N,"ecole")&&(N.w-N.PJ.ecole.f)%4==0){const u=[...UK].sort((a,b)=>N.U[b].load-N.U[a].load)[0];N.U[u].o+=3;N.entre+=3;ev.push(["ecole",u])}
   if(N.firA==N.w){const ok=N.x.D+N.x.P>92;if(ok)N.k+=30;ev.push(["fir",ok])}
@@ -228,13 +231,13 @@ function prevoit(N){const C=JSON.parse(JSON.stringify(N));C.evs=[];C.sem=tl(C);w
 const DEM=[
 {q:"nadia",t:"Faites baisser la fatigue en gériatrie sous 52.",s:5,g:12,p:14,si:N=>N.U.ger.us>56,ok:N=>N.U.ger.us<52},
 {q:"nadia",t:"Ramenez la dette sociale sous 3 000 heures.",s:6,g:13,p:12,si:N=>N.dette>3600,ok:N=>N.dette<3000},
-{q:"nadia",t:"Ouvrez une salle de repos.",s:6,g:10,p:12,si:N=>!N.PJ.repos,ok:N=>!!N.PJ.repos},
+{q:"nadia",t:"Ouvrez une salle de repos.",s:6,g:10,p:12,si:N=>!N.PJ.repos&&libreT(N).length>0,ok:N=>!!N.PJ.repos},
 {q:"roche",t:"Plus personne sur un brancard en attendant un lit.",s:4,g:14,p:12,si:N=>N.q>1.5,ok:N=>N.q<.6},
 {q:"roche",t:"Rouvrez tous les lits.",s:3,g:12,p:10,si:N=>UK.some(u=>N.U[u].li),ok:N=>UK.every(u=>!N.U[u].li)},
-{q:"roche",t:"Je veux un bloc au complet : 34 agents.",s:6,g:12,p:8,si:N=>N.U.blo.o<33,ok:N=>N.U.blo.o>=34},
+{q:"roche",t:"Je veux un bloc au complet : 34 agents.",s:6,g:12,p:8,si:N=>N.U.blo.o<33&&!trop(N,"blo"),ok:N=>N.U.blo.o>=34},
 {q:"victor",t:"Terminez avec 120 000 € en caisse.",s:5,g:14,p:12,k:15,si:N=>N.k<150&&N.k>60,ok:(N,d)=>N.w>=d.f&&N.k>=120},
 {q:"victor",t:"Pas un seul nouvel intérimaire d'ici là.",s:4,g:14,p:10,k:15,si:N=>UK.every(u=>!N.U[u].renf),ok:(N,d)=>N.w>=d.f&&(N.dernint||0)<d.d},
-{q:"odile",t:"Trois agents de plus aux urgences.",s:6,g:12,p:10,si:N=>N.U.urg.o<46,ok:(N,d)=>N.U.urg.o>=d.v+3},
+{q:"odile",t:"Trois agents de plus aux urgences.",s:6,g:12,p:10,si:N=>N.U.urg.o<46&&!trop(N,"urg"),ok:(N,d)=>N.U.urg.o>=d.v+3},
 {q:"odile",t:"Passez dans les quatre services.",s:4,g:12,p:8,si:N=>UK.filter(u=>N.w-N.U[u].vu>3).length>2,ok:(N,d)=>UK.every(u=>N.U[u].vu>=d.d)},
 {q:"odile",t:"Deux départs au plus d'ici là.",s:4,g:12,p:6,si:N=>N.part>0||(N.int||[]).length>1,ok:(N,d)=>N.w>=d.f&&N.part-d.pa<=2}];
 const promet=N=>{const i=N.pro;let f=N.w,mo=N.mo;for(let k=0;k<(N.libre?DEM[i].s>=6?3:2:DEM[i].s);k++){f+=tl({libre:N.libre,mo});mo++}N.dem.push({i,f,m:mo,d:N.w,v:N.U.urg.o,pa:N.part});N.pro=null};
@@ -244,7 +247,7 @@ function atter(N){const b=budget(N),re=Math.max(0,52-(N.w-1)-N.t/21),o={},cu=N.c
 function marge(N){const a=atter(N);let r=0,d=0,s=0;for(const k in a){if(a[k].r)r+=a[k].at;else{s+=a[k].at;if(k!="t4")d+=a[k].at}}return{r,d,s,m:(r-d)/r*100,res:r-s}}
 const jours=N=>N.k/(budget(N).d/7),venir=N=>tete(N)+N.att.reduce((s,a)=>s+a[2],0);
 /* une crise vient de se terminer : B vient de la cellule de crise */
-function choc(N,B){N.x.P=bn(N.x.P+B.P);N.x.E=bn(N.x.E+B.E);N.x.D=bn(N.x.D+B.D);N.x.J=bn(N.x.J+B.J);N.k+=B.k;N.dette+=B.h;UK.forEach(u=>N.U[u].us=bn(N.U[u].us+B.us,5));N.U.med.p=Math.min(ouverts(N,"med"),N.U.med.p+4);if(B.n==3){N.F.odile=bn(N.F.odile+5);N.F.roche=bn(N.F.roche+5)}N.som=bn(N.som-(B.n<2?17:11)*(adj(N,"fatou")?.4:1));if(B.n==0)N.F.roche=bn(N.F.roche-7);if(B.n<2){N.ap=N.w+(B.n?5:10);if(N.fil)N.fil.push({id:B.n?"apres1":"enq1",m:N.mo+(B.n?1:2)})}}
+function choc(N,B){const S=B.n<2&&A1X.SUITE[B.id];if(S&&N.libre){(N.cap2??={})[S[0]]=(N.cap2[S[0]]||0)-S[1];(N.sui??=[]).push({i:B.id,f:N.w+(B.n?8:13)});const q=N.U[S[0]],t=q.p-ouverts(N,S[0]);if(t>0){q.p-=t;if(S[0]!="blo")N.q=Math.min(26,N.q+t*.5)}}N.x.P=bn(N.x.P+B.P);N.x.E=bn(N.x.E+B.E);N.x.D=bn(N.x.D+B.D);N.x.J=bn(N.x.J+B.J);N.k+=B.k;N.dette+=B.h;UK.forEach(u=>N.U[u].us=bn(N.U[u].us+B.us,5));N.U.med.p=Math.min(ouverts(N,"med"),N.U.med.p+4);if(B.n==3){N.F.odile=bn(N.F.odile+5);N.F.roche=bn(N.F.roche+5)}N.som=bn(N.som-(B.n<2?17:11)*(adj(N,"fatou")?.4:1));if(B.n==0)N.F.roche=bn(N.F.roche-7);if(B.n<2){N.ap=N.w+(B.n?5:10);if(N.fil)N.fil.push({id:B.n?"apres1":"enq1",m:N.mo+(B.n?1:2)})}}
 /* actions */
 const prixJ=(N,k)=>k=="visite"&&N.sty=="terrain"&&!N.fait.some(z=>/^v/.test(z))?0:k=="visite"||k=="bouge"?N.F.odile<25?2:1:1;
 function peut(N,k,v,w){const q=N.U[v];
@@ -279,11 +282,11 @@ function fait(N,k,v,w){if(!peut(N,k,v,w))return 0;const q=N.U[v];
   return 1}
 
 function avis(N,id){const p=PJ[id],a=p[6].split(" ").filter(Boolean),c=p[7].split(" ").filter(Boolean),f=k=>k=="nadia"?N.x.D:N.F[k];return{pour:a.filter(k=>f(k)>=25),contre:[...c,...a.filter(k=>f(k)<25)]}}
-const libreT=N=>TER.map((_,i)=>i).filter(i=>!Object.values(N.PJ).some(p=>p.pl===i));
+const libreT=N=>TER.map((_,i)=>i).filter(i=>(i<8||on(N,"coins"))&&!Object.values(N.PJ).some(p=>p.pl===i));
 const contreP={douze:["plan","prime"],plan:["douze"],prime:["douze"]},gene=(N,id)=>(contreP[id]||[]).find(i=>N.PJ[i]);
 /* ce que la situation débloque : [condition, phrase] */
 const DEB={salle:[N=>N.F.roche>=56&&N.mo>1,"quand le docteur Roche vous soutient (56)"],med10:[N=>N.U.med.p>N.U.med.cap*.9||N.q>1.5,"quand la médecine est pleine à 90 %"],ger8:[N=>N.U.ger.p>N.U.ger.cap*.9||N.q>1.5,"quand la gériatrie est pleine à 90 %"],uhcd:[N=>N.q>1||N.mo>=3,"en mars, ou quand des malades attendent sur un brancard"],had:[N=>N.mo>=3,"en mars"],self:[N=>N.mo>=3||UK.some(u=>N.U[u].us>=60&&N.mo>1),"en mars, ou si un service dépasse 60 % de fatigue"],creche:[N=>N.part+(N.ret||0)>=3,"après 3 départs annoncés"],loge:[N=>(N.int||[]).some(i=>i.r=="logement"&&!i.s)||N.part>=5,"quand quelqu'un part à cause de son logement"],garde:[N=>(N.vus||[]).includes("vitre")||N.mo>=5,"après un incident à l'accueil des urgences"],jour:[N=>N.F.roche>=58,"quand le docteur Roche vous soutient (58)"],douze:[N=>N.F.victor>=56,"quand Victor Salins vous soutient (56)"],ecole:[N=>N.entre>=8,"après 8 recrues"],tuteur:[N=>N.entre>=3,"après 3 recrues"],retour:[N=>UK.some(u=>N.U[u].a>=.14)&&N.mo>1,"si un service atteint 14 % d'absents"],logi:[N=>N.dette>=4800,"si la dette sociale atteint 4 800 heures"],prime:[N=>(N.int||[]).some(i=>i.r=="paie"&&!i.s)||N.part>=5,"quand quelqu'un part à cause de sa paie"]};
-const ouvre=(N,id)=>!N.libre&&(CAP[id]||id=="had")?false:!DEB[id]||(N.deb||[]).includes(id)||(DEB[id][0](N)?((N.deb??=[]).push(id),true):false);
+const ouvre=(N,id)=>A1X.EX[id]?A1X.ouvert(N,id):!N.libre&&(CAP[id]||id=="had")?false:!DEB[id]||(N.deb||[]).includes(id)||(DEB[id][0](N)?((N.deb??=[]).push(id),true):false);
 const peutP=(N,id)=>!N.PJ[id]&&ouvre(N,id)&&!gene(N,id)&&!N.tut&&Object.values(N.PJ).filter(p=>!p.ok).length<(N.rc?.includes("bras")?3:2)&&N.k>=prixP(N,id)&&N.jet>=PJ[id][2]&&(!PJ[id][5]||libreT(N).length>0);
 const prixP=(N,id)=>Math.round(PJ[id][1]*(adj(N,"paul")?1.15:1));
 function lance(N,id,pl){if(!peutP(N,id))return 0;const p=PJ[id];N.k-=prixP(N,id);N.jet-=p[2];N.pjn=(N.pjn||0)+1;N.PJ[id]={f:N.w+Math.max(1,p[3]-(adj(N,"paul")?2:0)),w:N.w,pl:p[5]?pl:undefined};
@@ -306,10 +309,11 @@ function clot(N,reste){const L=[],f=N.mo-1;
   if(N.som<=20){if(N.alr)return{fin:"A",L};N.alr=1;N.som+=14;L.push(["presque"])}
   if(N.an>1){const m=[];for(const u of["med","ger"]){const m1={mo:N.mo-1},r=ratio(N,u,N.mm[u][0],N.mm[u][2]);if(Math.round(r)>rat(m1,u)+1)m.push([u,Math.round(r)])}N.hrt=(N.hrt||0)+m.length;if(m.length){N.x.J=bn(N.x.J-3*m.length);L.push(["ratio",m])}
     if(f==11){const v=Math.round(bn(N.x.D*.75+N.x.E*.25));L.push(["vote",v]);N.x.D=bn(N.x.D+(v>=52?6:-8))}}
-  for(const z of N.dos||[])if(z[0]==f&&!N.dv.includes(z[1])){N.dv.push(z[1]);L.push(["dos",z[1]])}
+  for(const z of N.dos||[])if(z[0]==f&&!N.dv.includes(z[1])){const va=k=>!VN.DOS[k].si||VN.DOS[k].si(N);if(!va(z[1])){const l=Object.keys(VN.DOS).filter(k=>!VN.DOS[k].h&&!N.dv.includes(k)&&!N.dos.some(d=>d[1]==k)&&va(k));if(!l.length)continue;z[1]=l[N.cri[0].g%l.length]}N.dv.push(z[1]);L.push(["dos",z[1]])}
   N.som=bn(N.som+3-1.4*Math.max(0,(N.fait||[]).length-3)+5*Math.min(3,Math.max(0,reste||0)));
   if(N.obj&&f==N.obj.m){const n=N.obj.L.filter(([k,s])=>Math.round(jv(N,k))>=s).length,R=N.obj.L.map(([k,s])=>[k,s,Math.round(jv(N,k))]);if(!n){N.avt++;N.tper-=2;if(N.avt>1)return{fin:"R",L}}
-    const c=Object.keys(RCP).filter(k=>!N.rc.includes(k)&&!(k=="rep"&&N.som>85)&&!(k=="pos"&&N.tut)).map((k,i)=>[k,(N.cri[0].g*(i+3)*(f+7))%1009]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(z=>z[0]);L.push(["etape",n,R,c]);N.obj=null}
+    const c=Object.keys(RCP).filter(k=>!N.rc.includes(k)&&!(k=="rep"&&N.som>85)&&!(k=="pos"&&N.tut)).map((k,i)=>[k,(N.cri[0].g*(i+3)*(f+7))%1009]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(z=>z[0]);L.push(["etape",n,R,c]);N.tt=(N.tt||0)+n;N.obj=null}
+  if(N.libre&&!L.length&&N.mo<=12){const v=A1X.niveau(N);if(v>(N.nve||1)){N.nve=v;L.push(["niv",v])}}
   return{L}}
 /* la fin de l'année, selon ce que la partie a été */
 function finale(N){const J=["P","E","D","J","K"].map(k=>jv(N,k)),s=J.reduce((a,b)=>a+b,0)/5,tt=J.every(v=>v>=50),h=(N.crb||[]).filter(c=>c[1]==3).length;
